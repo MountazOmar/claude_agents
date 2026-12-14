@@ -10,4 +10,5 @@
 #   source: S-001         # identifiant dans sources.md, ou justification
 #   mis_a_jour: 2026-12-14
 #   utilise_par: [modele-financier]
-{}
+#
+# Ajoute les entrées à la suite de ce commentaire.
