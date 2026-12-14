@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.2 · 14/12/2026 · Socle construit et testé, décisions du 14/12 intégrées. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.3 · 14/12/2026 · Socle v0.2.0 ; vague business commencée avec l'étude de marché, testée sur un premier vrai projet. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, conventions, chargement des conventions à chaque session | Construit (v0.1.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Conçue (§ 7), à construire |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.2.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.1.0 : étude de marché) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -41,7 +41,7 @@ Mécanisme vérifié dans Claude Code 2.1.346 :
   {
     "extraKnownMarketplaces": {
       "agent-team": {
-        "source": { "source": "directory", "path": "/home/daleem/dev/agent_team" },
+        "source": { "source": "directory", "path": "/home/<utilisateur>/dev/agent_team" },
         "autoUpdate": true
       }
     },
@@ -70,26 +70,33 @@ agent_team/
 │   └── marketplace.json            # catalogue : socle, puis business, tech, pilotage, produit
 ├── .claude/settings.json           # mode développement : plugins chargés depuis le disque
 ├── plugins/
-│   └── socle/
+│   ├── socle/
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── conventions/
+│   │   │   └── projet-saas.md      # le contrat commun (§ 6)
+│   │   ├── hooks/
+│   │   │   ├── hooks.json          # déclare le hook de démarrage
+│   │   │   └── session-start.sh    # charge les conventions et la carte d'identité du projet
+│   │   ├── skills/
+│   │   │   ├── nouveau-projet/     # crée ou équipe un projet : scripts/init_projet.py
+│   │   │   └── verifier-projet/    # contrôle hypothèses, sources et citations : scripts/verifier_projet.py
+│   │   └── templates/projet/       # modèle d'un projet SaaS (§ 5)
+│   └── business/
 │       ├── .claude-plugin/plugin.json
-│       ├── conventions/
-│       │   └── projet-saas.md      # le contrat commun (§ 6)
-│       ├── hooks/
-│       │   ├── hooks.json          # déclare le hook de démarrage
-│       │   └── session-start.sh    # charge les conventions et la carte d'identité du projet
-│       ├── skills/
-│       │   └── nouveau-projet/
-│       │       ├── SKILL.md
-│       │       ├── scripts/init_projet.py
-│       │       └── evals/          # cas de test, au format de claude plugin eval
-│       └── templates/projet/       # modèle d'un projet SaaS (§ 5)
+│       ├── agents/
+│       │   └── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
+│       └── skills/
+│           └── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
+│               ├── SKILL.md
+│               ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
+│               └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
 ├── tests/                          # tests des scripts (pytest, lancé avec uv)
 ├── docs/                           # cartographie, architecture
 ├── CLAUDE.md                       # règles pour faire évoluer la base
 └── README.md
 ```
 
-Les vagues suivantes ajouteront `plugins/business/`, `plugins/tech/`, `plugins/pilotage/` et `plugins/produit/`, chacun avec ses `agents/` et ses `skills/`.
+Chaque skill a son `SKILL.md`, ses scripts éventuels et ses cas de test dans `evals/`, au format de `claude plugin eval`. Les vagues suivantes ajouteront `plugins/tech/`, `plugins/pilotage/` et `plugins/produit/`, chacun avec ses `agents/` et ses `skills/`.
 
 Les conventions et le modèle vivent dans le plugin `socle`, pas à la racine du dépôt : un plugin installé ne voit de façon fiable que ses propres fichiers.
 
@@ -170,26 +177,29 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 
 | Agent | Mission | Livrables dans le projet | Skills utilisés |
 |---|---|---|---|
-| `analyste-marche` | Marché, concurrence, tendances, notation des idées | `etudes/marche/` | `tam-sam-som`, `analyse-concurrentielle`, `scoring-idees` |
+| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle | `etudes/marche/` | `etude-marche` ; plus tard `scoring-idees` |
 | `chercheur-client` | Client idéal, personas, découverte client | Guides d'entretien, synthèses | `customer-discovery`, `design:user-research`, `design:research-synthesis` |
 | `modelisateur-financier` | Unit economics, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown ; Google Sheets sur demande | `unit-economics`, `modele-financier`, `plan-tresorerie` |
 | `strategiste-gtm` | Positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` | `positionnement`, `pricing-saas`, `plan-gtm` |
 | `conseiller-financement` | Sources de financement, dilution, dossiers | `etudes/financement/` | `financement`, `cap-table` |
 | `redacteur` | Business plan, deck, one-pager ; **n'invente aucun chiffre** | `livrables/` | `business-plan`, `pitch-deck` |
-| `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `sourcing` |
+| `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `socle:verifier-projet` |
+
+Construits à ce jour : `analyste-marche` et `/business:etude-marche`. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
-| Commande | Effet |
-|---|---|
-| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses |
-| `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines |
-| `/business:etude-marche` | Marché, concurrence et clients |
-| `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital |
-| `/business:gtm` | Positionnement, pricing, canaux, plan de lancement |
-| `/business:business-plan` | Chaîne complète jusqu'au business plan et au deck |
-| `/business:challenge` | Revue critique de n'importe quel livrable business |
-| `/business:veille` | Veille concurrentielle planifiée |
+| Commande | Effet | État |
+|---|---|---|
+| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses | À construire |
+| `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
+| `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse | Disponible |
+| `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital | À construire |
+| `/business:gtm` | Positionnement, pricing, canaux, plan de lancement | À construire |
+| `/business:business-plan` | Chaîne complète jusqu'au business plan et au deck | À construire |
+| `/business:challenge` | Revue critique de n'importe quel livrable business | À construire |
+| `/business:veille` | Veille concurrentielle planifiée | À construire |
+| `/socle:verifier-projet` | Contrôle de cohérence : hypothèses, registre des sources, identifiants cités dans les études et livrables | Disponible |
 
 ### Une hypothèse tracée
 
@@ -219,7 +229,7 @@ churn_mensuel:
 |---|---|---|---|
 | 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
 | 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
-| 2. Business : marché | `analyste-marche`, `chercheur-client` et leurs skills | Une étude de marché sur un premier vrai projet | À faire |
+| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | En cours : étude de marché faite, `chercheur-client` à faire |
 | 3. Business : finance | `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | À faire |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
 | 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
@@ -238,8 +248,10 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - Les livrables sont en Markdown uniquement par défaut ; PDF ou PowerPoint sur demande.
 - Pour la bureautique, la suite Google plutôt que LibreOffice.
 - Les conventions communes sont chargées par un hook de démarrage du socle.
+- L'étude de marché se fait en trois volets (taille et segments, concurrence, clients et environnement), traités en parallèle par trois instances d'`analyste-marche`. Seule la session principale écrit dans `business/sources.md` et `business/hypotheses.yaml`, pour que deux agents n'écrivent jamais dans le même fichier.
+- Chaque étude se termine par `/socle:verifier-projet` : un identifiant de source cité mais absent du registre est une erreur.
+- Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
 
 ### Encore ouvertes
 
 1. **Connecteurs Google** : les ajouter côté claude.ai (Google Drive et Google Sheets, plus Google Docs ou Slides si besoin) pour que je crée et modifie directement tes fichiers Google. Ce ne sera utile qu'à l'étape finance.
-2. **Premier vrai projet** : il servira à tester la vague business dès l'étape 2.

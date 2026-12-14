@@ -8,8 +8,8 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, conventions communes chargées au début de chaque session | v0.1.0 |
-| `business` | Marché, rentabilité, besoin en capital, business plan, go-to-market | À venir |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session | v0.2.0 |
+| `business` | Étude de marché sourcée ; rentabilité, besoin en capital, business plan et go-to-market à venir | v0.1.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
@@ -23,6 +23,17 @@ Dans une session Claude Code ouverte dans ce dépôt, où les plugins sont charg
 ```
 
 Le projet est créé dans `~/dev/mon-saas`. Son `.claude/settings.json` déclare ce catalogue et active les plugins : à la première ouverture du projet, accepte l'installation des plugins `agent-team` si Claude Code la propose.
+
+## Utiliser un projet
+
+Dans une session ouverte dans le dossier du projet :
+
+| Commande | Effet |
+|---|---|
+| `/business:etude-marche` | Étude de marché en trois volets (taille et segments, concurrence, clients et environnement), avec sources datées, puis synthèse et recommandation dans `etudes/marche/` |
+| `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée |
+
+Une demande en langage courant suffit aussi, par exemple « fais l'étude de marché de mon projet ».
 
 ## Installer le catalogue sur une autre machine
 
