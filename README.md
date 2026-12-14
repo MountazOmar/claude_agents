@@ -9,7 +9,7 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 | Plugin | Rôle | État |
 |---|---|---|
 | `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session | v0.3.0 |
-| `business` | Étude de marché sourcée, découverte client ; rentabilité, besoin en capital, business plan et go-to-market à venir | v0.2.0 |
+| `business` | Étude de marché sourcée, découverte client ; rentabilité, besoin en capital, business plan et go-to-market à venir | v0.2.1 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |

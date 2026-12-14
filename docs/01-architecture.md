@@ -23,7 +23,7 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
 | 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.3.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.2.0 : étude de marché, découverte client) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.2.1 : étude de marché, découverte client) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -197,7 +197,7 @@ Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `che
 |---|---|---|
 | `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses | À construire |
 | `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
-| `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse | Disponible |
+| `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse. Une étude existante se met à jour volet par volet | Disponible |
 | `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
 | `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital | À construire |
 | `/business:gtm` | Positionnement, pricing, canaux, plan de lancement | À construire |
@@ -257,6 +257,8 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - Chaque étude se termine par `/socle:verifier-projet` : un identifiant de source cité mais absent du registre est une erreur.
 - Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
 - Les notes d'entretien sont pseudonymisées (E-01, E-02…). Les noms et coordonnées restent dans des fichiers `*.prive.md`, exclus de git par le `.gitignore` du modèle de projet. `/socle:verifier-projet` contrôle que chaque entretien cité a sa note.
+- Les agents ne lisent le web qu'avec `WebSearch` et `WebFetch` : ni `curl`, ni script de téléchargement, ni identité de navigateur empruntée. Une page qui refuse la lecture automatique est citée par son extrait, avec cette mention.
+- Une étude existante se met à jour volet par volet, sans l'écraser : les nouvelles sources prennent la centaine d'identifiants suivante (S-400…) et la synthèse note la date et l'objet de la mise à jour.
 
 ### Encore ouvertes
 

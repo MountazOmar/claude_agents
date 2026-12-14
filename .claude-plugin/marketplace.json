@@ -18,7 +18,7 @@
       "name": "business",
       "source": "./plugins/business",
       "description": "Vague business : étude de marché sourcée et découverte client (kit d'entretiens, analyse des entretiens). Finance, go-to-market et business plan suivront.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

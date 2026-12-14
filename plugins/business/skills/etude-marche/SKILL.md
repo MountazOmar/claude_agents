@@ -14,7 +14,7 @@ Les fichiers `references/…` cités ci-dessous sont dans le dossier de ce skill
 
 Lis `projet.yaml`, `business/contexte.md`, `business/hypotheses.yaml`, `business/sources.md` et, s'il existe, le dossier `etudes/marche/`. Sans `projet.yaml`, arrête-toi et propose `/socle:nouveau-projet`.
 
-Si une étude existe déjà, demande s'il faut la mettre à jour ou la refaire, au lieu de l'écraser.
+Si une étude existe déjà, ne l'écrase pas. Si l'utilisateur demande de la compléter ou de la corriger, suis « Mettre à jour une étude existante » ; sinon, demande-lui s'il faut la mettre à jour ou la refaire.
 
 ## 2. Cadrer
 
@@ -52,6 +52,19 @@ Quand les trois fichiers existent, lis-les en entier : les arbitrages et la synt
 ## 5. Vérifier
 
 Lance le skill `socle:verifier-projet` et corrige ce qu'il signale, comme une source citée mais absente du registre ou une hypothèse mal formée. Puis relis la synthèse en investisseur sceptique : une affirmation sans appui disparaît ou devient une question ouverte.
+
+## Mettre à jour une étude existante
+
+Quand l'utilisateur veut compléter ou corriger une étude, par exemple un concurrent oublié ou un chiffre à revoir, ne relance que les volets concernés :
+
+1. **Attribue aux nouvelles sources la centaine libre suivante** (S-400 à S-499 après une étude en S-100 à S-399). Un identifiant n'est jamais réutilisé.
+2. **Lance un analyste par volet concerné.** En plus de la consigne habituelle, donne-lui :
+   - le volet existant, à mettre à jour en place ;
+   - ce qu'il faut vérifier ou ajouter ;
+   - la consigne de garder les sources existantes avec leurs identifiants.
+3. **Consolide** comme au § 4 : le script ne reporte que les nouvelles sources, et les hypothèses touchées gardent la trace de leur ancienne valeur dans `source`.
+4. **Mets à jour la synthèse** : les sections touchées, plus une ligne « Mis à jour le AAAA-MM-JJ : … » sous son en-tête. Si la recommandation change, dis-le clairement.
+5. **Vérifie et rends compte**, comme aux § 5 et 6.
 
 ## 6. Rendre compte
 

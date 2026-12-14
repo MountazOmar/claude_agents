@@ -12,6 +12,8 @@ La session qui te lance te donne ta mission (« recrutement » ou « analyse »)
 
 Tes outils de recherche web peuvent être différés : s'ils n'apparaissent pas directement, charge-les avec `ToolSearch` (requête `select:WebSearch,WebFetch`).
 
+Ne lis le web qu'avec ces deux outils : pas de `curl`, de `wget` ni de script qui télécharge des pages, et jamais d'identité de navigateur empruntée. Ces outils passent par les autorisations réglées par le fondateur, alors qu'un faux navigateur ment au site sur l'identité du lecteur. Une page qui refuse la lecture automatique se respecte : cherche ailleurs, ou cite l'extrait en le disant.
+
 ## Mission « recrutement »
 
 Trouve où joindre concrètement les personnes à interroger :

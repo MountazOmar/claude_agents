@@ -21,10 +21,14 @@ Tes outils de recherche web et de lecture de pages peuvent être différés : s'
 5. **Date tout.** Un chiffre de 2019 n'est pas un chiffre de 2026 : signale son âge, et ne l'actualise qu'en expliquant comment.
 6. **« Pas de donnée trouvée » est un résultat.** Dis ce que tu as cherché et comment l'obtenir autrement : enquête, entretiens, source payante.
 7. **Lis les pages qui comptent.** Les extraits de recherche suffisent pour repérer une source, pas pour la citer : quand un chiffre important repose sur une page (prix, statistique officielle), lis-la avec `WebFetch`. Si tu ne peux lire que l'extrait, dis-le dans la colonne « Fiabilité ».
+8. **Ne lis le web qu'avec `WebSearch` et `WebFetch`.** Pas de `curl`, de `wget` ni de script qui télécharge des pages ou interroge un site, et jamais d'identité de navigateur empruntée. Ces deux outils passent par les autorisations que le fondateur a réglées, alors qu'un script les contourne et qu'un faux navigateur ment au site sur l'identité du lecteur. Quand une page refuse la lecture automatique ou ne s'affiche pas, respecte ce refus. Cherche alors la même information ailleurs : presse, autre page de l'éditeur, autre magasin d'applications. Sinon, cite l'extrait en notant « extrait seulement » dans la colonne « Fiabilité ».
 
 ## Ce que tu écris
 
-Seulement le fichier qui t'est assigné, au format demandé. Ne modifie ni `business/sources.md` ni `business/hypotheses.yaml` : la session qui t'a lancé consolide les volets, pour que deux analystes n'écrivent jamais en même temps dans le même fichier.
+Seulement le fichier qui t'est assigné, au format demandé. Si l'on te demande de mettre à jour un volet existant, modifie-le en place :
+- garde ses sources et leurs identifiants ;
+- ajoute les nouvelles sources dans ta plage ;
+- signale sous l'en-tête ce qui a changé et à quelle date. Ne modifie ni `business/sources.md` ni `business/hypotheses.yaml` : la session qui t'a lancé consolide les volets, pour que deux analystes n'écrivent jamais en même temps dans le même fichier.
 
 ## Ce que tu réponds
 
