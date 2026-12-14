@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.3 · 14/12/2026 · Socle v0.2.0 ; vague business commencée avec l'étude de marché, testée sur un premier vrai projet. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.4 · 14/12/2026 · Socle v0.3.0 ; vague business v0.2.0 : étude de marché et découverte client, testées sur un premier vrai projet. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.2.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.1.0 : étude de marché) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.3.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.2.0 : étude de marché, découverte client) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -84,12 +84,16 @@ agent_team/
 │   └── business/
 │       ├── .claude-plugin/plugin.json
 │       ├── agents/
-│       │   └── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
+│       │   ├── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
+│       │   └── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
 │       └── skills/
-│           └── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
+│           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
+│           │   ├── SKILL.md
+│           │   ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
+│           │   └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
+│           └── decouverte-client/  # kit d'entretiens, puis analyse des entretiens et mise à jour des hypothèses
 │               ├── SKILL.md
-│               ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
-│               └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
+│               └── references/     # méthode The Mom Test, formats du kit et de l'analyse
 ├── tests/                          # tests des scripts (pytest, lancé avec uv)
 ├── docs/                           # cartographie, architecture
 ├── CLAUDE.md                       # règles pour faire évoluer la base
@@ -178,14 +182,14 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 | Agent | Mission | Livrables dans le projet | Skills utilisés |
 |---|---|---|---|
 | `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle | `etudes/marche/` | `etude-marche` ; plus tard `scoring-idees` |
-| `chercheur-client` | Client idéal, personas, découverte client | Guides d'entretien, synthèses | `customer-discovery`, `design:user-research`, `design:research-synthesis` |
+| `chercheur-client` | Découverte client : où recruter les personnes à interroger, analyse des entretiens | `etudes/clients/` | `decouverte-client` |
 | `modelisateur-financier` | Unit economics, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown ; Google Sheets sur demande | `unit-economics`, `modele-financier`, `plan-tresorerie` |
 | `strategiste-gtm` | Positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` | `positionnement`, `pricing-saas`, `plan-gtm` |
 | `conseiller-financement` | Sources de financement, dilution, dossiers | `etudes/financement/` | `financement`, `cap-table` |
 | `redacteur` | Business plan, deck, one-pager ; **n'invente aucun chiffre** | `livrables/` | `business-plan`, `pitch-deck` |
 | `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `socle:verifier-projet` |
 
-Construits à ce jour : `analyste-marche` et `/business:etude-marche`. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
+Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `chercheur-client` avec `/business:decouverte-client`. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
@@ -194,12 +198,13 @@ Construits à ce jour : `analyste-marche` et `/business:etude-marche`. Les méth
 | `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses | À construire |
 | `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
 | `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse | Disponible |
+| `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
 | `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital | À construire |
 | `/business:gtm` | Positionnement, pricing, canaux, plan de lancement | À construire |
 | `/business:business-plan` | Chaîne complète jusqu'au business plan et au deck | À construire |
 | `/business:challenge` | Revue critique de n'importe quel livrable business | À construire |
 | `/business:veille` | Veille concurrentielle planifiée | À construire |
-| `/socle:verifier-projet` | Contrôle de cohérence : hypothèses, registre des sources, identifiants cités dans les études et livrables | Disponible |
+| `/socle:verifier-projet` | Contrôle de cohérence : hypothèses, registre des sources, sources (S-…) et entretiens (E-…) cités dans les études et livrables | Disponible |
 
 ### Une hypothèse tracée
 
@@ -229,7 +234,7 @@ churn_mensuel:
 |---|---|---|---|
 | 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
 | 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
-| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | En cours : étude de marché faite, `chercheur-client` à faire |
+| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | Fait : étude de marché et découverte client, testées sur le premier vrai projet |
 | 3. Business : finance | `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | À faire |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
 | 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
@@ -251,6 +256,7 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - L'étude de marché se fait en trois volets (taille et segments, concurrence, clients et environnement), traités en parallèle par trois instances d'`analyste-marche`. Seule la session principale écrit dans `business/sources.md` et `business/hypotheses.yaml`, pour que deux agents n'écrivent jamais dans le même fichier.
 - Chaque étude se termine par `/socle:verifier-projet` : un identifiant de source cité mais absent du registre est une erreur.
 - Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
+- Les notes d'entretien sont pseudonymisées (E-01, E-02…). Les noms et coordonnées restent dans des fichiers `*.prive.md`, exclus de git par le `.gitignore` du modèle de projet. `/socle:verifier-projet` contrôle que chaque entretien cité a sa note.
 
 ### Encore ouvertes
 

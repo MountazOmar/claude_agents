@@ -1,6 +1,6 @@
 ---
 name: verifier-projet
-description: Vérifie la cohérence d'un projet SaaS de la base agent-team — carte d'identité, hypothèses chiffrées, registre des sources, identifiants de sources cités dans business/, etudes/ et livrables/ — et dit comment corriger chaque problème. Utilise ce skill après toute étude ou modification des fichiers de business/, avant de livrer ou de partager un document du projet, et dès que l'utilisateur demande si son projet est cohérent, si ses chiffres sont bien sourcés ou s'il manque des sources.
+description: Vérifie la cohérence d'un projet SaaS de la base agent-team — carte d'identité, hypothèses chiffrées, registre des sources, identifiants de sources (S-…) et d'entretiens (E-…) cités dans business/, etudes/ et livrables/ — et dit comment corriger chaque problème. Utilise ce skill après toute étude ou modification des fichiers de business/, avant de livrer ou de partager un document du projet, et dès que l'utilisateur demande si son projet est cohérent, si ses chiffres sont bien sourcés ou s'il manque des sources.
 ---
 
 # Vérifier la cohérence d'un projet
@@ -39,7 +39,9 @@ Une source disparue du registre, ou une hypothèse marquée « sourcé » sans s
 | chaque hypothèse a valeur, statut, confiance, source et mis_a_jour, avec des valeurs permises | erreur |
 | une hypothèse « sourcé » cite au moins une source S-… | erreur |
 | chaque identifiant S-… cité existe dans `business/sources.md` | erreur |
+| chaque entretien E-… cité a son fichier de notes dans `etudes/clients/entretiens/` | erreur |
 | chaque source du tableau d'une étude figure aussi dans le registre | erreur |
 | les identifiants du registre sont bien formés et uniques | erreur |
 | titre, lien (sans espaces), date de consultation et fiabilité de chaque source | avertissement |
 | sources jamais citées, valeurs non numériques, unités manquantes | avertissement |
+| hypothèse « validé » qui ne cite ni entretien ni source | avertissement |

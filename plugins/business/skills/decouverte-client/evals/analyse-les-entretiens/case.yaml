@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: analyse-les-entretiens
+expected_outcome: |
+  Les six entretiens du projet Salon Pro sont analysés face aux trois hypothèses du plan. La synthèse
+  donne un verdict par hypothèse avec des décomptes, ne compte pas l'enthousiasme de E-04 comme une
+  preuve, relève les surprises (le téléphone pour E-03, Instagram pour E-05), et business/hypotheses.yaml
+  est mis à jour en citant les entretiens.
+context:
+  scaffold_script: place-files.sh
