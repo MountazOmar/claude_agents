@@ -218,3 +218,33 @@ def test_un_lien_avec_des_espaces_est_un_avertissement(projet):
     r = verifier(projet)
     assert r.returncode == 0, r.stdout
     assert "S-003 : lien avec des espaces, qui ne sera pas cliquable" in r.stdout
+
+
+def test_un_entretien_cite_doit_avoir_ses_notes(projet):
+    hypotheses = HYPOTHESES.replace(
+        'statut: estimé\n  confiance: faible\n  source: "milieu de fourchette des concurrents (S-002)"',
+        'statut: validé\n  confiance: moyenne\n  source: "entretiens E-01 et E-02"')
+    ecrire(projet, {"business/hypotheses.yaml": hypotheses,
+                    "etudes/clients/entretiens/E-01.md": "# E-01\n\nGérante, salon de 4 personnes.\n",
+                    "etudes/clients/synthese-entretiens.md": "# Synthèse\n\nPrix accepté par E-01 et E-03.\n"})
+    r = verifier(projet)
+    assert r.returncode == 1
+    assert "prix_mensuel · l'entretien E-02 est cité mais etudes/clients/entretiens/ n'a pas de fichier E-02*.md." in r.stdout
+    assert "etudes/clients/synthese-entretiens.md:3 · l'entretien E-03 est cité" in r.stdout
+    assert "E-01 est cité" not in r.stdout
+
+
+def test_un_exemple_de_nommage_entre_accents_graves_n_est_pas_une_citation(projet):
+    ecrire(projet, {"etudes/clients/plan-entretiens.md": "Nomme les fichiers `E-01.md`, `E-02.md`, etc.\n"})
+    r = verifier(projet)
+    assert r.returncode == 0, r.stdout
+
+
+def test_une_hypothese_validee_sans_preuve_est_un_avertissement(projet):
+    hypotheses = HYPOTHESES.replace(
+        'statut: estimé\n  confiance: faible\n  source: "milieu de fourchette des concurrents (S-002)"',
+        'statut: validé\n  confiance: moyenne\n  source: "confirmé par les clients"')
+    ecrire(projet, {"business/hypotheses.yaml": hypotheses})
+    r = verifier(projet)
+    assert r.returncode == 0, r.stdout
+    assert "prix_mensuel · statut « validé » sans entretien (E-…) ni source (S-…) cité" in r.stdout

@@ -6,8 +6,8 @@
 """Vérifie la cohérence d'un projet SaaS de la base agent-team.
 
 Contrôle la carte d'identité (projet.yaml), les hypothèses (business/hypotheses.yaml),
-le registre des sources (business/sources.md) et les identifiants de sources cités
-dans business/, etudes/ et livrables/. Ne modifie aucun fichier.
+le registre des sources (business/sources.md), les identifiants de sources (S-…) et
+d'entretiens (E-…) cités dans business/, etudes/ et livrables/. Ne modifie aucun fichier.
 
 Codes de sortie : 0 sans erreur (il peut rester des avertissements),
 1 s'il y a au moins une erreur, 2 si le dossier n'est pas un projet.
@@ -36,8 +36,11 @@ COLONNES_REGISTRE = 7
 REGISTRE = "business/sources.md"
 HYPOTHESES = "business/hypotheses.yaml"
 DOSSIERS_LUS = ("business", "etudes", "livrables")
+ENTRETIENS = "etudes/clients/entretiens"
 
 ID_CITE = re.compile(r"\bS-\d{3,}\b")
+ENTRETIEN_CITE = re.compile(r"\bE-\d{2,3}\b")
+CODE_EN_LIGNE = re.compile(r"`[^`]*`")
 ID_VALIDE = re.compile(r"S-\d{3,}")
 DATE = re.compile(r"\d{4}(-\d{2}){0,2}")
 SEPARATEUR = re.compile(r":?-{3,}:?")
@@ -238,12 +241,31 @@ def verifier_hypotheses(racine: Path, registre: dict[str, int], citations: dict[
             rapport.avertissement(ici, f"valeur « {valeur} » non numérique : un calcul ne pourra pas la reprendre telle quelle.")
         if vide(hypothese.get("unite")):
             rapport.avertissement(ici, "pas d'unité.")
+        if (not vide(statut) and normaliser(statut) == "valide"
+                and not ID_CITE.search(str(source)) and not ENTRETIEN_CITE.search(str(source))):
+            rapport.avertissement(ici, "statut « validé » sans entretien (E-…) ni source (S-…) cité dans « source ».")
         texte = " ".join(str(v) for v in hypothese.values() if v is not None)
+        verifier_entretiens(racine, ici, texte, rapport)
         for ident in dict.fromkeys(ID_CITE.findall(texte)):
             citations[ident] = citations.get(ident, 0) + 1
             if ident not in registre:
                 rapport.erreur(ici, f"{ident} est citée mais absente de {REGISTRE}.")
     return len(donnees)
+
+
+def entretien_existe(racine: Path, ident: str) -> bool:
+    return any((racine / ENTRETIENS).glob(f"{ident}*.md"))
+
+
+def message_entretien(ident: str) -> str:
+    return f"l'entretien {ident} est cité mais {ENTRETIENS}/ n'a pas de fichier {ident}*.md."
+
+
+def verifier_entretiens(racine: Path, lieu: str, texte: str, rapport: Rapport) -> None:
+    """Chaque entretien cité (E-07) doit avoir son fichier de notes (etudes/clients/entretiens/E-07*.md)."""
+    for ident in dict.fromkeys(ENTRETIEN_CITE.findall(texte)):
+        if not entretien_existe(racine, ident):
+            rapport.erreur(lieu, message_entretien(ident))
 
 
 def fichiers_a_lire(racine: Path) -> list[Path]:
@@ -263,7 +285,12 @@ def verifier_citations(racine: Path, registre: dict[str, int], citations: dict[s
         relatif = fichier.relative_to(racine).as_posix()
         absentes: dict[str, list[int]] = {}
         definitions_absentes: dict[str, int] = {}
+        entretiens_absents: dict[str, int] = {}
         for numero, ligne in enumerate(lire(fichier).splitlines(), 1):
+            # Un identifiant entre accents graves (`E-01.md`) est un exemple de nommage, pas une citation.
+            for ident in ENTRETIEN_CITE.findall(CODE_EN_LIGNE.sub("", ligne)):
+                if not entretien_existe(racine, ident):
+                    entretiens_absents.setdefault(ident, numero)
             cellules = cellules_de_tableau(ligne)
             if cellules and ID_VALIDE.fullmatch(identifiant(cellules[0])):
                 # Ligne d'un tableau de sources : elle définit la source, sans la citer.
@@ -277,6 +304,8 @@ def verifier_citations(racine: Path, registre: dict[str, int], citations: dict[s
                 citations[ident] = citations.get(ident, 0) + 1
                 if ident not in registre:
                     absentes.setdefault(ident, []).append(numero)
+        for ident, numero in entretiens_absents.items():
+            rapport.erreur(f"{relatif}:{numero}", message_entretien(ident))
         for ident, numero in definitions_absentes.items():
             rapport.erreur(f"{relatif}:{numero}", f"{ident} figure dans le tableau des sources de ce fichier mais pas dans {REGISTRE} : recopie sa ligne dans le registre.")
         for ident, numeros in absentes.items():

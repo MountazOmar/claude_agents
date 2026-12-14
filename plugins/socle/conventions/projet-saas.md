@@ -11,7 +11,7 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `hypotheses.yaml` : toutes les hypothèses chiffrées, tracées.
   - `sources.md` : registre des sources datées.
   - `decisions.md` : journal des décisions.
-- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `finance/`, `gtm/`…).
+- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`…). Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien.
 - `livrables/` : documents finaux.
 
 Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
@@ -27,6 +27,7 @@ Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces
 7. **Actions externes** : un envoi, une publication, une dépense ou une mise en production attend l'accord explicite de l'utilisateur.
 8. **Scripts Python** : dépendances déclarées dans l'en-tête du script (PEP 723), exécution avec `uv run`.
 9. **Langue** : français, en tutoyant l'utilisateur, sauf demande contraire.
+10. **Données personnelles** : les notes d'entretien sont pseudonymisées (E-01, E-02…) et ne contiennent ni nom ni coordonnées. Ceux-ci restent dans des fichiers `*.prive.md`, que le `.gitignore` du projet exclut de git.
 
 ## Formats
 
@@ -43,11 +44,17 @@ churn_mensuel:
   utilise_par: [modele-financier]
 ```
 
+Une hypothèse au statut « validé » s'appuie sur des données du projet, par exemple des entretiens : `source: "entretiens E-03, E-07 et E-12"`.
+
 ### Une source dans `business/sources.md`
 
 | ID | Titre | Lien | Publiée le | Consultée le | Fiabilité | Utilisée pour |
 |---|---|---|---|---|---|---|
 | S-001 | Titre du document | https://… | 2026-03 | 2026-12-14 | moyenne | taille du marché |
+
+### Un entretien dans `etudes/clients/entretiens/`
+
+Un fichier par entretien, nommé par son identifiant (`E-07.md`, ou `E-07-gerante-casablanca.md`), au format de la fiche d'entretien du projet. On le cite par son identifiant (E-07) dans les hypothèses, les synthèses et les livrables.
 
 ### Une décision dans `business/decisions.md`
 
