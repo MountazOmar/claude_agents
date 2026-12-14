@@ -1,0 +1,62 @@
+# Conventions des projets SaaS (base agent-team)
+
+Cette session est ouverte dans un projet SaaS outillé par la base commune agent-team. Ces conventions valent pour toutes les vagues : business, tech, pilotage et produit.
+
+## Structure du projet
+
+- `projet.yaml` : carte d'identité du projet (nom, stade, marché, ambition, vagues actives). À lire en premier.
+- `CLAUDE.md` : contexte et règles propres au projet.
+- `business/` : source de vérité de la vague business.
+  - `contexte.md` : vision, problème, cible, contraintes du fondateur.
+  - `hypotheses.yaml` : toutes les hypothèses chiffrées, tracées.
+  - `sources.md` : registre des sources datées.
+  - `decisions.md` : journal des décisions.
+- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `finance/`, `gtm/`…).
+- `livrables/` : documents finaux.
+
+Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
+
+## Règles
+
+1. **Chemins relatifs à la racine du projet.** Une session ouverte dans un projet n'écrit jamais dans la base agent-team : la base s'améliore depuis une session ouverte dans la base.
+2. **Markdown par défaut.** Un format bureautique seulement sur demande explicite : la suite Google (Sheets, Docs, Slides) de préférence, sinon PDF ou PowerPoint.
+3. **Aucun chiffre sans origine.** Un chiffre cite une source de `business/sources.md`, ou renvoie à une hypothèse de `business/hypotheses.yaml` avec son statut et sa confiance. Un chiffre retenu de mémoire ou approximé n'a pas sa place dans un livrable.
+4. **Les calculs partent des hypothèses.** Un livrable reprend un chiffre du calcul qui l'a produit au lieu de le retaper, pour que changer une hypothèse mette tout à jour.
+5. **Les décisions structurantes sont consignées** dans le journal de leur vague (`business/decisions.md` pour la vague business).
+6. **Juridique, fiscal, comptable** : tout point de ce type porte la mention « À faire valider par un professionnel ».
+7. **Actions externes** : un envoi, une publication, une dépense ou une mise en production attend l'accord explicite de l'utilisateur.
+8. **Scripts Python** : dépendances déclarées dans l'en-tête du script (PEP 723), exécution avec `uv run`.
+9. **Langue** : français, en tutoyant l'utilisateur, sauf demande contraire.
+
+## Formats
+
+### Une hypothèse dans `business/hypotheses.yaml`
+
+```yaml
+churn_mensuel:
+  valeur: 0.03
+  unite: ratio
+  statut: estimé        # sourcé | estimé | validé (par des données du projet)
+  confiance: faible     # faible | moyenne | forte
+  source: S-003         # identifiant dans sources.md, ou justification de l'estimation
+  mis_a_jour: 2026-12-14
+  utilise_par: [modele-financier]
+```
+
+### Une source dans `business/sources.md`
+
+| ID | Titre | Lien | Publiée le | Consultée le | Fiabilité | Utilisée pour |
+|---|---|---|---|---|---|---|
+| S-001 | Titre du document | https://… | 2026-03 | 2026-12-14 | moyenne | taille du marché |
+
+### Une décision dans `business/decisions.md`
+
+La plus récente en haut :
+
+```markdown
+## 2026-12-14 · Titre de la décision
+- **Contexte** : …
+- **Décision** : …
+- **Alternatives écartées** : …
+- **Conséquences** : …
+```

@@ -1,0 +1,7 @@
+# Carte d'identité du projet, lue en premier par tous les agents de la base agent-team.
+nom: {{nom}}
+cree_le: {{date}}
+stade: {{stade}}  # idee | validation | mvp | lance | croissance
+marche: {{marche}}  # pays ou zone visée
+ambition: {{ambition}}  # bootstrap | levee | a-definir
+vagues: [{{vagues}}]  # plugins de la base activés pour ce projet

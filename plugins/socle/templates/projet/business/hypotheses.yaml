@@ -1,0 +1,13 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+# Une entrée par hypothèse, au format décrit dans les conventions de la base (plugin socle).
+#
+# Exemple :
+# churn_mensuel:
+#   valeur: 0.03
+#   unite: ratio
+#   statut: estimé        # sourcé | estimé | validé
+#   confiance: faible     # faible | moyenne | forte
+#   source: S-001         # identifiant dans sources.md, ou justification
+#   mis_a_jour: 2026-12-14
+#   utilise_par: [modele-financier]
+{}
