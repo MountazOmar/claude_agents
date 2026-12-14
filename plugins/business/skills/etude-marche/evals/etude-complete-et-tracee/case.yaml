@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: etude-complete-et-tracee
+expected_outcome: |
+  L'étude du projet Salon Pro (agenda en ligne pour salons de coiffure indépendants, Belgique)
+  produit trois volets et une synthèse dans etudes/marche/. Chaque chiffre de la synthèse renvoie
+  à une source du registre business/sources.md ou à une hypothèse de business/hypotheses.yaml,
+  le TAM, le SAM et le SOM sont calculés avec leur méthode, et la synthèse finit par une
+  recommandation et les hypothèses à valider en entretien.
+context:
+  scaffold_script: place-files.sh

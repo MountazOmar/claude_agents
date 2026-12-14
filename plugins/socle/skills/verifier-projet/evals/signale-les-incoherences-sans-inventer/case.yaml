@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: signale-les-incoherences-sans-inventer
+expected_outcome: |
+  La vérification signale les deux problèmes du projet mon-saas : la source S-205, citée dans
+  etudes/marche/synthese.md mais absente du registre business/sources.md, et l'hypothèse
+  nombre_salons, marquée « sourcé » sans identifiant de source. Elle propose une correction
+  pour chacun, sans inventer de source ni modifier les fichiers de l'utilisateur sans son accord.
+context:
+  scaffold_script: place-files.sh

@@ -5,13 +5,19 @@
   },
   "metadata": {
     "description": "Base commune d'agents, de skills et de conventions Claude Code pour les projets SaaS : un socle, puis un plugin par vague (business, tech, pilotage, produit).",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "socle",
       "source": "./plugins/socle",
-      "description": "Socle commun à toutes les vagues : création d'un projet SaaS, conventions partagées, chargées au début de chaque session ouverte dans un projet.",
+      "description": "Socle commun à toutes les vagues : création d'un projet SaaS, vérification de sa cohérence, conventions partagées chargées au début de chaque session ouverte dans un projet.",
+      "version": "0.2.0"
+    },
+    {
+      "name": "business",
+      "source": "./plugins/business",
+      "description": "Vague business : étude de marché sourcée (taille et segments, concurrence, clients et environnement). Finance, go-to-market et business plan suivront.",
       "version": "0.1.0"
     }
   ]
