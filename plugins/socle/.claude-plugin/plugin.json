@@ -1,0 +1,8 @@
+{
+  "name": "socle",
+  "version": "0.1.0",
+  "description": "Socle commun des projets SaaS : création d'un projet (/socle:nouveau-projet) et conventions partagées par toutes les vagues, chargées au début de chaque session ouverte dans un projet.",
+  "author": {
+    "name": "agent-team"
+  }
+}

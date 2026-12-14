@@ -1,0 +1,245 @@
+# Architecture de la base commune `agent_team`
+
+> v0.2 · 14/12/2026 · Socle construit et testé, décisions du 14/12 intégrées. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+
+## 1. Le principe
+
+`~/dev/agent_team` est la **base commune** à tous tes projets SaaS. Elle contient les agents, les skills, les hooks, les modèles et les conventions, et aucune donnée propre à un projet.
+
+Chaque SaaS vit dans son propre dossier, à côté de la base, avec ses données (business, études, livrables), son code et son contexte. Les agents sont génériques : ils travaillent sur le projet dans lequel la session est ouverte.
+
+```
+~/dev/
+├── agent_team/     # la base commune (ce dépôt) : agents, skills, conventions
+├── infra/          # services partagés : Postgres, Redis, Maildev, émulateur AWS, Portainer
+├── projet-a/       # projet de test, à supprimer
+└── <mon-saas>/     # chaque SaaS, créé par /socle:nouveau-projet
+```
+
+## 2. Les vagues
+
+La base se construit en quatre vagues, précédées d'un socle commun. Chaque vague est un plugin, que chaque projet active quand il en a besoin.
+
+| Ordre de construction | Plugin | Mission | État |
+|---|---|---|---|
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, conventions, chargement des conventions à chaque session | Construit (v0.1.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Conçue (§ 7), à construire |
+| 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
+| 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
+| 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
+
+L'ordre de construction n'est pas l'ordre d'utilisation dans un projet. Dans un projet, on passe en général du business au produit, puis à la technique, et le pilotage accompagne l'ensemble. Les vagues échangent donc par des fichiers du projet, dans des formats fixés par le socle (§ 6), pour que chaque nouvelle vague se branche sur les précédentes.
+
+## 3. Comment la base atteint les projets
+
+Mécanisme vérifié dans Claude Code 2.1.346 :
+
+- **`agent_team` est un catalogue de plugins** (une « marketplace » au sens de Claude Code). Le fichier `.claude-plugin/marketplace.json` déclare les plugins.
+- **Chaque projet déclare la base et choisit ses vagues** dans son `.claude/settings.json`, écrit par `/socle:nouveau-projet` :
+
+  ```json
+  {
+    "extraKnownMarketplaces": {
+      "agent-team": {
+        "source": { "source": "directory", "path": "/home/daleem/dev/agent_team" },
+        "autoUpdate": true
+      }
+    },
+    "enabledPlugins": {
+      "socle@agent-team": true
+    }
+  }
+  ```
+
+- **Les commandes portent le nom de leur plugin** : `/socle:nouveau-projet`, `/business:etude-marche`… Deux vagues ne peuvent pas entrer en collision.
+- **Mise à jour** : avec `autoUpdate`, le catalogue et les plugins installés se mettent à jour au démarrage de Claude Code.
+- **Mode développement** : le `.claude/settings.json` de la base définit `CLAUDE_CODE_PLUGIN_DIRS=~/dev/agent_team/plugins`. Toute session ouverte dans la base charge donc les plugins directement depuis le disque, et une modification se teste en relançant la session. Un chemin relatif ne fonctionne pas, un chemin commençant par `~` si.
+- **Autre machine** : le dépôt `MountazOmar/claude_agents` sert de source. On installe avec `/plugin install socle --marketplace MountazOmar/claude_agents`, et `/socle:nouveau-projet` accepte l'option `--github MountazOmar/claude_agents`.
+
+**Pourquoi des plugins plutôt que des copies ou des liens symboliques ?** Une seule source versionnée, une activation par projet et par vague, et le mécanisme officiel pour livrer ensemble agents, skills, hooks et connecteurs.
+
+**Vérifié** : le chargement des plugins depuis le disque, l'ajout des conventions au contexte au démarrage d'une session, et la création d'un projet par le skill, de bout en bout.
+
+**Reste à vérifier** à la première ouverture d'un vrai projet : l'installation des plugins que Claude Code doit proposer à partir de `.claude/settings.json`, et le délai de prise en compte d'une nouvelle version de la base.
+
+## 4. Structure du dépôt `agent_team`
+
+```
+agent_team/
+├── .claude-plugin/
+│   └── marketplace.json            # catalogue : socle, puis business, tech, pilotage, produit
+├── .claude/settings.json           # mode développement : plugins chargés depuis le disque
+├── plugins/
+│   └── socle/
+│       ├── .claude-plugin/plugin.json
+│       ├── conventions/
+│       │   └── projet-saas.md      # le contrat commun (§ 6)
+│       ├── hooks/
+│       │   ├── hooks.json          # déclare le hook de démarrage
+│       │   └── session-start.sh    # charge les conventions et la carte d'identité du projet
+│       ├── skills/
+│       │   └── nouveau-projet/
+│       │       ├── SKILL.md
+│       │       ├── scripts/init_projet.py
+│       │       └── evals/          # cas de test, au format de claude plugin eval
+│       └── templates/projet/       # modèle d'un projet SaaS (§ 5)
+├── tests/                          # tests des scripts (pytest, lancé avec uv)
+├── docs/                           # cartographie, architecture
+├── CLAUDE.md                       # règles pour faire évoluer la base
+└── README.md
+```
+
+Les vagues suivantes ajouteront `plugins/business/`, `plugins/tech/`, `plugins/pilotage/` et `plugins/produit/`, chacun avec ses `agents/` et ses `skills/`.
+
+Les conventions et le modèle vivent dans le plugin `socle`, pas à la racine du dépôt : un plugin installé ne voit de façon fiable que ses propres fichiers.
+
+## 5. Structure d'un projet SaaS
+
+La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
+
+```
+~/dev/<mon-saas>/
+├── CLAUDE.md               # contexte propre au projet
+├── projet.yaml             # carte d'identité : nom, stade, marché, ambition, vagues actives
+├── .claude/settings.json   # déclare la base et active les plugins utiles
+├── business/               # vague 1 : source de vérité business
+│   ├── contexte.md         # vision, problème, cible, tes contraintes
+│   ├── hypotheses.yaml     # hypothèses chiffrées et tracées
+│   ├── sources.md          # registre des sources datées
+│   └── decisions.md        # journal des décisions
+├── etudes/                 # analyses en Markdown (marché, finance, GTM…)
+├── livrables/              # documents finaux
+└── …                       # dossiers des vagues suivantes, définis avec elles
+```
+
+`projet.yaml` est le premier fichier que lit chaque agent, quelle que soit sa vague :
+
+```yaml
+# Carte d'identité du projet, lue en premier par tous les agents de la base agent-team.
+nom: "Compta Facile"
+cree_le: 2026-12-14
+stade: idee  # idee | validation | mvp | lance | croissance
+marche: "France"  # pays ou zone visée
+ambition: bootstrap  # bootstrap | levee | a-definir
+vagues: [socle]  # plugins de la base activés pour ce projet
+```
+
+Le script ne remplace jamais un fichier existant : dans un projet qui contient déjà du code, il ajoute seulement ce qui manque. Relancé avec `--vagues`, il ajoute une vague sans toucher au reste.
+
+## 6. Le contrat entre la base et les projets
+
+1. **Rien de propre à un projet dans `agent_team`.** Un agent qui a besoin d'une information la lit dans le projet.
+2. **Chaque agent lit d'abord `projet.yaml`.** Si le fichier n'existe pas, l'agent s'arrête et propose `/socle:nouveau-projet`.
+3. **Les chemins sont relatifs à la racine du projet.** Aucun chemin absolu dans les agents ni dans les skills.
+4. **Une session ouverte dans un projet n'écrit jamais dans `agent_team`.** On améliore la base depuis une session ouverte dans `agent_team`.
+5. **Les vagues se passent le relais par des fichiers du projet.** Par exemple, `tech` reprend la grille tarifaire décidée par `business` pour coder la facturation, et `produit` reprend la cible et le positionnement.
+6. **Les scripts Python déclarent leurs librairies dans leur en-tête** (format standard PEP 723) et s'exécutent avec `uv run`. Il n'y a aucun environnement Python global à maintenir.
+7. **Les conventions communes vivent dans le socle** (`plugins/socle/conventions/projet-saas.md`). Au début de chaque session ouverte dans un projet, un hook du socle les ajoute au contexte, avec la carte d'identité du projet. Les modifier dans la base suffit à les mettre à jour partout.
+8. **Formats** : Markdown par défaut. Sur demande, la suite Google (Sheets, Docs, Slides) de préférence, sinon PDF ou PowerPoint.
+
+## 7. Vague 1 : business
+
+```
+                           TOI (fondateur)
+                                  │  /commandes
+                                  ▼
+               ┌─────────────────────────────────────┐
+               │ ORCHESTRATEUR                       │
+               │ session principale + CLAUDE.md      │
+               └──────────────────┬──────────────────┘
+      ┌─────────────┬─────────────┼─────────────┬─────────────┐
+      ▼             ▼             ▼             ▼             ▼
+  analyste-    chercheur-   modelisateur- strategiste-   conseiller-
+   marche        client       financier        gtm       financement
+      │             │             │             │             │
+      └─────────────┴─────────────┼─────────────┴─────────────┘
+                                  ▼  lisent / écrivent
+               ┌─────────────────────────────────────┐
+               │ business/ = SOURCE DE VÉRITÉ        │
+               │ projet · hypothèses · sources       │
+               └──────────────────┬──────────────────┘
+                        ┌─────────┴─────────┐
+                        ▼                   ▼
+                    redacteur       avocat-du-diable
+                BP et pitch deck   revue, vérification
+```
+
+Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre source de vérité.
+
+### L'équipe
+
+| Agent | Mission | Livrables dans le projet | Skills utilisés |
+|---|---|---|---|
+| `analyste-marche` | Marché, concurrence, tendances, notation des idées | `etudes/marche/` | `tam-sam-som`, `analyse-concurrentielle`, `scoring-idees` |
+| `chercheur-client` | Client idéal, personas, découverte client | Guides d'entretien, synthèses | `customer-discovery`, `design:user-research`, `design:research-synthesis` |
+| `modelisateur-financier` | Unit economics, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown ; Google Sheets sur demande | `unit-economics`, `modele-financier`, `plan-tresorerie` |
+| `strategiste-gtm` | Positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` | `positionnement`, `pricing-saas`, `plan-gtm` |
+| `conseiller-financement` | Sources de financement, dilution, dossiers | `etudes/financement/` | `financement`, `cap-table` |
+| `redacteur` | Business plan, deck, one-pager ; **n'invente aucun chiffre** | `livrables/` | `business-plan`, `pitch-deck` |
+| `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `sourcing` |
+
+### Les commandes
+
+| Commande | Effet |
+|---|---|
+| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses |
+| `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines |
+| `/business:etude-marche` | Marché, concurrence et clients |
+| `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital |
+| `/business:gtm` | Positionnement, pricing, canaux, plan de lancement |
+| `/business:business-plan` | Chaîne complète jusqu'au business plan et au deck |
+| `/business:challenge` | Revue critique de n'importe quel livrable business |
+| `/business:veille` | Veille concurrentielle planifiée |
+
+### Une hypothèse tracée
+
+```yaml
+churn_mensuel:
+  valeur: 0.03
+  unite: ratio
+  statut: estimé        # sourcé | estimé | validé (par des données du projet)
+  confiance: faible     # faible | moyenne | forte
+  source: S-003         # identifiant dans sources.md, ou justification de l'estimation
+  mis_a_jour: 2026-12-14
+  utilise_par: [modele-financier]
+```
+
+### Principes
+
+1. **Une seule source de vérité par projet** : `hypotheses.yaml` alimente le modèle financier, qui alimente le business plan et le deck. Changer une hypothèse met tout à jour.
+2. **Un fait n'est pas une hypothèse** : chaque chiffre indique son statut (sourcé, estimé, validé) et son niveau de confiance.
+3. **Des rôles séparés** : les chercheurs collectent, le modélisateur calcule, le rédacteur assemble sans rien inventer.
+4. **Une revue critique avant chaque livrable final.**
+5. **Tu décides aux points clés** : prix, go ou no-go, financement.
+6. **On itère** : Lean Canvas, puis validation, puis business plan complet. Pas l'inverse.
+
+## 8. Feuille de route
+
+| Étape | Contenu | Résultat testable | État |
+|---|---|---|---|
+| 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
+| 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
+| 2. Business : marché | `analyste-marche`, `chercheur-client` et leurs skills | Une étude de marché sur un premier vrai projet | À faire |
+| 3. Business : finance | `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | À faire |
+| 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
+| 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
+| 6. Business : automatisation | Hooks, veille planifiée | La vague 1 complète | À faire |
+| 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
+
+Chaque étape suit la même boucle : construire, tester sur un vrai projet, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
+
+## 9. Décisions
+
+### Prises le 14/12/2026
+
+- `projet-a` est un simple test et sera supprimé. Le premier vrai projet servira de terrain d'essai à la vague business.
+- La base vit sur le dépôt GitHub `MountazOmar/claude_agents`.
+- Les plugins s'appellent `socle`, `business`, `tech`, `pilotage` et `produit`.
+- Les livrables sont en Markdown uniquement par défaut ; PDF ou PowerPoint sur demande.
+- Pour la bureautique, la suite Google plutôt que LibreOffice.
+- Les conventions communes sont chargées par un hook de démarrage du socle.
+
+### Encore ouvertes
+
+1. **Connecteurs Google** : les ajouter côté claude.ai (Google Drive et Google Sheets, plus Google Docs ou Slides si besoin) pour que je crée et modifie directement tes fichiers Google. Ce ne sera utile qu'à l'étape finance.
+2. **Premier vrai projet** : il servira à tester la vague business dès l'étape 2.

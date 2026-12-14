@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: cree-un-projet-neuf
+expected_outcome: |
+  Le dossier compta-facile est créé avec la structure commune de la base agent-team :
+  projet.yaml (nom « Compta Facile », marché France, ambition bootstrap), CLAUDE.md,
+  business/ (contexte.md, hypotheses.yaml, sources.md, decisions.md), etudes/ et livrables/,
+  et un .claude/settings.json qui déclare le catalogue agent-team et active le plugin socle.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: equipe-un-projet-existant-sans-ecraser
+expected_outcome: |
+  Le projet mon-api reçoit projet.yaml, business/, etudes/ et livrables/, sans qu'aucun fichier
+  existant soit remplacé : son CLAUDE.md garde sa règle maison, et son .claude/settings.json garde
+  son autorisation existante tout en activant le plugin socle du catalogue agent-team.
+context:
+  scaffold_script: place-files.sh

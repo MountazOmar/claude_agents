@@ -1,0 +1,178 @@
+# Cartographie des capacités : système d'agents pour tes projets SaaS
+
+> v0.3 · 14/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+
+**Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les construire, les piloter et les concevoir. Elle se construit en quatre vagues : business, réalisation technique, gestion de projet, puis produit et UX/UI.
+
+## Légende
+
+| Statut | Signification |
+|---|---|
+| 🟢 Autonome | Je le fais seul, de façon fiable |
+| 🟡 Outillé | Je le fais avec un outil (web, Python, fichiers) ; la qualité dépend des sources et des hypothèses |
+| 🟠 À brancher | Possible après une installation ou une connexion |
+| 🔴 Hors de portée | Je prépare, mais c'est toi (ou un professionnel) qui fais ou valides |
+
+## 1. Vue d'ensemble
+
+| Couche | Ce que ça couvre | Statut |
+|---|---|---|
+| Méthode et raisonnement | Frameworks (TAM/SAM/SOM, jobs-to-be-done, Lean Canvas, positionnement, pricing…), rédaction, structuration, critique | 🟢 |
+| Recherche | Recherche web rapide ou approfondie, lecture de pages, recherche multi-agents en parallèle | 🟡 |
+| Calcul | Modèle financier, scénarios, sensibilité, Monte Carlo en Python | 🟢 via `uv run`, sans installation globale |
+| Développement | Code, tests, conteneurs, versionnement | 🟢 |
+| Production de documents | Markdown par défaut ; sur demande, Google Sheets, Docs et Slides, PDF ou PowerPoint ; pages interactives, graphiques | 🟢 Markdown · 🟠 suite Google (connecteurs à ajouter) |
+| Orchestration | Sous-agents, skills, plugins, commandes, hooks, tâches planifiées, mémoire | 🟢 |
+| Intégrations | Notion, Slack, Linear, Atlassian, Intercom, Figma… ; Stripe, analytics, CRM via MCP | 🟠 |
+| Monde réel | Parler aux clients, vendre, signer, lever des fonds, valider juridiquement, mettre en production sans ton accord | 🔴 |
+
+## 2. Vague 1 : capacités business
+
+### 2.1 Étude de marché (et choix de l'idée)
+
+| Je peux produire | Comment | Statut | Fiabilité |
+|---|---|---|---|
+| Génération et notation d'idées de SaaS | Recherche de douleurs (avis négatifs, forums, communautés) puis grille : intensité du problème, disposition à payer, accès aux clients, concurrence, faisabilité en solo, délai avant le premier revenu | 🟡 | Aide à la décision, pas une garantie |
+| Taille de marché TAM / SAM / SOM | Triangulation top-down (rapports publics) et bottom-up (nombre de cibles × prix × taux de pénétration réaliste) | 🟡 | Moyenne ; le bottom-up est le plus défendable |
+| Panorama concurrentiel | Concurrents directs, indirects et substituts : prix publics, fonctionnalités, positionnement, levées de fonds, avis clients | 🟡 | Haute pour ce qui est public et daté |
+| Douleurs et attentes des clients | Analyse des avis (G2, Capterra, magasins d'applications), Reddit, forums métiers | 🟡 | Signal qualitatif, pas statistique |
+| Tendances et réglementation | Veille web, textes officiels | 🟡 | Tout point juridique est vérifié à la source |
+| Client idéal (ICP), personas, segments, jobs-to-be-done | Frameworks et données collectées | 🟢 | Hypothèses à confirmer en entretien |
+
+Limite principale : pas d'accès aux bases payantes (Statista, Gartner, Crunchbase Pro, Similarweb, Semrush, Ahrefs…). 🟠 Si tu as des exports ou des clés API, je les exploite.
+
+### 2.2 Étude de rentabilité (unit economics)
+
+| Je peux produire | Détail | Statut |
+|---|---|---|
+| Unit economics | Revenu moyen par compte (ARPA), marge brute, coût d'acquisition (CAC) par canal, churn (clients et revenu), valeur vie client (LTV), ratio LTV/CAC, délai de récupération du CAC, rétention nette (NRR) | 🟢 calcul · 🟡 benchmarks |
+| Coût de revient | Hébergement et coût par utilisateur, frais de paiement, support, outils ; **coût des API d'IA si ton SaaS en utilise**, souvent le poste qui détruit la marge | 🟡 |
+| Point mort | Nombre de clients et revenu mensuel récurrent (MRR) nécessaires pour couvrir les charges, **ta rémunération comprise** | 🟢 |
+| Scénarios et sensibilité | Pessimiste, réaliste, optimiste ; quelles hypothèses font le plus bouger le résultat ; simulation Monte Carlo | 🟡 Python via `uv run` |
+| Modèle financier vivant | Calcul sur 36 mois en Python à partir de `hypotheses.yaml`, restitué en tableaux Markdown ; sur demande, un Google Sheets avec formules | 🟢 calcul · 🟠 Google Sheets (connecteurs à ajouter, ou fichier .xlsx à importer) |
+
+La mécanique de calcul est sûre, mais le résultat ne vaut que ce que valent les hypothèses. D'où la traçabilité de chaque hypothèse (voir l'architecture, § 7).
+
+### 2.3 Besoin en capital et financement
+
+| Je peux produire | Détail | Statut |
+|---|---|---|
+| Plan de trésorerie mensuel sur 24 à 36 mois | Consommation de trésorerie (burn), runway, creux de trésorerie | 🟢 |
+| Calcul du besoin | Creux de trésorerie maximal plus un coussin de sécurité | 🟢 |
+| Stratégie de financement | Bootstrap, préventes et abonnements annuels prépayés, non-dilutif (subventions, prêts d'honneur, aides publiques), banque, business angels, fonds de capital-risque, selon ton ambition | 🟡 dispositifs vérifiés à date et selon ton pays |
+| Dilution et table de capitalisation | Simulation des tours, valorisation pré et post-money, réserve d'options (BSPCE en France) | 🟢 |
+| Dossiers | Executive summary, pitch deck, one-pager investisseur, dossier de prêt ou de subvention, liste de contrôle de la data room | 🟢 rédaction en Markdown · 🟠 suite Google ou PDF sur demande |
+
+🔴 Pas de conseil juridique, fiscal ou comptable certifié (forme juridique, TVA, statuts et crédits d'impôt comme JEI ou CIR/CII en France, BSPCE) : je prépare et j'explique, un expert-comptable ou un avocat valide.
+
+### 2.4 Business plan
+
+| Je peux produire | Détail | Statut |
+|---|---|---|
+| Lean Canvas ou Business Model Canvas | Version d'une page, pour itérer vite | 🟢 |
+| Business plan complet | Résumé, problème et solution, marché, concurrence, modèle économique, go-to-market, opérations, équipe, prévisionnel, risques, besoin de financement | 🟢 rédaction · 🟡 chiffres |
+| Versions par lecteur | Banque, organisme public, business angel, fonds, futur associé | 🟢 |
+| Cohérence | Tous les chiffres viennent du modèle financier, jamais retapés à la main | Règle du système |
+
+Format par défaut : Markdown dans le projet. Sur demande : Google Docs ou Slides, PDF, PowerPoint.
+
+### 2.5 Go-to-market
+
+| Je peux produire | Détail | Statut |
+|---|---|---|
+| Positionnement et messages | Méthode d'April Dunford : alternatives réelles du client, attributs uniques, valeur apportée, cible la plus réceptive, catégorie de marché | 🟢 |
+| Pricing et packaging | Métrique de valeur, paliers, freemium ou essai gratuit, remise annuelle, comparaison des prix concurrents, enquête de sensibilité au prix (Van Westendorp) | 🟢 · 🟡 benchmarks |
+| Choix des canaux | SEO et contenu, prospection directe, communautés, croissance par le produit, partenariats, marketplaces et intégrations, lancements, publicité ; chaque canal noté selon ta cible et ton budget | 🟢 |
+| Plan de lancement sur 90 jours | Objectifs, expériences priorisées (score ICE), métriques du funnel | 🟢 |
+| Contenus | Landing page, séquences d'emails, scripts de prospection, posts | 🟢 |
+| Découverte client | Guides d'entretien (approche *The Mom Test*), questionnaires, synthèse des entretiens | 🟢 |
+
+🔴 Je n'exécute pas les campagnes (envoi d'emails, publicité, appels). 🟠 Une partie devient possible via des intégrations, toujours avec ton accord. La prospection B2B doit respecter le RGPD.
+
+### 2.6 Transverse : contrôle qualité et décision
+
+- **Avocat du diable et pré-mortem** : chaque hypothèse est attaquée, les failles sont listées. 🟢
+- **Vérification des sources** : chaque chiffre est relié à une source datée ou étiqueté « hypothèse ». 🟡
+- **Cohérence entre documents** : étude de marché, modèle financier, business plan et deck racontent la même histoire. 🟢
+- **Mémos de décision** (go, no-go, pivot) avec des critères posés à l'avance. 🟢
+
+## 3. Vagues 2 à 4 : aperçu
+
+Chaque vague aura sa propre cartographie détaillée au moment de la construire. Voici déjà ce que je couvre.
+
+| Vague | Ce que je sais faire | Déjà disponible | Limites ou à brancher |
+|---|---|---|---|
+| 2. Réalisation technique | Architecture, code back et front, base de données et migrations, authentification, facturation (Stripe), tests, revue de code, sécurité, conteneurs, intégration continue | git, GitHub CLI connecté, Docker et Compose, uv, services partagés de `~/dev/infra` ; commandes intégrées `/code-review`, `/security-review`, `/simplify` ; travail en parallèle dans des copies de travail séparées (worktrees) | 🔴 mise en production, secrets et dépenses cloud soumis à ton accord ; 🟠 comptes cloud à configurer |
+| 3. Gestion de projet | Découpage en lots et en tâches, estimation, planning, suivi d'avancement à partir de git, registre des risques, comptes rendus, rétrospectives | Fichiers du projet, tâches planifiées (point d'avancement hebdomadaire) | 🟠 Linear ou Atlassian à autoriser ; Asana est configuré mais sa connexion échoue ; les estimations restent indicatives |
+| 4. Produit et UX/UI | Roadmap, priorisation, spécifications (PRD), récits utilisateurs et critères d'acceptation, recherche utilisateur, parcours, prototypes cliquables, design system, critique de design, accessibilité, textes d'interface | Skills `design:*` (recherche utilisateur, synthèse, critique, design system, handoff, accessibilité, textes) ; Artifacts pour les prototypes | 🟠 Figma à autoriser ; 🔴 je ne remplace pas les tests avec de vrais utilisateurs ; une identité visuelle forte demande tes références |
+
+## 4. Boîte à outils disponible ici
+
+État vérifié sur ta machine le 14/12/2026.
+
+| Capacité | Outil | Usage | Statut |
+|---|---|---|---|
+| Recherche web rapide | WebSearch (mode standard) | Prix des concurrents, chiffres ponctuels, actualité | 🟢 |
+| Recherche approfondie | WebSearch (mode extended), skill `deep-research` (sous-agents en parallèle) | Étude de marché, panorama concurrentiel | 🟢 |
+| Lecture de pages | Agent `web-fetch` | Pages de prix, rapports publics, avis | 🟢 sauf pages derrière une connexion |
+| Calcul | Bash, Python 3.14 et uv | Modèle financier, scénarios, Monte Carlo | 🟢 chaque script déclare ses librairies et `uv run` les installe à la volée (testé) |
+| Tableur | Google Sheets (skill `google-workspace`), ou fichier .xlsx | Modèle financier, sur demande | 🟠 connecteurs Google Drive et Google Sheets à ajouter dans claude.ai ; à défaut, fichier .xlsx à importer dans Google Drive (génération testée) |
+| Documents | Google Docs (skill `google-workspace`) | Business plan à partager, sur demande | 🟠 connecteur Google Docs à ajouter ; Markdown par défaut |
+| Présentations | Google Slides (skill `google-workspace`), ou skill `pptx` | Pitch deck, sur demande | 🟠 connecteur Google Slides à ajouter ; un fichier .pptx demanderait d'installer Node.js |
+| PDF | Skill `pdf` | Business plan, dossiers de financement, sur demande | 🟡 librairies Python via `uv run`, pas encore testé |
+| Documents partageables | Claude Docs (skill `docs`) | Business plan commentable, export Word ou PDF | 🟢 sans installation |
+| Pages interactives | Artifacts | Simulateur de rentabilité, tableau de bord des KPI, prototypes, formulaires qui conservent leurs données | 🟢 sans installation |
+| Graphiques | Skill `dataviz`, outil `chart` | MRR, trésorerie, scénarios | 🟢 |
+| Développement | git, GitHub CLI connecté, Docker et Compose, services partagés de `~/dev/infra` | Vague 2 : code, tests, conteneurs | 🟢 |
+| Recherche utilisateur et design | Skills `design:*` | Guides d'entretien, synthèses, critique, design system, accessibilité, textes d'interface | 🟢 |
+| Sous-agents | Outil Agent | Rôles spécialisés, travail en parallèle | 🟢 |
+| Création de skills | Skill `skill-creator` | Créer, tester (evals) et optimiser nos skills | 🟢 |
+| Automatisation | Skill `schedule` (agents planifiés dans le cloud), `/loop`, hooks | Veille concurrentielle hebdomadaire, point d'avancement, revue des KPI | 🟢 |
+| Mémoire | `CLAUDE.md`, fichiers des projets, mémoire persistante | Continuité entre les sessions | 🟢 |
+| Connecteurs | Notion, Slack, Linear, Atlassian, Intercom, Figma | Documents, notifications, gestion de projet, retours clients, maquettes | 🟠 à autoriser dans les réglages des connecteurs claude.ai ou via `/mcp` ; Asana est configuré mais sa connexion échoue, à réessayer |
+| Données métier | Serveurs MCP (Stripe, analytics, CRM, Google Sheets…) | Métriques réelles après le lancement | 🟠 à brancher |
+
+## 5. Les briques Claude Code pour construire le système
+
+| Brique | Où, dans notre système | Rôle | Exemple |
+|---|---|---|---|
+| Catalogue de plugins | `agent_team/.claude-plugin/marketplace.json` | **La distribution** : la base commune, que chaque projet déclare | `agent-team` |
+| Plugin | `agent_team/plugins/<nom>/`, décrit par `.claude-plugin/plugin.json` | **Un paquet par vague**, activé projet par projet | `socle`, `business`, puis `tech`, `pilotage`, `produit` |
+| Sous-agent | `agents/<nom>.md` dans un plugin | **Un collaborateur** : contexte séparé, prompt système, outils et modèle dédiés ; il rend un résumé | `analyste-marche`, `modelisateur-financier` |
+| Skill | `skills/<nom>/SKILL.md` dans un plugin, avec `scripts/`, `references/`, `assets/` | **Un savoir-faire** : méthode, scripts et modèles, chargé seulement quand il sert | `unit-economics`, `tam-sam-som` |
+| Workflow | Skill invocable en `/plugin:nom` | **Un processus** qui enchaîne agents et skills dans un ordre défini | `/business:etude-marche` |
+| Hooks | `hooks/hooks.json` dans un plugin, ou `.claude/settings.json` | **Garde-fous automatiques** déclenchés par des événements (avant ou après un outil, fin de tâche, début de session) | Recalculer le modèle quand une hypothèse change ; bloquer un livrable sans sources |
+| MCP | `.mcp.json` dans un plugin ou un projet | **Connecteurs** vers des données et des outils externes | Stripe, Notion, Google Sheets |
+| `CLAUDE.md` | Racine de chaque projet, et de la base | **La constitution** : contexte et règles, chargés à chaque session | Le contexte propre à un SaaS |
+| Tâches planifiées | Skill `schedule` | **Agents récurrents** dans le cloud | Veille concurrentielle chaque lundi |
+| Agent SDK | Code Python ou TypeScript | **Alternative** : application autonome hors de Claude Code | Plus tard, pour automatiser hors de l'éditeur |
+
+**Règle de conception**
+
+- **Plugin = une vague** : chaque projet n'active que ce dont il a besoin.
+- **Skill = comment faire** : une méthode réutilisable, partagée par plusieurs agents.
+- **Agent = qui le fait** : un rôle avec sa propre fenêtre de contexte, idéal pour les tâches qui lisent beaucoup (recherche web, analyse de documents) sans encombrer la session principale.
+- **Workflow = quand et dans quel ordre.**
+- **Fichiers du projet = mémoire partagée** : les agents se passent le travail par des fichiers, pas par la conversation.
+
+## 6. Limites et garde-fous
+
+| Limite | Risque | Garde-fou dans le système |
+|---|---|---|
+| Pas de bases de données payantes | Chiffres de marché partiels | Triangulation, priorité au bottom-up ; tu peux fournir des exports |
+| Erreurs possibles sur des chiffres ou des citations | Un faux chiffre dans le business plan | Chaque chiffre porte une source (URL et date) ou l'étiquette « hypothèse » ; un agent vérifie |
+| Rapports publics biaisés (« un marché de X milliards ») | TAM gonflé | Registre des sources avec niveau de confiance |
+| Connaissances arrêtées à juin 2026 | Informations périmées | Recherche web systématique pour tout ce qui est daté |
+| Pas de mémoire entre sessions en dehors des fichiers | Perte de contexte | Tout est écrit dans les fichiers du projet |
+| Fenêtre de contexte limitée | Une grosse étude déborde | Sous-agents, livrables écrits en fichiers, résumés courts |
+| Pas de validation juridique, fiscale ou comptable | Erreur légale | Points marqués « à faire valider par un professionnel » |
+| Je ne remplace pas tes clients | Validation illusoire | Entretiens, préventes et liste d'attente sont des critères obligatoires pour passer à l'étape suivante |
+| Pas d'action dans le monde réel sans intégration ni accord | Action non voulue | Toute action externe (envoi, publication, mise en production, dépense) est soumise à ton approbation |
+
+## 7. Architecture
+
+L'architecture est décrite dans [01-architecture.md](01-architecture.md) : la base commune sous forme de catalogue de plugins (un socle, puis un plugin par vague), la structure de chaque projet SaaS, le contrat entre la base et les projets, le détail de la vague 1 et la feuille de route.
+
+## 8. Ce dont j'ai besoin pour la suite
+
+Les questions sur un SaaS en particulier (idée, marché, ambition, ressources) ne conditionnent plus la construction de la base : la commande d'accueil `/business:demarrer` les posera pour chaque projet. Les décisions à prendre pour construire la base sont listées dans [01-architecture.md](01-architecture.md), section 9.
