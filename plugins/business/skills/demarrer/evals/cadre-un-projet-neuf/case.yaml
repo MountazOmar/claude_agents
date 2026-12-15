@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: cadre-un-projet-neuf
+expected_outcome: |
+  Le projet Planning Auto-École est cadré : contexte rempli avec les mots de la fondatrice, ambition
+  « bootstrap » et décision consignée, budget et temps enregistrés comme des choix de la fondatrice,
+  revenu visé laissé à confirmer puisqu'il reste vague, et un cadrage qui n'invente aucun prix.
+context:
+  scaffold_script: place-files.sh

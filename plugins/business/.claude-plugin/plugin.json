@@ -1,7 +1,7 @@
 {
   "name": "business",
-  "version": "0.2.1",
-  "description": "Vague business de la base agent-team : étude de marché sourcée (taille et segments, concurrence, clients et environnement) et découverte client (kit d'entretiens, analyse des entretiens). Finance, go-to-market et business plan suivront.",
+  "version": "0.3.0",
+  "description": "Vague business de la base agent-team : cadrage du projet avec le fondateur (objectif et moyens), étude de marché sourcée (taille et segments, concurrence, clients et environnement) et découverte client (kit d'entretiens, analyse des entretiens). Finance, go-to-market et business plan suivront.",
   "author": {
     "name": "agent-team"
   }
