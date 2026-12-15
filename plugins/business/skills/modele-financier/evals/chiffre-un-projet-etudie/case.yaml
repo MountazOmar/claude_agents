@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: chiffre-un-projet-etudie
+expected_outcome: |
+  Le modèle financier de Salon Pro est construit à partir de ses hypothèses : une structure tracée
+  dans etudes/finance/modele.yaml, un prévisionnel produit par le script, des entrées manquantes
+  estimées et justifiées, et une synthèse qui dit, avec les chiffres du calcul, quand le projet
+  s'équilibre, combien il faut avant, et si les 1 500 € par mois sont atteints.
+context:
+  scaffold_script: place-files.sh

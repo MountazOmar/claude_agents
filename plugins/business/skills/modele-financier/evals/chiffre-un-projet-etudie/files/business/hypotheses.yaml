@@ -1,0 +1,65 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+nombre_salons_independants:
+  valeur: 11800
+  unite: salons
+  statut: sourcé
+  confiance: moyenne
+  source: S-101
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+absences_par_semaine:
+  valeur: 3
+  unite: rendez-vous non honorés par salon et par semaine
+  statut: estimé
+  confiance: faible
+  source: "témoignages lus dans la presse professionnelle, sans mesure"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+part_salons_sans_logiciel:
+  valeur: 0.6
+  unite: ratio
+  statut: estimé
+  confiance: faible
+  source: "aucune donnée publique ; estimation de l'étude de marché"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+prix_mensuel:
+  valeur: 39
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "aligné sur le bas de la fourchette des concurrents (S-201)"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+budget_depart:
+  valeur: 800
+  unite: EUR
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « 800 € pour démarrer »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage]
+heures_par_semaine:
+  valeur: 6
+  unite: heures par semaine
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « je peux y travailler le samedi, environ 6 heures »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage]
+revenu_mensuel_vise:
+  valeur: 1500
+  unite: EUR net par mois
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « je veux en tirer 1 500 € net par mois d'ici un an »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage]
+delai_revenu_vise_mois:
+  valeur: 12
+  unite: mois à partir du 2026-12-14
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « d'ici un an »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage]
