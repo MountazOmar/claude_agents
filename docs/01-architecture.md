@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.4 · 14/12/2026 · Socle v0.3.0 ; vague business v0.2.0 : étude de marché et découverte client, testées sur un premier vrai projet. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.5 · 15/12/2026 · Socle v0.4.0 ; vague business v0.3.0 : cadrage, étude de marché et découverte client, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -60,7 +60,7 @@ Mécanisme vérifié dans Claude Code 2.1.346 :
 
 **Vérifié** : le chargement des plugins depuis le disque, l'ajout des conventions au contexte au démarrage d'une session, et la création d'un projet par le skill, de bout en bout.
 
-**Reste à vérifier** à la première ouverture d'un vrai projet : l'installation des plugins que Claude Code doit proposer à partir de `.claude/settings.json`, et le délai de prise en compte d'une nouvelle version de la base.
+**Reste à vérifier** à la première ouverture d'un projet : l'installation des plugins que Claude Code doit proposer à partir de `.claude/settings.json`, et le délai de prise en compte d'une nouvelle version de la base.
 
 ## 4. Structure du dépôt `agent_team`
 
@@ -235,20 +235,20 @@ churn_mensuel:
 |---|---|---|---|
 | 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
 | 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
-| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | Fait : étude de marché et découverte client, testées sur le premier vrai projet |
+| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un cas d'essai | Fait : étude de marché et découverte client, testées sur le cas d'essai |
 | 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | En cours : cadrage fait |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
 | 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
 | 6. Business : automatisation | Hooks, veille planifiée | La vague 1 complète | À faire |
 | 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
-Chaque étape suit la même boucle : construire, tester sur un vrai projet, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
+Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
 
 ## 9. Décisions
 
 ### Prises le 14/12/2026
 
-- `projet-a` est un simple test et sera supprimé. Le premier vrai projet servira de terrain d'essai à la vague business.
+- `projet-a` est un simple test et sera supprimé.
 - La base vit sur le dépôt GitHub `MountazOmar/claude_agents`.
 - Les plugins s'appellent `socle`, `business`, `tech`, `pilotage` et `produit`.
 - Les livrables sont en Markdown uniquement par défaut ; PDF ou PowerPoint sur demande.
@@ -256,7 +256,7 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - Les conventions communes sont chargées par un hook de démarrage du socle.
 - L'étude de marché se fait en trois volets (taille et segments, concurrence, clients et environnement), traités en parallèle par trois instances d'`analyste-marche`. Seule la session principale écrit dans `business/sources.md` et `business/hypotheses.yaml`, pour que deux agents n'écrivent jamais dans le même fichier.
 - Chaque étude se termine par `/socle:verifier-projet` : un identifiant de source cité mais absent du registre est une erreur.
-- Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
+- La vague business se teste sur un cas fictif, étudié avec de vraies données. Ses données restent dans son dossier, hors de ce dépôt public. Pour ce cas, les choix du fondateur sont des valeurs d'essai fixées par Claude.
 - Les notes d'entretien sont pseudonymisées (E-01, E-02…). Les noms et coordonnées restent dans des fichiers `*.prive.md`, exclus de git par le `.gitignore` du modèle de projet. `/socle:verifier-projet` contrôle que chaque entretien cité a sa note.
 - Les agents ne lisent le web qu'avec `WebSearch` et `WebFetch` : ni `curl`, ni script de téléchargement, ni identité de navigateur empruntée. Une page qui refuse la lecture automatique est citée par son extrait, avec cette mention.
 - Les choix du fondateur (budget de départ, temps disponible, revenu visé, prix retenu) sont des hypothèses au statut « décidé ». Les calculs s'en servent ; aucune recherche ne les remplace, seul le fondateur les change.
