@@ -22,8 +22,10 @@ Qui paie, qui utilise, où les trouver.
 
 - Temps disponible :
 - Budget de départ :
+- Financement :
 - Revenu nécessaire, et à partir de quand :
 - Compétences et réseau :
+- Pays de résidence et de facturation :
 
 ## Questions ouvertes
 

@@ -23,7 +23,7 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
 | 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.3.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.2.1 : étude de marché, découverte client) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.3.0 : cadrage, étude de marché, découverte client) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -87,6 +87,7 @@ agent_team/
 │       │   ├── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
 │       │   └── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
 │       └── skills/
+│           ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
 │           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
 │           │   ├── SKILL.md
 │           │   ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
@@ -118,7 +119,7 @@ La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
 │   ├── hypotheses.yaml     # hypothèses chiffrées et tracées
 │   ├── sources.md          # registre des sources datées
 │   └── decisions.md        # journal des décisions
-├── etudes/                 # analyses en Markdown (marché, finance, GTM…)
+├── etudes/                 # analyses en Markdown : cadrage.md, puis marché, clients, finance, GTM…
 ├── livrables/              # documents finaux
 └── …                       # dossiers des vagues suivantes, définis avec elles
 ```
@@ -189,13 +190,13 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 | `redacteur` | Business plan, deck, one-pager ; **n'invente aucun chiffre** | `livrables/` | `business-plan`, `pitch-deck` |
 | `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `socle:verifier-projet` |
 
-Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `chercheur-client` avec `/business:decouverte-client`. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
+Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:etude-marche`, et `chercheur-client` avec `/business:decouverte-client`. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
 | Commande | Effet | État |
 |---|---|---|
-| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses | À construire |
+| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, moyens. Remplit `business/contexte.md`, `projet.yaml` et les premières hypothèses (statut « décidé »), puis confronte l'objectif aux moyens dans `etudes/cadrage.md` | Disponible |
 | `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
 | `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse. Une étude existante se met à jour volet par volet | Disponible |
 | `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
@@ -212,7 +213,7 @@ Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `che
 churn_mensuel:
   valeur: 0.03
   unite: ratio
-  statut: estimé        # sourcé | estimé | validé (par des données du projet)
+  statut: estimé        # sourcé | estimé | validé (par des données du projet) | décidé (par le fondateur)
   confiance: faible     # faible | moyenne | forte
   source: S-003         # identifiant dans sources.md, ou justification de l'estimation
   mis_a_jour: 2026-12-14
@@ -222,7 +223,7 @@ churn_mensuel:
 ### Principes
 
 1. **Une seule source de vérité par projet** : `hypotheses.yaml` alimente le modèle financier, qui alimente le business plan et le deck. Changer une hypothèse met tout à jour.
-2. **Un fait n'est pas une hypothèse** : chaque chiffre indique son statut (sourcé, estimé, validé) et son niveau de confiance.
+2. **Un fait n'est pas une hypothèse** : chaque chiffre indique son statut (sourcé, estimé, validé, ou décidé quand c'est un choix du fondateur) et son niveau de confiance.
 3. **Des rôles séparés** : les chercheurs collectent, le modélisateur calcule, le rédacteur assemble sans rien inventer.
 4. **Une revue critique avant chaque livrable final.**
 5. **Tu décides aux points clés** : prix, go ou no-go, financement.
@@ -235,7 +236,7 @@ churn_mensuel:
 | 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
 | 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
 | 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | Fait : étude de marché et découverte client, testées sur le premier vrai projet |
-| 3. Business : finance | `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | À faire |
+| 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | En cours : cadrage fait |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
 | 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
 | 6. Business : automatisation | Hooks, veille planifiée | La vague 1 complète | À faire |
@@ -258,6 +259,7 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
 - Les notes d'entretien sont pseudonymisées (E-01, E-02…). Les noms et coordonnées restent dans des fichiers `*.prive.md`, exclus de git par le `.gitignore` du modèle de projet. `/socle:verifier-projet` contrôle que chaque entretien cité a sa note.
 - Les agents ne lisent le web qu'avec `WebSearch` et `WebFetch` : ni `curl`, ni script de téléchargement, ni identité de navigateur empruntée. Une page qui refuse la lecture automatique est citée par son extrait, avec cette mention.
+- Les choix du fondateur (budget de départ, temps disponible, revenu visé, prix retenu) sont des hypothèses au statut « décidé ». Les calculs s'en servent ; aucune recherche ne les remplace, seul le fondateur les change.
 - Une étude existante se met à jour volet par volet, sans l'écraser : les nouvelles sources prennent la centaine d'identifiants suivante (S-400…) et la synthèse note la date et l'objet de la mise à jour.
 
 ### Encore ouvertes

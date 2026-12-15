@@ -248,3 +248,25 @@ def test_une_hypothese_validee_sans_preuve_est_un_avertissement(projet):
     r = verifier(projet)
     assert r.returncode == 0, r.stdout
     assert "prix_mensuel · statut « validé » sans entretien (E-…) ni source (S-…) cité" in r.stdout
+
+
+def test_un_choix_du_fondateur_est_accepte_sans_avertissement(projet):
+    hypotheses = HYPOTHESES + '''budget_depart:
+  valeur: 800
+  unite: EUR
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-01 : « 800 euros pour démarrer »"
+  mis_a_jour: 2026-12-01
+heures_par_semaine:
+  valeur: 6
+  unite: heures par semaine
+  statut: Decide
+  confiance: forte
+  source: "fondateur, 2026-12-01 : « le samedi »"
+  mis_a_jour: 2026-12-01
+'''
+    ecrire(projet, {"business/hypotheses.yaml": hypotheses})
+    r = verifier(projet)
+    assert r.returncode == 0, r.stdout
+    assert "budget_depart" not in r.stdout and "heures_par_semaine" not in r.stdout, r.stdout

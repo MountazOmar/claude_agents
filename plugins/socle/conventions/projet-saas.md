@@ -11,7 +11,7 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `hypotheses.yaml` : toutes les hypothèses chiffrées, tracées.
   - `sources.md` : registre des sources datées.
   - `decisions.md` : journal des décisions.
-- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`…). Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien.
+- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`…). Le cadrage du projet, qui confronte l'objectif du fondateur à ses moyens, est dans `etudes/cadrage.md`. Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien.
 - `livrables/` : documents finaux.
 
 Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
@@ -37,7 +37,7 @@ Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces
 churn_mensuel:
   valeur: 0.03
   unite: ratio
-  statut: estimé        # sourcé | estimé | validé (par des données du projet)
+  statut: estimé        # sourcé | estimé | validé (par des données du projet) | décidé (par le fondateur)
   confiance: faible     # faible | moyenne | forte
   source: S-003         # identifiant dans sources.md, ou justification de l'estimation
   mis_a_jour: 2026-12-14
@@ -45,6 +45,8 @@ churn_mensuel:
 ```
 
 Une hypothèse au statut « validé » s'appuie sur des données du projet, par exemple des entretiens : `source: "entretiens E-03, E-07 et E-12"`.
+
+Une hypothèse au statut « décidé » est un choix du fondateur : budget de départ, temps disponible, revenu visé, prix retenu. Sa source dit qui l'a fixée, quand, et avec quels mots : `source: "fondateur, 2026-12-14 : « une dizaine d'heures par semaine, le soir »"`. Les calculs s'en servent comme des autres hypothèses, mais aucune recherche ne la remplace : seul le fondateur la change.
 
 ### Une source dans `business/sources.md`
 

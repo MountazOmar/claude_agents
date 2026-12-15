@@ -30,7 +30,7 @@ CHAMPS_PROJET = ("nom", "cree_le", "stade", "marche", "ambition", "vagues")
 STADES = ("idee", "validation", "mvp", "lance", "croissance")
 AMBITIONS = ("bootstrap", "levee", "a-definir")
 CHAMPS_HYPOTHESE = ("valeur", "statut", "confiance", "source", "mis_a_jour")
-STATUTS = {"source": "sourcé", "estime": "estimé", "valide": "validé"}
+STATUTS = {"source": "sourcé", "estime": "estimé", "valide": "validé", "decide": "décidé"}
 NIVEAUX = ("faible", "moyenne", "forte")
 COLONNES_REGISTRE = 7
 REGISTRE = "business/sources.md"
@@ -226,7 +226,7 @@ def verifier_hypotheses(racine: Path, registre: dict[str, int], citations: dict[
             rapport.erreur(ici, f"champ(s) manquant(s) : {', '.join(manquants)}.")
         statut = hypothese.get("statut")
         if not vide(statut) and normaliser(statut) not in STATUTS:
-            rapport.erreur(ici, f"statut « {statut} » inconnu (sourcé, estimé ou validé).")
+            rapport.erreur(ici, f"statut « {statut} » inconnu (sourcé, estimé, validé ou décidé).")
         confiance = hypothese.get("confiance")
         if not vide(confiance) and normaliser(confiance) not in NIVEAUX:
             rapport.erreur(ici, f"confiance « {confiance} » inconnue (faible, moyenne ou forte).")

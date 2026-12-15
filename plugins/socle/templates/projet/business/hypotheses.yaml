@@ -5,7 +5,7 @@
 # churn_mensuel:
 #   valeur: 0.03
 #   unite: ratio
-#   statut: estimé        # sourcé | estimé | validé
+#   statut: estimé        # sourcé | estimé | validé | décidé
 #   confiance: faible     # faible | moyenne | forte
 #   source: S-001         # identifiant dans sources.md, ou justification
 #   mis_a_jour: 2026-12-14
