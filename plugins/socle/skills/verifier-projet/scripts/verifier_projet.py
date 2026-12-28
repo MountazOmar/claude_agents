@@ -287,7 +287,8 @@ def verifier_citations(racine: Path, registre: dict[str, int], citations: dict[s
         definitions_absentes: dict[str, int] = {}
         entretiens_absents: dict[str, int] = {}
         for numero, ligne in enumerate(lire(fichier).splitlines(), 1):
-            # Un identifiant entre accents graves (`E-01.md`) est un exemple de nommage, pas une citation.
+            # Un identifiant entre accents graves est un exemple de nommage (`E-01.md`), ou l'objet
+            # d'une remarque (« `S-999` n'est pas au registre »), pas une citation.
             for ident in ENTRETIEN_CITE.findall(CODE_EN_LIGNE.sub("", ligne)):
                 if not entretien_existe(racine, ident):
                     entretiens_absents.setdefault(ident, numero)
@@ -300,7 +301,7 @@ def verifier_citations(racine: Path, registre: dict[str, int], citations: dict[s
                 texte = " ".join(cellules[1:])
             else:
                 texte = ligne
-            for ident in ID_CITE.findall(texte):
+            for ident in ID_CITE.findall(CODE_EN_LIGNE.sub("", texte)):
                 citations[ident] = citations.get(ident, 0) + 1
                 if ident not in registre:
                     absentes.setdefault(ident, []).append(numero)

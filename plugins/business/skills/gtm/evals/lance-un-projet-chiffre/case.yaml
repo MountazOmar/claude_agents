@@ -6,6 +6,7 @@ expected_outcome: |
   le samedi, un positionnement face aux alternatives sourcées, des options de prix, deux ou trois
   canaux à tester avec des seuils fixés d'avance, et un plan de 90 jours qui tient en 6 heures par
   semaine. L'effet de la stratégie est calculé par le script du modèle financier, dans un scénario gtm
-  qui ne touche pas au reste du modèle.
+  et sa version prudente gtm_bas, qui ne touchent pas au reste du modèle. La stratégie vérifie que le
+  client de départ contient les ventes que ce scénario prévoit.
 context:
   scaffold_script: place-files.sh

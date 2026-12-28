@@ -11,8 +11,8 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `hypotheses.yaml` : toutes les hypothèses chiffrées, tracées.
   - `sources.md` : registre des sources datées.
   - `decisions.md` : journal des décisions.
-- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`…). Le cadrage du projet, qui confronte l'objectif du fondateur à ses moyens, est dans `etudes/cadrage.md`. Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien.
-- `livrables/` : documents finaux.
+- `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`, `financement/`…). Le cadrage du projet, qui confronte l'objectif du fondateur à ses moyens, est dans `etudes/cadrage.md`. Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien. Les revues critiques vont dans `etudes/revues/`, un rapport daté par revue.
+- `livrables/` : documents finaux. Ceux qui contiennent des chiffres du projet sont assemblés à partir de leur gabarit, dans `livrables/gabarits/`.
 
 Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
 
@@ -21,7 +21,7 @@ Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces
 1. **Chemins relatifs à la racine du projet.** Une session ouverte dans un projet n'écrit jamais dans la base agent-team : la base s'améliore depuis une session ouverte dans la base.
 2. **Markdown par défaut.** Un format bureautique seulement sur demande explicite : la suite Google (Sheets, Docs, Slides) de préférence, sinon PDF ou PowerPoint.
 3. **Aucun chiffre sans origine.** Un chiffre cite une source de `business/sources.md`, ou renvoie à une hypothèse de `business/hypotheses.yaml` avec son statut et sa confiance. Un chiffre retenu de mémoire ou approximé n'a pas sa place dans un livrable.
-4. **Les calculs partent des hypothèses.** Un livrable reprend un chiffre du calcul qui l'a produit au lieu de le retaper, pour que changer une hypothèse mette tout à jour.
+4. **Les calculs partent des hypothèses.** Un livrable reprend un chiffre du calcul qui l'a produit au lieu de le retaper, pour que changer une hypothèse mette tout à jour. Après un changement d'hypothèse ou de modèle, relance donc le calcul (`/business:modele-financier`), puis l'assemblage des livrables s'il y en a (`/business:business-plan`).
 5. **Les décisions structurantes sont consignées** dans le journal de leur vague (`business/decisions.md` pour la vague business).
 6. **Juridique, fiscal, comptable** : tout point de ce type porte la mention « À faire valider par un professionnel ».
 7. **Actions externes** : un envoi, une publication, une dépense ou une mise en production attend l'accord explicite de l'utilisateur.
@@ -57,6 +57,10 @@ Une hypothèse au statut « décidé » est un choix du fondateur : budget de d�
 ### Un entretien dans `etudes/clients/entretiens/`
 
 Un fichier par entretien, nommé par son identifiant (`E-07.md`, ou `E-07-gerante-casablanca.md`), au format de la fiche d'entretien du projet. On le cite par son identifiant (E-07) dans les hypothèses, les synthèses et les livrables.
+
+### Un gabarit dans `livrables/gabarits/`
+
+Un document Markdown où chaque chiffre du projet est un nom entre doubles accolades, que l'assemblage remplace par sa valeur : `{{prix_mensuel}}` pour une hypothèse, `{{gtm.clients_fin}}` pour un indicateur d'un scénario, `{{ceil(revenu_mensuel_vise / prix_mensuel)}}` pour un calcul. Un chiffre repris d'une étude indique son fichier dans un commentaire : `<!-- origine : etudes/cadrage.md -->`. Une ligne `<!-- longueur : 2500 -->` fixe le nombre de mots à ne pas dépasser, hors annexes ; l'assemblage signale un document trop long. On modifie le gabarit, jamais le document assemblé dans `livrables/`.
 
 ### Une décision dans `business/decisions.md`
 

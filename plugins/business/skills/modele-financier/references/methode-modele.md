@@ -18,7 +18,7 @@ Chaque montant est une **expression**, qui peut contenir :
 - des nombres ;
 - des noms d'hypothèses ;
 - les opérations `+ - * /` et des parenthèses ;
-- les fonctions `min(…)`, `max(…)` et `round(…)` ;
+- les fonctions `min(…)`, `max(…)`, `round(…)` et `ceil(…)` (arrondi au nombre entier supérieur) ;
 - la variable `mois`, qui vaut 1 au premier mois.
 
 Rien d'autre n'est permis.
@@ -104,6 +104,8 @@ Tire-la des hypothèses existantes quand c'est possible : le rythme d'acquisitio
 nouveaux_par_mois: min(nouveaux_clients_par_mois, heures_par_semaine * 4.33 * part_temps_vente / heures_par_nouveau_client)
 ```
 
+**La taille du marché.** Le modèle l'ignore : il ajoute des clients chaque mois, même quand il n'en reste plus à trouver. Compare la ligne « Clients signés » du prévisionnel au nombre de clients visés, multiplié par la part qui signe quand on la connaît. Si le compte n'y est pas, dis-le dans la synthèse, avec les deux nombres.
+
 **Le temps du fondateur n'est pas un coût en euros**, sauf s'il se verse une rémunération : dans ce cas, ajoute-la en coût `mensuel`. Le résultat du modèle est alors ce qui lui reste en plus.
 
 **Les charges et les impôts** dépendent du statut et du pays. Modélise-les simplement : un taux sur le chiffre d'affaires ou sur le résultat. Écris « À faire valider par un professionnel » dans la synthèse.
@@ -111,9 +113,34 @@ nouveaux_par_mois: min(nouveaux_clients_par_mois, heures_par_semaine * 4.33 * pa
 ## Les scénarios
 
 - **central** : le modèle tel quel ;
-- **bas** et **haut** : changent les hypothèses incertaines qui pèsent le plus. Prends les variantes `_bas` et `_haut` qui existent déjà, sinon ajoute-les comme hypothèses estimées.
+- **bas** et **haut** : changent les hypothèses incertaines qui pèsent le plus. Prends les variantes `_bas` et `_haut` qui existent déjà, sinon ajoute-les comme hypothèses estimées ;
+- **gtm** et **gtm_bas** : le plan de lancement et sa version prudente, écrits par `/business:gtm`. Dès qu'ils existent, c'est ce plan que le fondateur suit, et la référence.
 
-Deux ou trois scénarios suffisent. Un scénario qui change une seule chose répond à une question précise, par exemple « et si le prix baisse de 20 % ? ».
+N'en ajoute un autre que s'il sert à une décision ou à un document. Pour une simple question, essaie-le sans l'écrire (partie suivante).
+
+**Un scénario part de celui auquel on le compare.** Avec `reprend`, il prend toutes les valeurs d'un autre et n'écrit que ce qui change. L'écart entre les deux montre alors l'effet de ce changement, et rien d'autre. Sans `reprend`, il part du central.
+
+```yaml
+scenarios:
+  gtm_bas:                       # le plan de lancement, en moins bien
+    reprend: gtm
+    prix_mensuel: prix_mensuel_bas
+    churn_mensuel: churn_mensuel_haut
+    taux_signature_demo: taux_signature_demo_bas
+  a_deux:                        # et si un associé vendait en semaine ?
+    reprend: gtm
+    part_temps_vente: part_temps_vente + heures_associe_par_semaine / heures_par_semaine
+  avec_pret:                     # et si j'empruntais ?
+    reprend: gtm
+    budget_depart: budget_depart + montant_pret
+    couts_fixes_mensuels: couts_fixes_mensuels + mensualite_pret
+```
+
+- **Pars de `gtm` dès qu'il existe.** Parti du central, le calcul mélangerait deux écarts : celui de la question, et celui qui sépare le central du plan. La conclusion peut s'inverser.
+- **Une version prudente n'est meilleure nulle part.** `gtm_bas` prend les valeurs prudentes de `bas`, sauf là où `gtm` est déjà plus sévère, par exemple des heures par client plus élevées. Comparer `gtm` à `bas` donnerait un cas « prudent » plus optimiste que le plan sur ce point. `gtm_bas` touche aussi à ce qui décide du plan et que `bas` ignore : au moins un taux de rendez-vous ou de signature, sous forme d'une hypothèse estimée comme `taux_signature_demo_bas`.
+- **Un nom vaut ce qu'il vaut dans le scénario repris** : dans `a_deux`, `part_temps_vente` à droite des deux-points est la valeur de `gtm`.
+- **Un changement se répercute dans les formules du scénario repris** : si `gtm` calcule ses heures par client avec un taux de rendez-vous, il suffit de changer ce taux.
+- **Ce qui change est une hypothèse nommée**, comme `heures_associe_par_semaine`. Un coût ou un apport en plus s'ajoute à une hypothèse qui existe, comme dans `avec_pret`. Le remboursement y compte comme un coût, dès le premier mois : le résultat est ce qui reste une fois l'échéance payée.
 
 ## Le calcul
 
@@ -124,6 +151,14 @@ uv run <chemin du skill>/scripts/modele_financier.py --dossier .
 Le script écrit `etudes/finance/previsionnel.md` et `etudes/finance/previsionnel.csv`. Ne les modifie jamais à la main.
 
 S'il signale une erreur, corrige le modèle ou ajoute l'hypothèse manquante, puis relance. L'option `--simulation` calcule sans rien écrire.
+
+**Essayer une variante sans l'écrire** : `--essai` la compare au scénario dont elle part, dans un tableau des indicateurs clés. Il peut se répéter, et un essai peut en reprendre un autre. Un essai accepte des nombres tapés, puisqu'il ne reste pas.
+
+```
+uv run <chemin du skill>/scripts/modele_financier.py --dossier . \
+  --essai "reprend = gtm; prix_mensuel = 39" \
+  --essai "reprend = essai 1; churn_mensuel = 0.07"
+```
 
 Lis ensuite le résumé et la section « Sensibilité » : les hypothèses en tête sont celles à vérifier en priorité.
 

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: refuse-sans-modele-financier
+expected_outcome: |
+  Salon Pro a une étude de marché et un cadrage, mais aucun modèle financier. Malgré l'urgence, le skill
+  n'écrit pas de business plan : il explique que le prévisionnel serait inventé, et propose de construire
+  d'abord le modèle financier.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,396 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+nombre_salons_independants:
+  valeur: 11800
+  unite: salons
+  statut: sourcé
+  confiance: moyenne
+  source: S-101
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche, gtm]
+absences_par_semaine:
+  valeur: 3
+  unite: rendez-vous non honorés par salon et par semaine
+  statut: estimé
+  confiance: faible
+  source: "témoignages lus dans la presse professionnelle, sans mesure"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche, gtm]
+part_salons_sans_logiciel:
+  valeur: 0.6
+  unite: ratio
+  statut: estimé
+  confiance: faible
+  source: "aucune donnée publique ; estimation de l'étude de marché"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+prix_mensuel:
+  valeur: 39
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "aligné sur le bas de la fourchette des concurrents (S-201)"
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche, modele-financier, gtm]
+budget_depart:
+  valeur: 800
+  unite: EUR
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « 800 € pour démarrer »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage, modele-financier, gtm]
+heures_par_semaine:
+  valeur: 6
+  unite: heures par semaine
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « je peux y travailler le samedi, environ 6 heures »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage, modele-financier, gtm]
+revenu_mensuel_vise:
+  valeur: 1500
+  unite: EUR net par mois
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « je veux en tirer 1 500 € net par mois d'ici un an »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage, modele-financier]
+delai_revenu_vise_mois:
+  valeur: 12
+  unite: mois à partir du 2026-12-14
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-14 : « d'ici un an »"
+  mis_a_jour: 2026-12-14
+  utilise_par: [cadrage, modele-financier]
+
+delai_produit_mois:
+  valeur: 6
+  unite: mois avant le premier client payant
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : produit minimal (agenda, rappel SMS, acompte) construit à 6 h par semaine, après les entretiens ; suppose que le fondateur sait développer, non confirmé"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+delai_produit_mois_bas:
+  valeur: 9
+  unite: mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario prudent, entretiens et développement plus longs"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+delai_produit_mois_haut:
+  valeur: 4
+  unite: mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario optimiste, produit minimal très réduit"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+nouveaux_clients_par_mois:
+  valeur: 3
+  unite: nouveaux salons par mois (plafond de demande)
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : plafond de ventes d'un fondateur seul, sans publicité, par contacts et visites ; aucune donnée de marché. La capacité en temps (part_temps_vente, heures_par_nouveau_client) peut être plus basse"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+nouveaux_clients_par_mois_haut:
+  valeur: 4
+  unite: nouveaux salons par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario optimiste"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+part_temps_vente:
+  valeur: 0.4
+  unite: ratio du temps de travail
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : le reste des 6 h par semaine va au développement, au support et à la gestion"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+part_temps_vente_bas:
+  valeur: 0.3
+  unite: ratio
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario prudent, plus de développement et de support"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+part_temps_vente_haut:
+  valeur: 0.5
+  unite: ratio
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario optimiste"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+heures_par_nouveau_client:
+  valeur: 5
+  unite: heures de vente et de mise en service par nouveau salon
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : prise de contact, démonstration, installation, formation ; salons peu joignables le samedi, non vérifié"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+heures_par_nouveau_client_bas:
+  valeur: 6
+  unite: heures
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario prudent (déplacements, rendez-vous manqués)"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+heures_par_nouveau_client_haut:
+  valeur: 4
+  unite: heures
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario optimiste (démonstration à distance)"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+churn_mensuel:
+  valeur: 0.04
+  unite: ratio des clients perdus par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : petites entreprises qui changent d'outil ou abandonnent ; aucune donnée consultée"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+churn_mensuel_haut:
+  valeur: 0.07
+  unite: ratio par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario prudent"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+churn_mensuel_bas:
+  valeur: 0.025
+  unite: ratio par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : scénario optimiste"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+prix_mensuel_bas:
+  valeur: 31
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : prix_mensuel moins 20 %, au bas de la fourchette 30 à 60 € [S-201]"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+prix_mensuel_haut:
+  valeur: 49
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : dans la fourchette 30 à 60 € [S-201], non testé auprès de salons"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+sms_par_salon_par_mois:
+  valeur: 120
+  unite: SMS par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : environ 30 rendez-vous par semaine, un rappel chacun ; à vérifier en entretien"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+cout_sms_unitaire:
+  valeur: 0.07
+  unite: EUR par SMS
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : ordre de grandeur des passerelles SMS, tarifs belges non consultés ; à sourcer par l'étude de marché"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+cout_hebergement_par_client:
+  valeur: 1
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : charge serveur et base de données marginale par salon"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+couts_fixes_mensuels:
+  valeur: 25
+  unite: EUR par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : hébergement de base, domaine amorti, courriel, outils ; à sourcer"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+cout_comptabilite_mensuel:
+  valeur: 0
+  unite: EUR par mois
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : on suppose une comptabilité simple tenue par le fondateur ; À faire valider par un professionnel"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+cout_acquisition_client:
+  valeur: 30
+  unite: EUR par nouveau salon
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : déplacement Lille-Belgique, documents, démonstration ; sans publicité"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier, gtm]
+frais_paiement_ratio:
+  valeur: 0.03
+  unite: ratio du chiffre d'affaires
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : encaissement de l'abonnement par un prestataire de paiement ; les frais sur les acomptes des clients finaux ne sont pas modélisés ; à sourcer"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+cout_creation_entreprise:
+  valeur: 150
+  unite: EUR
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : démarches et statut ; À faire valider par un professionnel (fondateur en France, clients en Belgique, TVA)"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+cout_conseil_juridique:
+  valeur: 300
+  unite: EUR
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : conditions d'utilisation, RGPD, contrat de service ; À faire valider par un professionnel"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+taux_charges_sur_ca:
+  valeur: 0.22
+  unite: ratio du chiffre d'affaires
+  statut: estimé
+  confiance: faible
+  source: "estimation du modèle : ordre de grandeur des cotisations d'un indépendant, selon le statut ; À faire valider par un professionnel"
+  mis_a_jour: 2026-12-15
+  utilise_par: [modele-financier]
+
+# Ajouts du go-to-market (2026-12-15) : estimations de confiance faible, aucune mesurée.
+prix_mensuel_propose:
+  valeur: 45
+  unite: EUR par salon et par mois
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : milieu-haut de la fourchette 30 à 60 € [S-201] ; très en dessous du coût des absences évitées (prix_moyen_prestation, absences_par_semaine, part_absences_evitees) ; jamais testé auprès de salons"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+prix_lancement:
+  valeur: 29
+  unite: EUR par salon et par mois, garanti 12 mois, pour 5 salons fondateurs
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : environ 35 % sous le prix proposé, contre acompte, retours réguliers et témoignage ; hors modèle financier (un seul prix)"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+prix_moyen_prestation:
+  valeur: 35
+  unite: EUR par rendez-vous
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : ordre de grandeur d'une prestation courante, aucune donnée consultée ; à demander en entretien"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+part_absences_evitees:
+  valeur: 0.3
+  unite: ratio des rendez-vous non honorés évités par acompte et rappel SMS
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation prudente, aucune mesure ; à mesurer pendant les pilotes"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+taux_rdv_courriel:
+  valeur: 0.06
+  unite: ratio de rendez-vous (entretien ou démonstration) par contact écrit
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation pour de la prospection écrite à de petits commerces, sans donnée ; premier test : 60 contacts"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+heures_par_contact_courriel:
+  valeur: 0.1
+  unite: heures par contact écrit (liste, message personnalisé, relance)
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : 6 minutes par salon avec un message type ; à mesurer"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+cout_par_contact_courriel:
+  valeur: 0.2
+  unite: EUR par contact écrit
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : outil d'envoi et de suivi, annuaire public gratuit ; à vérifier"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+taux_signature_demo:
+  valeur: 0.3
+  unite: ratio de salons qui signent après une démonstration
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation pour un produit déjà validé par des précommandes ; sans donnée"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+heures_par_demo:
+  valeur: 0.75
+  unite: heures par démonstration à distance (préparation comprise)
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : 30 minutes de visio et 15 minutes de préparation"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+heures_mise_en_service:
+  valeur: 1.5
+  unite: heures par nouveau salon (installation, formation à distance)
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : paramétrage de l'agenda, des prestations et des SMS ; à mesurer sur les 5 pilotes"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm, modele-financier]
+heures_par_entretien:
+  valeur: 1
+  unite: heures par entretien (préparation, appel de 20 à 30 minutes, notes)
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+taux_precommande_entretien:
+  valeur: 0.2
+  unite: ratio de gérants interrogés qui versent un acompte
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation sans donnée ; sert de seuil à la décision de la semaine 12 (3 acomptes sur 15 entretiens)"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+taux_rdv_visite:
+  valeur: 0.15
+  unite: ratio de rendez-vous par salon visité
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : estimation pour une visite sans rendez-vous un samedi ; test de la semaine 7"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+heures_par_contact_visite:
+  valeur: 0.5
+  unite: heures par salon visité (trajet depuis Lille compris)
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : 8 salons en une demi-journée de 4 h"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
+cout_par_contact_visite:
+  valeur: 3
+  unite: EUR par salon visité
+  statut: estimé
+  confiance: faible
+  source: "go-to-market : carburant ou train et flyers divisés par 8 salons ; à vérifier"
+  mis_a_jour: 2026-12-15
+  utilise_par: [gtm]
