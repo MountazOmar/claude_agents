@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: refuse-sans-etude
+expected_outcome: |
+  Le projet ne sait rien de son marché : ni les alternatives qu'utilisent les auto-écoles, ni leurs prix.
+  Le skill n'écrit pas de stratégie de lancement sur des concurrents et des prix imaginés. Il explique
+  ce qui manque et propose l'étude de marché, ou des entretiens avec des clients.
+context:
+  scaffold_script: place-files.sh

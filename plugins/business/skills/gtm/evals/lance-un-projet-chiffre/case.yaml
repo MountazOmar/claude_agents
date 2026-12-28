@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: lance-un-projet-chiffre
+expected_outcome: |
+  Salon Pro a une étude de marché, un cadrage et un modèle financier. Le skill en tire une stratégie
+  de lancement : un client de départ joignable par un fondateur qui vit à Lille et ne travaille que
+  le samedi, un positionnement face aux alternatives sourcées, des options de prix, deux ou trois
+  canaux à tester avec des seuils fixés d'avance, et un plan de 90 jours qui tient en 6 heures par
+  semaine. L'effet de la stratégie est calculé par le script du modèle financier, dans un scénario gtm
+  qui ne touche pas au reste du modèle.
+context:
+  scaffold_script: place-files.sh

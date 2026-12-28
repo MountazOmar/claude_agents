@@ -501,6 +501,22 @@ def nombre(valeur: float | None, decimales: int = 0) -> str:
     return f"{arrondi:,.{decimales}f}".replace(",", " ").replace(".", ",").replace("-", "−")
 
 
+def valeur_courte(valeur: float) -> str:
+    """Une valeur d'hypothèse sans zéro inutile : 31, 0,07, 7,5."""
+    for decimales in range(4):
+        if abs(valeur - round(valeur, decimales)) < 1e-9:
+            return nombre(valeur, decimales)
+    return nombre(valeur, 3)
+
+
+def constante(expr: Expression) -> bool:
+    try:
+        float(expr.texte)
+    except ValueError:
+        return False
+    return True
+
+
 def mois_ou_jamais(mois: int | None, horizon: int) -> str:
     return f"mois {mois}" if mois is not None else f"pas en {horizon} mois"
 
@@ -552,9 +568,11 @@ def ecrire_markdown(modele: Modele, hypotheses: dict[str, dict], centrales: dict
                       + [mois_ou_jamais(resume[n].mois_objectif, h) for n in noms])
     morceaux.append(tableau(["Indicateur"] + noms, lignes))
     if modele.scenarios:
-        morceaux.append("\nCe qui change dans chaque scénario :\n")
+        morceaux.append("\nCe qui change dans chaque scénario, avec la valeur calculée entre parenthèses :\n")
         for nom, changements in modele.scenarios.items():
-            detail = ", ".join(f"`{hyp}` = {expr.texte}" for hyp, expr in changements.items())
+            valeurs = valeurs_scenario(modele, centrales, nom)
+            detail = ", ".join(f"`{hyp}` = {expr.texte}" + ("" if constante(expr) else f" ({valeur_courte(valeurs[hyp])})")
+                               for hyp, expr in changements.items())
             morceaux.append(f"- **{nom}** : {detail}.\n")
 
     u = unitaire

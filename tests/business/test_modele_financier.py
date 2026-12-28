@@ -110,6 +110,17 @@ def test_le_scenario_change_les_hypotheses_indiquees(projet):
     assert float(mois(projet, "bas")[0]["chiffre_affaires"]) == 100
 
 
+def test_le_previsionnel_donne_la_valeur_de_chaque_changement_de_scenario(projet):
+    ecrire(projet, {"etudes/finance/modele.yaml":
+                    MODELE + "  haut:\n    prix_mensuel: prix_mensuel * 1.2 + 0.5\n    churn_mensuel: 0.05\n"})
+    assert calculer(projet).returncode == 0
+    texte = (projet / "etudes/finance/previsionnel.md").read_text(encoding="utf-8")
+    assert "- **bas** : `prix_mensuel` = prix_bas (50).\n" in texte
+    # Une constante n'est pas répétée entre parenthèses.
+    assert "- **haut** : `prix_mensuel` = prix_mensuel * 1.2 + 0.5 (120,5), `churn_mensuel` = 0.05.\n" in texte
+    assert float(mois(projet, "haut")[0]["chiffre_affaires"]) == 241
+
+
 def test_le_besoin_de_financement_est_le_creux_de_tresorerie(projet):
     hypotheses = HYPOTHESES.replace("cout_fixe_mensuel:\n  valeur: 150", "cout_fixe_mensuel:\n  valeur: 1000") \
                            .replace("budget_depart:\n  valeur: 1000", "budget_depart:\n  valeur: 0")
