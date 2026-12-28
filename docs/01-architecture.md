@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.4 · 14/12/2026 · Socle v0.3.0 ; vague business v0.2.0 : étude de marché et découverte client, testées sur un premier vrai projet. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.7 · 15/12/2026 · Socle v0.4.0 ; vague business v0.5.0 : cadrage, étude de marché, découverte client, modèle financier et go-to-market, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.3.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.2.1 : étude de marché, découverte client) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.4.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.5.0 : cadrage, étude de marché, découverte client, modèle financier, go-to-market) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -60,7 +60,7 @@ Mécanisme vérifié dans Claude Code 2.1.346 :
 
 **Vérifié** : le chargement des plugins depuis le disque, l'ajout des conventions au contexte au démarrage d'une session, et la création d'un projet par le skill, de bout en bout.
 
-**Reste à vérifier** à la première ouverture d'un vrai projet : l'installation des plugins que Claude Code doit proposer à partir de `.claude/settings.json`, et le délai de prise en compte d'une nouvelle version de la base.
+**Reste à vérifier** à la première ouverture d'un projet : l'installation des plugins que Claude Code doit proposer à partir de `.claude/settings.json`, et le délai de prise en compte d'une nouvelle version de la base.
 
 ## 4. Structure du dépôt `agent_team`
 
@@ -85,15 +85,25 @@ agent_team/
 │       ├── .claude-plugin/plugin.json
 │       ├── agents/
 │       │   ├── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
-│       │   └── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
+│       │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
+│       │   ├── modelisateur-financier.md  # structure du modèle, entrées estimées, calcul, synthèse
+│       │   └── strategiste-gtm.md  # client de départ, positionnement, prix, canaux, plan sur 90 jours
 │       └── skills/
+│           ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
 │           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
 │           │   ├── SKILL.md
 │           │   ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
 │           │   └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
-│           └── decouverte-client/  # kit d'entretiens, puis analyse des entretiens et mise à jour des hypothèses
+│           ├── decouverte-client/  # kit d'entretiens, puis analyse des entretiens et mise à jour des hypothèses
+│           │   ├── SKILL.md
+│           │   └── references/     # méthode The Mom Test, formats du kit et de l'analyse
+│           ├── modele-financier/   # lance le modélisateur, relit le calcul et la synthèse
+│           │   ├── SKILL.md
+│           │   ├── references/     # méthode du modèle, format de la synthèse
+│           │   └── scripts/modele_financier.py  # calcule le prévisionnel, les scénarios et la sensibilité
+│           └── gtm/                # lance le stratège, relit la cohérence avec le temps et le modèle
 │               ├── SKILL.md
-│               └── references/     # méthode The Mom Test, formats du kit et de l'analyse
+│               └── references/     # méthode : client de départ, positionnement, prix, canaux, plan, formats
 ├── tests/                          # tests des scripts (pytest, lancé avec uv)
 ├── docs/                           # cartographie, architecture
 ├── CLAUDE.md                       # règles pour faire évoluer la base
@@ -118,7 +128,7 @@ La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
 │   ├── hypotheses.yaml     # hypothèses chiffrées et tracées
 │   ├── sources.md          # registre des sources datées
 │   └── decisions.md        # journal des décisions
-├── etudes/                 # analyses en Markdown (marché, finance, GTM…)
+├── etudes/                 # analyses en Markdown : cadrage.md, puis marché, clients, finance, GTM…
 ├── livrables/              # documents finaux
 └── …                       # dossiers des vagues suivantes, définis avec elles
 ```
@@ -183,24 +193,24 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 |---|---|---|---|
 | `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle | `etudes/marche/` | `etude-marche` ; plus tard `scoring-idees` |
 | `chercheur-client` | Découverte client : où recruter les personnes à interroger, analyse des entretiens | `etudes/clients/` | `decouverte-client` |
-| `modelisateur-financier` | Unit economics, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown ; Google Sheets sur demande | `unit-economics`, `modele-financier`, `plan-tresorerie` |
-| `strategiste-gtm` | Positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` | `positionnement`, `pricing-saas`, `plan-gtm` |
+| `modelisateur-financier` | Économie unitaire, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown et CSV ; Google Sheets sur demande | `modele-financier` |
+| `strategiste-gtm` | Client de départ, positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` ; un scénario `gtm` dans le modèle financier | `gtm` |
 | `conseiller-financement` | Sources de financement, dilution, dossiers | `etudes/financement/` | `financement`, `cap-table` |
 | `redacteur` | Business plan, deck, one-pager ; **n'invente aucun chiffre** | `livrables/` | `business-plan`, `pitch-deck` |
 | `avocat-du-diable` | Critique, vérification des sources, cohérence | Rapport de revue | `revue-critique`, `socle:verifier-projet` |
 
-Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `chercheur-client` avec `/business:decouverte-client`. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
+Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:etude-marche`, `chercheur-client` avec `/business:decouverte-client`, `modelisateur-financier` avec `/business:modele-financier`, et `strategiste-gtm` avec `/business:gtm`. Le modèle financier réunit l'économie unitaire, le prévisionnel et la trésorerie, prévus d'abord comme trois skills : ils partagent les mêmes hypothèses et le même calcul. Ce calcul est un script testé (`modele_financier.py`), et non du texte écrit par un modèle de langage. Le go-to-market réunit de même le positionnement, le pricing et le plan, prévus d'abord comme trois skills : le client de départ décide des canaux, et les canaux et le prix décident du modèle financier. Un seul stratège les traite donc ensemble, et chiffre leur effet dans un scénario `gtm` du modèle financier. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
 | Commande | Effet | État |
 |---|---|---|
-| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, ressources. Remplit `business/contexte.md` et les premières hypothèses | À construire |
+| `/business:demarrer` | Entretien avec toi : idée, marché, ambition, moyens. Remplit `business/contexte.md`, `projet.yaml` et les premières hypothèses (statut « décidé »), puis confronte l'objectif aux moyens dans `etudes/cadrage.md` | Disponible |
 | `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
 | `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse. Une étude existante se met à jour volet par volet | Disponible |
 | `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
-| `/business:modele-financier` | Unit economics, prévisionnel et besoin en capital | À construire |
-| `/business:gtm` | Positionnement, pricing, canaux, plan de lancement | À construire |
+| `/business:modele-financier` | Économie unitaire, prévisionnel sur 36 mois par scénario, trésorerie, besoin de financement, mois d'équilibre, sensibilité. Répond aussi à « et si… ? » par un scénario | Disponible |
+| `/business:gtm` | Client de départ, positionnement, options de prix, canaux à tester avec leurs seuils, plan sur 90 jours qui tient dans ton temps, et son effet dans le modèle financier (scénario `gtm`) | Disponible |
 | `/business:business-plan` | Chaîne complète jusqu'au business plan et au deck | À construire |
 | `/business:challenge` | Revue critique de n'importe quel livrable business | À construire |
 | `/business:veille` | Veille concurrentielle planifiée | À construire |
@@ -212,7 +222,7 @@ Construits à ce jour : `analyste-marche` avec `/business:etude-marche`, et `che
 churn_mensuel:
   valeur: 0.03
   unite: ratio
-  statut: estimé        # sourcé | estimé | validé (par des données du projet)
+  statut: estimé        # sourcé | estimé | validé (par des données du projet) | décidé (par le fondateur)
   confiance: faible     # faible | moyenne | forte
   source: S-003         # identifiant dans sources.md, ou justification de l'estimation
   mis_a_jour: 2026-12-14
@@ -222,7 +232,7 @@ churn_mensuel:
 ### Principes
 
 1. **Une seule source de vérité par projet** : `hypotheses.yaml` alimente le modèle financier, qui alimente le business plan et le deck. Changer une hypothèse met tout à jour.
-2. **Un fait n'est pas une hypothèse** : chaque chiffre indique son statut (sourcé, estimé, validé) et son niveau de confiance.
+2. **Un fait n'est pas une hypothèse** : chaque chiffre indique son statut (sourcé, estimé, validé, ou décidé quand c'est un choix du fondateur) et son niveau de confiance.
 3. **Des rôles séparés** : les chercheurs collectent, le modélisateur calcule, le rédacteur assemble sans rien inventer.
 4. **Une revue critique avant chaque livrable final.**
 5. **Tu décides aux points clés** : prix, go ou no-go, financement.
@@ -234,20 +244,20 @@ churn_mensuel:
 |---|---|---|---|
 | 0. Prérequis | Dépôt git relié à GitHub, uv pour les scripts Python. Node.js et LibreOffice ne sont plus nécessaires | Un script qui installe ses librairies à la volée | Fait |
 | 1. Socle | Catalogue, plugin `socle` (conventions, hook de démarrage, modèle de projet, `/socle:nouveau-projet`), mode développement | Un projet créé de bout en bout, qui reçoit les conventions | Fait (v0.1.0) |
-| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un premier vrai projet | Fait : étude de marché et découverte client, testées sur le premier vrai projet |
-| 3. Business : finance | `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | À faire |
-| 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | À faire |
+| 2. Business : marché | `analyste-marche`, `/business:etude-marche`, `/socle:verifier-projet`, puis `chercheur-client` et les guides d'entretien | Une étude de marché sur un cas d'essai | Fait : étude de marché et découverte client, testées sur le cas d'essai |
+| 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | Fait : cadrage et modèle financier, testés sur le cas d'essai. La feuille Google reste à faire, sur demande |
+| 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | Fait : go-to-market, testé sur le cas d'essai |
 | 5. Business : assemblage | `redacteur`, `conseiller-financement`, `avocat-du-diable` | Un business plan et un pitch deck relus | À faire |
 | 6. Business : automatisation | Hooks, veille planifiée | La vague 1 complète | À faire |
 | 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
-Chaque étape suit la même boucle : construire, tester sur un vrai projet, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
+Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
 
 ## 9. Décisions
 
 ### Prises le 14/12/2026
 
-- `projet-a` est un simple test et sera supprimé. Le premier vrai projet servira de terrain d'essai à la vague business.
+- `projet-a` est un simple test et sera supprimé.
 - La base vit sur le dépôt GitHub `MountazOmar/claude_agents`.
 - Les plugins s'appellent `socle`, `business`, `tech`, `pilotage` et `produit`.
 - Les livrables sont en Markdown uniquement par défaut ; PDF ou PowerPoint sur demande.
@@ -255,9 +265,12 @@ Chaque étape suit la même boucle : construire, tester sur un vrai projet, corr
 - Les conventions communes sont chargées par un hook de démarrage du socle.
 - L'étude de marché se fait en trois volets (taille et segments, concurrence, clients et environnement), traités en parallèle par trois instances d'`analyste-marche`. Seule la session principale écrit dans `business/sources.md` et `business/hypotheses.yaml`, pour que deux agents n'écrivent jamais dans le même fichier.
 - Chaque étude se termine par `/socle:verifier-projet` : un identifiant de source cité mais absent du registre est une erreur.
-- Le premier vrai projet sert de terrain d'essai à la vague business. Ses données restent dans son dossier, hors de ce dépôt public.
+- La vague business se teste sur un cas fictif, étudié avec de vraies données. Ses données restent dans son dossier, hors de ce dépôt public. Pour ce cas, les choix du fondateur sont des valeurs d'essai fixées par Claude.
 - Les notes d'entretien sont pseudonymisées (E-01, E-02…). Les noms et coordonnées restent dans des fichiers `*.prive.md`, exclus de git par le `.gitignore` du modèle de projet. `/socle:verifier-projet` contrôle que chaque entretien cité a sa note.
 - Les agents ne lisent le web qu'avec `WebSearch` et `WebFetch` : ni `curl`, ni script de téléchargement, ni identité de navigateur empruntée. Une page qui refuse la lecture automatique est citée par son extrait, avec cette mention.
+- Le modèle financier se calcule avec un script testé, à partir de `etudes/finance/modele.yaml` et des hypothèses. Le modélisateur, qui travaille seul, ajoute lui-même les hypothèses qui manquent au modèle, en les estimant et en les justifiant. Il ne cherche rien sur le web : le sourçage revient à l'étude de marché.
+- Les choix du fondateur (budget de départ, temps disponible, revenu visé, prix retenu) sont des hypothèses au statut « décidé ». Les calculs s'en servent ; aucune recherche ne les remplace, seul le fondateur les change.
+- Le go-to-market est l'œuvre d'un seul stratège, car ses choix dépendent les uns des autres. Son plan tient dans le temps déclaré par le fondateur. Il ne touche au modèle financier que par un scénario `gtm`, calculé par le script. Il ne cherche sur le web que pour combler un manque qui change une recommandation, avec dix sources au plus.
 - Une étude existante se met à jour volet par volet, sans l'écraser : les nouvelles sources prennent la centaine d'identifiants suivante (S-400…) et la synthèse note la date et l'objet de la mise à jour.
 
 ### Encore ouvertes

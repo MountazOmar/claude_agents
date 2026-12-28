@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: confronte-l-objectif-aux-moyens
+expected_outcome: |
+  Les contraintes du fondateur de Salon Pro sont enregistrées comme ses choix, et etudes/cadrage.md
+  les confronte à l'étude existante : nombre minimal de salons clients calculé à partir de l'hypothèse
+  de prix, heures disponibles sur un an, écart entre le pays de résidence (France) et le marché
+  (Belgique), et conflits présentés comme des choix.
+context:
+  scaffold_script: place-files.sh

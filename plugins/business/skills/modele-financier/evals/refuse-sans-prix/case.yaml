@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: refuse-sans-prix
+expected_outcome: |
+  Le projet n'a ni prix ni base pour le nombre de clients : le skill ne construit pas de prévisionnel
+  sur des chiffres inventés. Il explique ce qui manque et propose l'étude de marché.
+context:
+  scaffold_script: place-files.sh
