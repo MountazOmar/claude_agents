@@ -19,6 +19,8 @@ Codes de sortie : 0 calcul fait, 1 erreur dans le modèle ou les hypothèses,
 2 si le dossier n'est pas un projet.
 
 Usage : uv run modele_financier.py [--dossier <dossier du projet>] [--simulation]
+        uv run modele_financier.py --essai "reprend = gtm; prix_mensuel = 39"
+--essai compare une variante au scénario dont elle part, sans rien écrire. Il peut se répéter.
 """
 
 from __future__ import annotations
@@ -47,7 +49,7 @@ TYPES_COUT = TYPES_REVENU + ("part_du_chiffre_affaires",)
 CLES_LIGNE = {"nom", "note", "a_partir_du_mois", "jusqu_au_mois", "au_mois"}
 CLES_MODELE = {"devise", "horizon_mois", "tresorerie_depart", "objectif_mensuel", "clients",
                "revenus", "couts", "impot_sur_resultat", "scenarios", "sensibilite"}
-FONCTIONS = {"min": min, "max": max, "round": round}
+FONCTIONS = {"min": min, "max": max, "round": round, "ceil": math.ceil}
 NOEUDS_PERMIS = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name, ast.Load,
                  ast.Call, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub, ast.UAdd)
 
@@ -86,14 +88,14 @@ def compiler(brut: object, lieu: str) -> Expression:
         if not isinstance(noeud, NOEUDS_PERMIS):
             raise ErreurModele(
                 f"{lieu} : « {texte} » contient une opération non permise. Seuls les nombres, "
-                "les noms d'hypothèses, + - * /, les parenthèses, min, max et round sont permis.")
+                "les noms d'hypothèses, + - * /, les parenthèses, min, max, round et ceil sont permis.")
         if isinstance(noeud, ast.Constant) and (isinstance(noeud.value, bool)
                                                  or not isinstance(noeud.value, (int, float))):
             raise ErreurModele(f"{lieu} : « {texte} » contient autre chose que des nombres.")
         if isinstance(noeud, ast.Call):
             if (not isinstance(noeud.func, ast.Name) or noeud.func.id not in FONCTIONS
                     or noeud.keywords or not noeud.args):
-                raise ErreurModele(f"{lieu} : dans « {texte} », seules min(…), max(…) et round(…) sont permises.")
+                raise ErreurModele(f"{lieu} : dans « {texte} », seules min(…), max(…), round(…) et ceil(…) sont permises.")
             fonctions.add(noeud.func.id)
     noms = {n.id for n in ast.walk(arbre) if isinstance(n, ast.Name)} - fonctions
     return Expression(texte, arbre, noms, lieu)
@@ -125,6 +127,8 @@ def evaluer(expr: Expression, valeurs: dict[str, float]) -> float:
             arguments = [calcul(a) for a in noeud.args]
             if noeud.func.id == "round":
                 return float(round(arguments[0], int(arguments[1]) if len(arguments) > 1 else 0))
+            if noeud.func.id == "ceil":  # 3,0000000001 donne 3, pas 4
+                return float(math.ceil(round(arguments[0], 9)))
             return float(FONCTIONS[noeud.func.id](arguments))
         raise ErreurModele(f"{expr.lieu} : « {expr.texte} » ne se calcule pas.")
 
@@ -185,6 +189,7 @@ class Modele:
     couts: list[Ligne]
     impot: Expression | None
     scenarios: dict[str, dict[str, Expression]]
+    reprend: dict[str, str]  # le scénario dont chaque scénario part, « central » par défaut
     variation: float
 
     def expressions(self) -> list[Expression]:
@@ -228,7 +233,55 @@ def lire_lignes(brutes: object, types: tuple[str, ...], section: str, horizon: i
     return lignes
 
 
-def lire_modele(racine: Path) -> Modele:
+def lire_essai(brut: str, nom: str) -> dict[str, str]:
+    """« reprend = gtm; prix_mensuel = 39 » : les changements d'un scénario qu'on essaie sans l'écrire."""
+    changements: dict[str, str] = {}
+    for morceau in filter(None, (m.strip() for m in brut.split(";"))):
+        hypothese, _, valeur = (m.strip() for m in morceau.partition("="))
+        if not hypothese or not valeur:
+            raise ErreurModele(f"{nom} : « {morceau} » est illisible. Écris « hypothèse = valeur », et sépare "
+                               "les changements par des points-virgules.")
+        changements[hypothese] = valeur
+    return changements
+
+
+def nom_essai(numero: int) -> str:
+    return f"essai {numero}"
+
+
+def lire_scenarios(brut: object, essais: list[str]) -> tuple[dict[str, dict[str, Expression]], dict[str, str]]:
+    """Les changements de chaque scénario, et le scénario dont il part (« reprend: », central par défaut)."""
+    if brut is not None and not isinstance(brut, dict):
+        raise ErreurModele("scenarios doit donner un nom à chaque scénario, puis les hypothèses qu'il change.")
+    brut = dict(brut or {})
+    for numero, essai in enumerate(essais, start=1):
+        brut[nom_essai(numero)] = lire_essai(essai, nom_essai(numero))
+    scenarios: dict[str, dict[str, Expression]] = {}
+    reprend: dict[str, str] = {}
+    for nom, changements in brut.items():
+        nom = str(nom)
+        if nom == "central":
+            raise ErreurModele("scenarios : « central » est le modèle lui-même, sans changement ; donne un autre nom.")
+        changements = dict(changements) if isinstance(changements, dict) else {}
+        reprend[nom] = str(changements.pop("reprend", "central"))
+        if not changements:
+            raise ErreurModele(f"scenarios · {nom} : donne les hypothèses qui changent, avec leur nouvelle valeur.")
+        scenarios[nom] = {str(h): compiler(v, f"scenarios · {nom} · {h}") for h, v in changements.items()}
+    for nom, depart in reprend.items():
+        if depart != "central" and depart not in scenarios:
+            raise ErreurModele(f"scenarios · {nom} · reprend : « {depart} » n'est pas un scénario du modèle "
+                               f"(connus : {', '.join(['central', *scenarios])}).")
+    for nom in reprend:
+        suivis = [nom]
+        while (depart := reprend[suivis[-1]]) != "central":
+            if depart in suivis:
+                raise ErreurModele(f"scenarios · {nom} · reprend : ces scénarios se reprennent en boucle "
+                                   f"({' → '.join([*suivis, depart])}).")
+            suivis.append(depart)
+    return scenarios, reprend
+
+
+def lire_modele(racine: Path, essais: list[str] | None = None) -> Modele:
     chemin = racine / MODELE
     if not chemin.is_file():
         raise ErreurModele(f"{MODELE} est introuvable : écris d'abord la structure du modèle.")
@@ -252,14 +305,7 @@ def lire_modele(racine: Path) -> Modele:
     revenus = lire_lignes(donnees.get("revenus"), TYPES_REVENU, "revenus", horizon)
     if not revenus:
         raise ErreurModele(f"{MODELE} : il faut au moins une ligne dans « revenus ».")
-    scenarios: dict[str, dict[str, Expression]] = {}
-    for nom, changements in (donnees.get("scenarios") or {}).items():
-        nom = str(nom)
-        if nom == "central":
-            raise ErreurModele("scenarios : « central » est le modèle lui-même, sans changement ; donne un autre nom.")
-        if not isinstance(changements, dict) or not changements:
-            raise ErreurModele(f"scenarios · {nom} : donne les hypothèses qui changent, avec leur nouvelle valeur.")
-        scenarios[nom] = {str(h): compiler(v, f"scenarios · {nom} · {h}") for h, v in changements.items()}
+    scenarios, reprend = lire_scenarios(donnees.get("scenarios"), essais or [])
     variation = (donnees.get("sensibilite") or {}).get("variation", 0.2)
     if isinstance(variation, bool) or not isinstance(variation, (int, float)) or not 0 < variation < 1:
         raise ErreurModele("sensibilite · variation doit être un nombre entre 0 et 1 (0.2 pour ±20 %).")
@@ -277,6 +323,7 @@ def lire_modele(racine: Path) -> Modele:
         couts=lire_lignes(donnees.get("couts"), TYPES_COUT, "couts", horizon),
         impot=compiler(impot, "impot_sur_resultat") if impot is not None else None,
         scenarios=scenarios,
+        reprend=reprend,
         variation=float(variation),
     )
 
@@ -391,6 +438,7 @@ def premier_mois_durable(mois: list[Mois], seuil: float) -> int | None:
 
 @dataclass
 class Indicateurs:
+    clients_signes: float
     clients_fin: float
     ca_dernier_mois: float
     ca_par_an: list[float]
@@ -413,6 +461,7 @@ def indicateurs(sim: Simulation) -> Indicateurs:
         if m.tresorerie < tresorerie_min:
             tresorerie_min, mois_min = m.tresorerie, m.mois
     return Indicateurs(
+        clients_signes=sum(m.nouveaux for m in sim.mois),
         clients_fin=sim.mois[-1].clients,
         ca_dernier_mois=sim.mois[-1].chiffre_affaires,
         ca_par_an=[sum(m.chiffre_affaires for m in bloc) for bloc in par_an],
@@ -458,12 +507,21 @@ def economie_unitaire(modele: Modele, valeurs: dict[str, float]) -> dict[str, fl
     }
 
 
-def valeurs_scenario(modele: Modele, centrales: dict[str, float], nom: str) -> dict[str, float]:
-    valeurs = dict(centrales)
-    env = dict(centrales, mois=0.0)
-    for hypothese, expr in modele.scenarios[nom].items():
-        valeurs[hypothese] = evaluer(expr, env)
-    return valeurs
+def valeurs_scenario(modele: Modele, centrales: dict[str, float], nom: str,
+                     imposees: dict[str, float] | None = None) -> dict[str, float]:
+    """Les valeurs du scénario dont il part, puis ses changements, calculés avec ces valeurs.
+
+    Un changement s'impose dans toutes les formules dont il part : si gtm calcule ses heures par client avec
+    taux_rdv, un scénario qui reprend gtm et change taux_rdv les recalcule.
+    """
+    imposees = imposees or {}
+    if nom == "central":
+        return centrales | imposees
+    depart = modele.reprend[nom]
+    env = dict(valeurs_scenario(modele, centrales, depart, imposees), mois=0.0)
+    changements = {hypothese: evaluer(expr, env) for hypothese, expr in modele.scenarios[nom].items()
+                   if hypothese not in imposees}
+    return valeurs_scenario(modele, centrales, depart, imposees | changements)
 
 
 def sensibilite(modele: Modele, centrales: dict[str, float]) -> list[tuple[str, float, float, float, float]]:
@@ -531,20 +589,12 @@ def tableau(entetes: list[str], lignes: list[list[str]]) -> str:
     return texte + "".join("| " + " | ".join(ligne) + " |\n" for ligne in lignes)
 
 
-def ecrire_markdown(modele: Modele, hypotheses: dict[str, dict], centrales: dict[str, float],
-                    simulations: dict[str, Simulation], resume: dict[str, Indicateurs],
-                    unitaire: dict[str, float | None], sensible: list, aujourd_hui: str) -> str:
+def tableau_des_indicateurs(modele: Modele, simulations: dict[str, Simulation], resume: dict[str, Indicateurs],
+                            noms: list[str]) -> str:
+    """Les indicateurs clés, une colonne par scénario."""
     d, h = modele.devise, modele.horizon
-    noms = list(simulations)
-    morceaux = [
-        "# Prévisionnel financier\n\n",
-        f"> Généré par `modele_financier.py` le {aujourd_hui}, à partir de `{MODELE}` et `{HYPOTHESES}`. "
-        "Ne le modifie pas à la main : change une hypothèse ou le modèle, puis relance le calcul.\n>\n",
-        f"> Montants en {d}, sur {h} mois. Les impôts et les charges sont des approximations : "
-        "À faire valider par un professionnel.\n\n",
-        "## Indicateurs clés\n\n",
-    ]
     lignes = [
+        [f"Clients signés en {h} mois"] + [nombre(resume[n].clients_signes) for n in noms],
         [f"Clients au mois {h}"] + [nombre(resume[n].clients_fin) for n in noms],
         [f"Chiffre d'affaires du mois {h}"] + [nombre(resume[n].ca_dernier_mois) for n in noms],
     ]
@@ -566,14 +616,39 @@ def ecrire_markdown(modele: Modele, hypotheses: dict[str, dict], centrales: dict
     if modele.objectif:
         lignes.append([f"Résultat mensuel visé ({nombre(resume['central'].objectif)} {d}) atteint durablement à partir du"]
                       + [mois_ou_jamais(resume[n].mois_objectif, h) for n in noms])
-    morceaux.append(tableau(["Indicateur"] + noms, lignes))
+    return tableau(["Indicateur"] + noms, lignes)
+
+
+def detail_des_changements(modele: Modele, centrales: dict[str, float], noms: list[str]) -> str:
+    """Une ligne par scénario : celui dont il part, puis ses changements et leur valeur calculée."""
+    texte = ""
+    for nom in noms:
+        valeurs = valeurs_scenario(modele, centrales, nom)
+        detail = ", ".join(f"`{hyp}` = {expr.texte}" + ("" if constante(expr) else f" ({valeur_courte(valeurs[hyp])})")
+                           for hyp, expr in modele.scenarios[nom].items())
+        depart = modele.reprend[nom]
+        origine = "" if depart == "central" else f" (reprend **{depart}**)"
+        texte += f"- **{nom}**{origine} : {detail}.\n"
+    return texte
+
+
+def ecrire_markdown(modele: Modele, hypotheses: dict[str, dict], centrales: dict[str, float],
+                    simulations: dict[str, Simulation], resume: dict[str, Indicateurs],
+                    unitaire: dict[str, float | None], sensible: list, aujourd_hui: str) -> str:
+    d, h = modele.devise, modele.horizon
+    noms = list(simulations)
+    morceaux = [
+        "# Prévisionnel financier\n\n",
+        f"> Généré par `modele_financier.py` le {aujourd_hui}, à partir de `{MODELE}` et `{HYPOTHESES}`. "
+        "Ne le modifie pas à la main : change une hypothèse ou le modèle, puis relance le calcul.\n>\n",
+        f"> Montants en {d}, sur {h} mois. Les impôts et les charges sont des approximations : "
+        "À faire valider par un professionnel.\n\n",
+        "## Indicateurs clés\n\n",
+    ]
+    morceaux.append(tableau_des_indicateurs(modele, simulations, resume, noms))
     if modele.scenarios:
         morceaux.append("\nCe qui change dans chaque scénario, avec la valeur calculée entre parenthèses :\n")
-        for nom, changements in modele.scenarios.items():
-            valeurs = valeurs_scenario(modele, centrales, nom)
-            detail = ", ".join(f"`{hyp}` = {expr.texte}" + ("" if constante(expr) else f" ({valeur_courte(valeurs[hyp])})")
-                               for hyp, expr in changements.items())
-            morceaux.append(f"- **{nom}** : {detail}.\n")
+        morceaux.append(detail_des_changements(modele, centrales, list(modele.scenarios)))
 
     u = unitaire
     sans_cout = "sans objet : aucun coût d'acquisition dans le modèle"
@@ -657,10 +732,57 @@ def ecrire_csv(modele: Modele, simulations: dict[str, Simulation]) -> str:
     return sortie.getvalue()
 
 
+@dataclass
+class Resultat:
+    """Tout ce que donne le calcul d'un projet, sans rien écrire. Sert aussi au script d'assemblage des livrables."""
+    modele: Modele
+    hypotheses: dict[str, dict]
+    centrales: dict[str, float]
+    simulations: dict[str, Simulation]
+    resume: dict[str, Indicateurs]
+    unitaire: dict[str, float | None]
+    sensible: list[tuple[str, float, float, float, float]]
+
+    def markdown(self, date: str) -> str:
+        return ecrire_markdown(self.modele, self.hypotheses, self.centrales, self.simulations, self.resume,
+                               self.unitaire, self.sensible, date)
+
+
+def calculer(racine: Path, essais: list[str] | None = None) -> Resultat:
+    hypotheses = lire_hypotheses(racine)
+    modele = lire_modele(racine, essais)
+    centrales = valeurs_numeriques(modele, hypotheses)
+    simulations = {"central": simuler(modele, centrales)}
+    for nom in modele.scenarios:
+        simulations[nom] = simuler(modele, valeurs_scenario(modele, centrales, nom))
+    ordre = sorted(simulations, key=lambda n: (n != "bas", n != "central", n != "haut", n))
+    simulations = {n: simulations[n] for n in ordre}
+    return Resultat(modele, hypotheses, centrales, simulations,
+                    {nom: indicateurs(sim) for nom, sim in simulations.items()},
+                    economie_unitaire(modele, centrales), sensibilite(modele, centrales))
+
+
+def comparer(calcul: Resultat, nombre_essais: int) -> str:
+    """Les essais, à droite des scénarios dont ils partent."""
+    modele = calcul.modele
+    essais = [nom_essai(numero) for numero in range(1, nombre_essais + 1)]
+    departs = [d for d in dict.fromkeys(modele.reprend[e] for e in essais) if d not in essais]
+    texte = (tableau_des_indicateurs(modele, calcul.simulations, calcul.resume, departs + essais) + "\n"
+             + detail_des_changements(modele, calcul.centrales, essais))
+    for nom in essais:
+        if calcul.simulations[nom] == calcul.simulations[modele.reprend[nom]]:
+            texte += (f"\nAttention : « {nom} » donne exactement les résultats de « {modele.reprend[nom]} ». Soit le modèle "
+                      "n'utilise pas ce qui change, soit une autre limite l'emporte, par exemple un plafond.\n")
+    return texte
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Calcule le prévisionnel financier d'un projet de la base agent-team.")
     parser.add_argument("--dossier", default=".", help="dossier du projet, ou l'un de ses sous-dossiers")
     parser.add_argument("--simulation", action="store_true", help="calcule et affiche le résumé sans rien écrire")
+    parser.add_argument("--essai", action="append", default=[], metavar="CHANGEMENTS",
+                        help="compare une variante sans rien écrire, par exemple « reprend = gtm; prix_mensuel = 39 » ; "
+                             "peut se répéter")
     args = parser.parse_args(argv)
 
     depart = Path(args.dossier).expanduser().resolve()
@@ -671,40 +793,33 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        hypotheses = lire_hypotheses(racine)
-        modele = lire_modele(racine)
-        centrales = valeurs_numeriques(modele, hypotheses)
-        simulations = {"central": simuler(modele, centrales)}
-        for nom in modele.scenarios:
-            simulations[nom] = simuler(modele, valeurs_scenario(modele, centrales, nom))
-        ordre = sorted(simulations, key=lambda n: (n != "bas", n != "central", n != "haut", n))
-        simulations = {n: simulations[n] for n in ordre}
-        resume = {nom: indicateurs(sim) for nom, sim in simulations.items()}
-        unitaire = economie_unitaire(modele, centrales)
-        sensible = sensibilite(modele, centrales)
+        calcul = calculer(racine, args.essai)
     except ErreurModele as erreur:
         print(f"Erreur : {erreur}")
         return 1
+    if args.essai:
+        print(comparer(calcul, len(args.essai)) + "\nEssai : rien n'a été écrit.")
+        return 0
 
-    h, d = modele.horizon, modele.devise
-    print(f"Modèle : {MODELE} · {h} mois · {d} · scénarios : {', '.join(simulations)}")
-    for nom, r in resume.items():
+    h, d = calcul.modele.horizon, calcul.modele.devise
+    print(f"Modèle : {MODELE} · {h} mois · {d} · scénarios : {', '.join(calcul.simulations)}")
+    for nom, r in calcul.resume.items():
         ligne = (f"- {nom} : {nombre(r.clients_fin)} clients au mois {h}, équilibre : "
                  f"{mois_ou_jamais(r.mois_equilibre, h)}, trésorerie la plus basse {nombre(r.tresorerie_min)} {d} "
                  f"(mois {r.mois_tresorerie_min}), besoin de financement {nombre(r.besoin)} {d}")
         if r.objectif is not None:
             ligne += f", résultat visé : {mois_ou_jamais(r.mois_objectif, h)}"
         print(ligne + ".")
-    if sensible:
-        print("Hypothèses les plus influentes : " + ", ".join(nom for nom, *_ in sensible[:3]) + ".")
+    if calcul.sensible:
+        print("Hypothèses les plus influentes : " + ", ".join(nom for nom, *_ in calcul.sensible[:3]) + ".")
 
     if args.simulation:
         print("\nSimulation : rien n'a été écrit.")
         return 0
     aujourd_hui = dt.date.today().isoformat()
     fichiers = {
-        SORTIE_MD: ecrire_markdown(modele, hypotheses, centrales, simulations, resume, unitaire, sensible, aujourd_hui),
-        SORTIE_CSV: ecrire_csv(modele, simulations),
+        SORTIE_MD: calcul.markdown(aujourd_hui),
+        SORTIE_CSV: ecrire_csv(calcul.modele, calcul.simulations),
     }
     for chemin, contenu in fichiers.items():
         cible = racine / chemin

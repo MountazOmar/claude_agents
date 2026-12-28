@@ -8,6 +8,7 @@
 
 | Indicateur | bas | central | haut |
 |---|---|---|---|
+| Clients signés en 36 mois | 35 | 61 | 100 |
 | Clients au mois 36 | 16 | 36 | 70 |
 | Chiffre d'affaires du mois 36 | 493 | 1 417 | 3 449 |
 | Chiffre d'affaires, année 1 | 205 | 1 351 | 4 134 |

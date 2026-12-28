@@ -46,7 +46,7 @@ Choisis un seul segment à servir d'abord. Un fondateur seul ne peut pas parler 
 - il paie déjà une alternative, ou perd de l'argent qu'on peut chiffrer ;
 - le fondateur peut le joindre avec ses moyens : langue, lieu, créneaux, temps ;
 - ses membres se parlent : associations, groupes, salons, fournisseurs communs ;
-- il est assez grand pour l'objectif. Compare sa taille au nombre de clients que l'objectif demande (cadrage). Si le segment n'est pas chiffré, estime-le à partir des hypothèses existantes en montrant le calcul, ou signale le manque.
+- il est assez grand pour ce qu'on lui demande. Un segment ne donne pas autant de clients qu'il a de membres : multiplie sa taille par les taux de l'entonnoir (§ 6). Avec 25 % de rendez-vous et 30 % de signatures, 400 salons donnent 30 clients. Compare ce nombre à celui que l'objectif demande (cadrage), puis à celui que prévoit le modèle financier (§ 8). Si le segment n'est pas chiffré, estime-le à partir des hypothèses existantes en montrant le calcul, ou signale le manque.
 
 Décris-le : qui décide, qui paie, qui utilise, ce qu'il utilise aujourd'hui, ce qui le pousse à chercher une solution, où le trouver. Dis aussi quels segments attendent, et pourquoi.
 
@@ -153,12 +153,22 @@ scenarios:
     prix_mensuel: prix_mensuel_propose
     heures_par_nouveau_client: heures_par_contact_visite / (taux_rdv_visite * taux_signature_demo) + heures_par_demo / taux_signature_demo + heures_mise_en_service
     cout_acquisition_client: cout_par_contact_visite / (taux_rdv_visite * taux_signature_demo)
+  gtm_bas:                        # le même plan, en moins bien
+    reprend: gtm
+    prix_mensuel: prix_mensuel_bas
+    churn_mensuel: churn_mensuel_haut
+    taux_signature_demo: taux_signature_demo_bas
 ```
 
+- **`gtm_bas` est la version prudente du plan.** Il reprend `gtm`, puis les valeurs prudentes du scénario `bas`, sauf là où `gtm` est déjà plus sévère : une version prudente n'est meilleure nulle part. Il baisse aussi le taux de l'entonnoir qui pèse le plus, par une hypothèse `_bas` que tu ajoutes : le plan repose sur ce taux, et personne ne l'a encore mesuré. Les heures, le coût et les ventes que `gtm` calcule avec lui suivent d'eux-mêmes. Le scénario `bas` ne suffit pas : il part du central, ignore l'entonnoir, et peut compter moins d'heures par client que le plan.
+- **Le client de départ contient-il ces ventes ?** Le modèle ajoute des clients tant que le fondateur a des heures : il ignore la taille du segment. Compare les « Clients signés » de `gtm` à ce que le segment peut donner : `taille_segment_depart * taux_rdv_visite * taux_signature_demo`. S'ils sont plus nombreux, le plan promet des clients qu'il n'a pas trouvés :
+  - écris les deux nombres dans « En bref » ;
+  - dis d'où viendraient les autres : le segment ou le canal suivant, ce qu'il peut donner, et quand le plan le teste ;
+  - si rien ne permet de chiffrer cette suite, ramène `gtm` à ce que le segment contient : `nouveaux_clients_par_mois` y devient ce nombre de clients divisé par les mois de vente de l'horizon.
 - Un scénario ne peut changer qu'une hypothèse : si le modèle n'utilise pas une grandeur (par exemple, pas de temps de vente), dis que le scénario ne peut pas en tenir compte.
-- N'ajoute ou ne modifie que le scénario `gtm`. Le modèle central, les autres scénarios, les lignes et la sensibilité appartiennent au modèle financier.
+- N'ajoute ou ne modifie que les scénarios `gtm` et `gtm_bas`. Le modèle central, les autres scénarios, les lignes et la sensibilité appartiennent au modèle financier.
 - Lance le calcul en une seule commande, sans `cd` : `uv run <chemin du script> --dossier <dossier du projet>`. S'il signale une erreur, corrige le scénario ou ajoute l'hypothèse manquante, puis relance.
-- Reprends de `previsionnel.md` les indicateurs du scénario `gtm`, à côté de ceux du central : clients au dernier mois, résultat du mois 12, équilibre, trésorerie la plus basse, objectif. La section « Ce qui change dans chaque scénario » donne la valeur calculée de chaque changement. Ne recalcule rien à la main.
+- Reprends de `previsionnel.md` les indicateurs de `gtm` et de `gtm_bas`, à côté de ceux du central : clients au dernier mois, résultat du mois 12, équilibre, trésorerie la plus basse, objectif. La section « Ce qui change dans chaque scénario » donne la valeur calculée de chaque changement. Ne recalcule rien à la main.
 - Ne modifie pas `etudes/finance/synthese.md` : si le fondateur adopte la stratégie, `/business:modele-financier` la mettra à jour.
 
 Sans modèle financier, n'en crée pas : écris que les effets ne sont pas calculés, et que `/business:modele-financier` le fera.
@@ -169,11 +179,13 @@ Reprends les noms qui existent. Pour ce qui manque, utilise de préférence ces 
 
 | Grandeur | Nom |
 |---|---|
+| Taille du client de départ | `taille_segment_depart` |
 | Prix proposé | le nom du prix existant suivi de `_propose`, par exemple `prix_mensuel_propose` |
 | Frais de mise en service | `frais_mise_en_service` |
 | Prix de l'offre de lancement | `prix_lancement` |
 | Taux de rendez-vous d'un canal | `taux_rdv_<canal>` |
 | Taux de signature après une démonstration | `taux_signature_demo` |
+| Valeur prudente d'une hypothèse | son nom suivi de `_bas`, par exemple `taux_signature_demo_bas` |
 | Heures par contact d'un canal | `heures_par_contact_<canal>` |
 | Coût par contact d'un canal | `cout_par_contact_<canal>` |
 | Heures par démonstration | `heures_par_demo` |
@@ -205,10 +217,10 @@ Au plus dix sources, avec les identifiants de la plage que la session t'a donné
 > AAAA-MM-JJ · D'après : <fichiers lus> · Confiance globale : faible | moyenne | forte
 
 ## En bref
-Cinq lignes au plus : le client de départ, la promesse, le prix recommandé, les canaux à tester, et ce que donne le scénario gtm du modèle financier.
+Cinq lignes au plus : le client de départ, la promesse, le prix recommandé, les canaux à tester, et ce que donnent les scénarios gtm et gtm_bas du modèle financier. Si le client de départ ne suffit pas à ces ventes, les deux nombres.
 
 ## Client de départ
-Le segment, pourquoi lui, son portrait, sa taille, les segments qui attendent.
+Le segment, pourquoi lui, son portrait, sa taille, les clients qu'il peut donner, les segments qui attendent.
 
 ## Positionnement
 ### Alternatives
@@ -234,7 +246,7 @@ Pour chacun : le test, le budget en heures et en argent, la durée, le seuil de 
 ### Règles de prospection
 
 ## Effet sur le modèle financier
-Ce que change le scénario gtm, et ses indicateurs à côté de ceux du central, repris de previsionnel.md.
+Ce que changent les scénarios gtm et gtm_bas, et leurs indicateurs à côté de ceux du central, repris de previsionnel.md. Les clients signés de gtm, face à ceux que le client de départ peut donner.
 
 ## Ce qui décide
 Les hypothèses les plus incertaines de la stratégie, et comment le plan les vérifie.

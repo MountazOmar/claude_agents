@@ -240,6 +240,14 @@ def test_un_exemple_de_nommage_entre_accents_graves_n_est_pas_une_citation(proje
     assert r.returncode == 0, r.stdout
 
 
+def test_une_source_nommee_entre_accents_graves_n_est_pas_une_citation(projet):
+    ecrire(projet, {"etudes/revues/2026-12-20-business-plan.md":
+                    "| # | Problème |\n|---|---|\n| 1 | Le document cite `S-999`, absente du registre |\n"})
+    r = verifier(projet)
+    assert r.returncode == 0, r.stdout
+    assert "S-999" not in r.stdout
+
+
 def test_une_hypothese_validee_sans_preuve_est_un_avertissement(projet):
     hypotheses = HYPOTHESES.replace(
         'statut: estimé\n  confiance: faible\n  source: "milieu de fourchette des concurrents (S-002)"',

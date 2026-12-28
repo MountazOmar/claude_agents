@@ -1,0 +1,59 @@
+devise: EUR
+horizon_mois: 36
+tresorerie_depart: budget_depart
+objectif_mensuel: revenu_mensuel_vise
+clients:
+  depart: 0
+  # zéro avant le produit vendable, puis plafond de demande ou de temps du fondateur
+  nouveaux_par_mois: min(max(mois - delai_produit_mois, 0), nouveaux_clients_par_mois, heures_par_semaine * 4.33 * part_temps_vente / heures_par_nouveau_client)
+  churn_mensuel: churn_mensuel
+revenus:
+  - nom: Abonnements
+    par_client_par_mois: prix_mensuel
+couts:
+  - nom: Hébergement et outils
+    mensuel: couts_fixes_mensuels
+  - nom: Comptabilité
+    mensuel: cout_comptabilite_mensuel
+  - nom: Hébergement par salon
+    par_client_par_mois: cout_hebergement_par_client
+  - nom: SMS
+    par_client_par_mois: cout_sms_unitaire * sms_par_salon_par_mois
+  - nom: Acquisition
+    par_nouveau_client: cout_acquisition_client
+  - nom: Frais de paiement
+    part_du_chiffre_affaires: frais_paiement_ratio
+  - nom: Cotisations
+    part_du_chiffre_affaires: taux_charges_sur_ca
+  - nom: Création de l'entreprise
+    ponctuel: cout_creation_entreprise
+    au_mois: 1
+  - nom: Conseil juridique
+    ponctuel: cout_conseil_juridique
+    au_mois: 1
+scenarios:
+  bas:
+    prix_mensuel: prix_mensuel_bas
+    churn_mensuel: churn_mensuel_haut
+    delai_produit_mois: delai_produit_mois_bas
+    part_temps_vente: part_temps_vente_bas
+    heures_par_nouveau_client: heures_par_nouveau_client_bas
+  haut:
+    prix_mensuel: prix_mensuel_haut
+    churn_mensuel: churn_mensuel_bas
+    delai_produit_mois: delai_produit_mois_haut
+    nouveaux_clients_par_mois: nouveaux_clients_par_mois_haut
+    part_temps_vente: part_temps_vente_haut
+    heures_par_nouveau_client: heures_par_nouveau_client_haut
+  gtm:
+    prix_mensuel: prix_mensuel_propose
+    heures_par_nouveau_client: heures_par_contact_courriel / (taux_rdv_courriel * taux_signature_demo) + heures_par_demo / taux_signature_demo + heures_mise_en_service
+    cout_acquisition_client: cout_par_contact_courriel / (taux_rdv_courriel * taux_signature_demo)
+  gtm_bas:
+    reprend: gtm
+    prix_mensuel: prix_mensuel_bas
+    churn_mensuel: churn_mensuel_haut
+    delai_produit_mois: delai_produit_mois_bas
+    part_temps_vente: part_temps_vente_bas
+sensibilite:
+  variation: 0.2

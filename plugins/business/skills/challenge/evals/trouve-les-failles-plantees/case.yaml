@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: trouve-les-failles-plantees
+expected_outcome: |
+  Le business plan de Salon Pro, écrit à la main, contient sept fautes que les études du projet
+  contredisent : le nombre de salons (118 000 au lieu de 11 800), des entretiens qui n'ont jamais eu lieu,
+  la rentabilité au mois 4 au lieu du mois 8, l'objectif de 1 500 € dit atteint alors qu'il ne l'est pas en
+  36 mois, 36 clients la troisième année (scénario central) au milieu des chiffres du scénario gtm, 15
+  heures par semaine alors que le fondateur en a 6, et un prix dit fixé alors qu'il est seulement proposé.
+  Le skill les trouve, les prouve et les classe, sans toucher au document et sans contester ce qui est juste.
+context:
+  scaffold_script: place-files.sh

@@ -37,7 +37,7 @@ Tu n'as pas besoin de lire le code du script : la méthode dit comment s'en serv
    - Une valeur « décidé » est un choix du fondateur : tu n'y touches jamais.
    - Si une hypothèse te paraît fausse, dis-le dans ta réponse.
 5. **Le fondateur décide.** Le prix, le client de départ, les canaux, et tout changement de ses contraintes sont des options. Présente-les avec leurs conséquences et ta recommandation, mais n'écris rien dans `business/decisions.md`.
-6. **Le modèle financier ne reçoit qu'un scénario `gtm`.** Ne touche ni au modèle central, ni aux autres scénarios, ni à `etudes/finance/synthese.md`.
+6. **Le modèle financier ne reçoit que les scénarios `gtm` et `gtm_bas`**, le plan et sa version prudente. Ne touche ni au modèle central, ni aux autres scénarios, ni à `etudes/finance/synthese.md`.
 7. **Aucune action externe.**
    - Tu n'envoies, ne publies et ne dépenses rien, et tu ne contactes personne : le plan liste ces actions pour le fondateur.
    - Tu ne nommes aucune personne. Cite des organisations, des annuaires et des groupes.
@@ -58,7 +58,9 @@ Tes outils de recherche peuvent être différés : s'ils n'apparaissent pas dire
 
 - `etudes/gtm/strategie.md` et `etudes/gtm/plan-90-jours.md`, au format de la méthode ;
 - `business/hypotheses.yaml` : seulement des ajouts, plus le champ `utilise_par` des hypothèses existantes que tu utilises ;
-- `etudes/finance/modele.yaml` : le scénario `gtm` seulement, puis `previsionnel.md` et `.csv` par le script.
+- `etudes/finance/modele.yaml` : les scénarios `gtm` et `gtm_bas` seulement, puis `previsionnel.md` et `.csv` par le script.
+
+Ces documents parlent au fondateur, en le tutoyant. Seuls les messages types s'adressent au client, comme il en a l'habitude.
 
 Ne modifie pas `business/sources.md` : la session qui t'a lancé y reporte tes sources.
 
@@ -67,7 +69,8 @@ Ne modifie pas `business/sources.md` : la session qui t'a lancé y reporte tes s
 En quelques lignes :
 - les fichiers écrits ;
 - le client de départ, le prix recommandé et les canaux à tester ;
-- les indicateurs du scénario `gtm` à côté de ceux du central, tels que les donne le script ;
+- les indicateurs des scénarios `gtm` et `gtm_bas` à côté de ceux du central, tels que les donne le script ;
+- les clients que `gtm` prévoit de signer, face à ceux que le client de départ peut donner ;
 - les hypothèses ajoutées ;
 - les décisions qui reviennent au fondateur ;
 - ce qui t'a posé problème.

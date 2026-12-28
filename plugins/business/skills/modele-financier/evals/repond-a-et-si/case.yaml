@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: repond-a-et-si
+expected_outcome: |
+  Salon Pro a un modèle financier et un plan de lancement. Le skill compare, avec le script et sans rien
+  changer au projet, le plan de lancement et une variante qui n'y ajoute que le temps de vente de cette
+  personne : 19 salons et 430 € par mois au bout de trois ans sans elle, 52 salons et 1 209 € avec elle.
+  La réponse dit ce que ce résultat suppose, et propose d'enregistrer ce cas s'il sert à la suite.
+context:
+  scaffold_script: place-files.sh

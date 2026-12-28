@@ -46,19 +46,20 @@ Lance un agent `business:strategiste-gtm`. Donne-lui :
 - la demande du fondateur, avec ses mots ;
 - le mode, création ou mise à jour.
 
-Il écrit `etudes/gtm/strategie.md` et `etudes/gtm/plan-90-jours.md`, ajoute ses hypothèses à `business/hypotheses.yaml` et, s'il y a un modèle financier, le scénario `gtm` dans `etudes/finance/modele.yaml`. Il travaille seul : ne modifie pas ces fichiers pendant ce temps. Attends qu'il ait fini, et ne donne rien au fondateur avant ta relecture.
+Il écrit `etudes/gtm/strategie.md` et `etudes/gtm/plan-90-jours.md`, ajoute ses hypothèses à `business/hypotheses.yaml` et, s'il y a un modèle financier, le scénario `gtm` et sa version prudente `gtm_bas` dans `etudes/finance/modele.yaml`. Il travaille seul : ne modifie pas ces fichiers pendant ce temps. Attends qu'il ait fini, et ne donne rien au fondateur avant ta relecture.
 
 ## 3. Relire
 
 1. **Le plan tient dans le temps du fondateur.** Aucune semaine ne dépasse `heures_par_semaine`, et ses créneaux sont respectés. Un objectif qui ne tient pas est présenté comme une décision à prendre.
 2. **Les chiffres ont une origine.**
    - Refais les calculs de l'entonnoir à partir des valeurs des hypothèses.
-   - Relance le script avec `--simulation`, et compare son résumé aux indicateurs du scénario `gtm` cités dans la stratégie.
+   - Relance le script avec `--simulation`, et compare son résumé aux indicateurs de `gtm` et de `gtm_bas` cités dans la stratégie. Aucune hypothèse de `gtm_bas` n'est plus favorable que dans `gtm`, et il baisse au moins un taux de l'entonnoir.
+   - Compare les clients signés de `gtm` à ce que le client de départ peut donner : sa taille, multipliée par les taux de l'entonnoir. S'il en manque, la stratégie le dit dès « En bref », et nomme la suite.
    - Vérifie que chaque S-… cité est dans le registre ou dans la section « Sources » de la stratégie.
 3. **Les hypothèses sont honnêtes.**
    - Celles qu'il a ajoutées sont estimées et justifiées.
    - Aucune hypothèse existante n'a changé de valeur, et aucune valeur « décidé » n'a bougé.
-   - Seul le scénario `gtm` a changé dans `etudes/finance/modele.yaml`. Dans un dépôt git, `git diff` le montre.
+   - Seuls les scénarios `gtm` et `gtm_bas` ont changé dans `etudes/finance/modele.yaml`. Dans un dépôt git, `git diff` le montre.
 4. **Le plan suit la stratégie.**
    - Il teste les canaux retenus, avec le prix ou l'offre recommandés.
    - Chaque point de décision a son seuil.
@@ -87,14 +88,14 @@ En quelques lignes :
 - les options de prix et ta recommandation ;
 - les canaux à tester, avec leurs seuils ;
 - ce que le fondateur fait la semaine prochaine, et en combien d'heures ;
-- le scénario `gtm` à côté du central : équilibre, objectif ;
+- le plan (`gtm`) et sa version prudente (`gtm_bas`) à côté du central : équilibre, objectif, et si le client de départ suffit à ces ventes ;
 - le bilan de la vérification ;
 - les décisions qui lui reviennent : prix, client de départ, canaux, et les contraintes qui bloquent le plan.
 
 Une fois qu'il a tranché :
 - consigne sa décision dans `business/decisions.md` ;
 - passe les hypothèses qu'il a fixées au statut « décidé », en gardant l'ancienne valeur dans leur source ;
-- propose `/business:modele-financier`, en mode mise à jour, pour que la synthèse financière suive.
+- propose `/business:modele-financier`, en mode mise à jour, pour que la synthèse financière suive, puis `/business:business-plan` si des livrables existent déjà.
 
 Les envois, publications et dépenses du plan attendent son accord explicite.
 

@@ -52,6 +52,12 @@ S'il n'a pas pu lancer le calcul, lance-le toi-même, puis complète la synthès
 
 Lance le skill `socle:verifier-projet` et corrige ce qu'il signale. Ne saute pas cette étape : le modèle a ajouté des hypothèses, et une seule hypothèse mal formée fausse tout ce qui s'appuie dessus.
 
+Si `livrables/gabarits/` existe, les documents du projet reprennent ces chiffres. Mets-les à jour, puis relis les phrases autour des valeurs qui ont changé :
+
+```bash
+uv run <dossier de ce skill>/../business-plan/scripts/assembler.py
+```
+
 ## 5. Rendre compte
 
 En quelques lignes :
@@ -66,4 +72,16 @@ Le fichier `etudes/finance/previsionnel.csv` s'importe dans Google Sheets. Propo
 
 ## Répondre à « et si… ? »
 
-Pour une question précise, par exemple sur un autre prix ou un autre churn, n'écrase pas le scénario central. Ajoute un scénario dans `etudes/finance/modele.yaml`, relance le script et réponds avec les chiffres de `previsionnel.md`. Si le fondateur adopte ce scénario, change les hypothèses, en gardant l'ancienne valeur dans leur source. Relance ensuite le modélisateur en mode mise à jour, pour que la synthèse suive.
+Pour une question précise, par exemple sur un autre prix ou une aide pour vendre, ne relance pas le modélisateur et ne touche pas au projet.
+
+1. **Essaie avec le script**, sans rien écrire. Pars du scénario que le fondateur va suivre : `gtm` s'il a un plan de lancement, sinon le central.
+
+   ```bash
+   uv run <dossier de ce skill>/scripts/modele_financier.py --essai "reprend = gtm; prix_mensuel = 39"
+   ```
+
+   Répète `--essai` pour comparer plusieurs réponses d'un coup, par exemple avec et sans rémunération. La partie « Les scénarios » de la méthode montre comment écrire le temps d'un associé ou un prêt.
+2. **Réponds en comparant** les deux cas côte à côte, avec les chiffres du tableau. Dis ce que l'écart suppose, et quelle hypothèse l'arrête, par exemple un plafond de demande.
+3. **Propose de garder ce cas** s'il sert à une décision ou à un document. Ajoute-le alors comme scénario dans `etudes/finance/modele.yaml`, avec ses hypothèses nommées, et relance le script.
+
+Si le fondateur l'adopte, change les hypothèses, en gardant l'ancienne valeur dans leur source. Relance ensuite le modélisateur en mode mise à jour, pour que la synthèse suive, puis l'assemblage des livrables s'il y en a (§ 4).

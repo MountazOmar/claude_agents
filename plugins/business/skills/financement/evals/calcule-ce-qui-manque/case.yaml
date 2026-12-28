@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: calcule-ce-qui-manque
+expected_outcome: |
+  Salon Pro est autofinancé, avec 800 € de départ. Le skill calcule ce qui manque avec un coussin de
+  sécurité, dans le scénario du plan commercial et dans le scénario prudent, et retient le plus élevé. Il
+  cherche d'abord à réduire ou à décaler le besoin, puis compare les sources d'argent. Il écarte les
+  investisseurs, puisque le fondateur a choisi l'autofinancement. Il ne cite aucune condition d'aide ou de
+  prêt sans source.
+context:
+  scaffold_script: place-files.sh

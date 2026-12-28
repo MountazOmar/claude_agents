@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ecrit-pour-un-associe
+expected_outcome: |
+  Salon Pro est étudié, chiffré, et a une stratégie de lancement, mais aucun client ni entretien. Le skill
+  fait écrire un business plan et un pitch deck pour un futur associé. Les deux documents sont assemblés
+  par le script à partir de gabarits, avec les chiffres d'un seul scénario, celui du plan commercial. Un
+  scénario à deux, qui part de celui-là, montre à côté ce que l'associé change. Les documents disent que
+  l'objectif de 1 500 € par mois n'est pas atteint et que rien n'est encore prouvé auprès de clients. Ce
+  que le fondateur doit remplir reste à compléter, et ce qui se négocie est à décider ensemble. Les
+  documents passent par une revue critique avant d'être remis.
+context:
+  scaffold_script: place-files.sh

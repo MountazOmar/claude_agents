@@ -121,6 +121,60 @@ def test_le_previsionnel_donne_la_valeur_de_chaque_changement_de_scenario(projet
     assert float(mois(projet, "haut")[0]["chiffre_affaires"]) == 241
 
 
+def test_un_scenario_peut_partir_d_un_autre(projet):
+    ecrire(projet, {"etudes/finance/modele.yaml": MODELE + "  bas_a_deux:\n    reprend: bas\n"
+                    "    nouveaux_clients_par_mois: nouveaux_clients_par_mois * 3\n"
+                    "  bas_plus_cher:\n    reprend: bas_a_deux\n    prix_mensuel: prix_mensuel + 10\n"})
+    assert calculer(projet).returncode == 0
+    # Le prix vient du scénario bas (50), pas du central (100) ; seul le rythme change.
+    premier = mois(projet, "bas_a_deux")[0]
+    assert (float(premier["clients"]), float(premier["chiffre_affaires"])) == (6, 300)
+    # Un nom cité dans un changement vaut ce qu'il vaut dans le scénario repris : 50 + 10.
+    assert float(mois(projet, "bas_plus_cher")[0]["chiffre_affaires"]) == 360
+    texte = (projet / "etudes/finance/previsionnel.md").read_text(encoding="utf-8")
+    assert "- **bas** : `prix_mensuel` = prix_bas (50).\n" in texte
+    assert "- **bas_a_deux** (reprend **bas**) : `nouveaux_clients_par_mois` = nouveaux_clients_par_mois * 3 (6).\n" in texte
+
+
+def test_un_essai_se_compare_a_son_depart_sans_rien_ecrire(projet):
+    avant = {f: f.read_text(encoding="utf-8") for f in projet.rglob("*") if f.is_file()}
+    r = calculer(projet, "--essai", "reprend = bas; nouveaux_clients_par_mois = nouveaux_clients_par_mois + 1",
+                 "--essai", "reprend = essai 1; prix_mensuel = 80;")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "| Indicateur | bas | essai 1 | essai 2 |" in r.stdout
+    assert "| Clients au mois 12 | 24 | 36 | 36 |" in r.stdout
+    assert "| Chiffre d'affaires du mois 12 | 1 200 | 1 800 | 2 880 |" in r.stdout
+    assert "- **essai 1** (reprend **bas**) : `nouveaux_clients_par_mois` = nouveaux_clients_par_mois + 1 (3).\n" in r.stdout
+    assert "- **essai 2** (reprend **essai 1**) : `prix_mensuel` = 80.\n" in r.stdout
+    assert {f: f.read_text(encoding="utf-8") for f in projet.rglob("*") if f.is_file()} == avant
+
+
+def test_un_changement_se_repercute_dans_les_formules_du_scenario_de_depart(projet):
+    # bas prend son prix dans prix_bas : changer prix_bas change donc le prix de bas, à tous les étages.
+    r = calculer(projet, "--essai", "reprend = bas; prix_bas = 70",
+                 "--essai", "reprend = essai 1; nouveaux_clients_par_mois = 1",
+                 "--essai", "reprend = essai 2; prix_bas = prix_bas + 10")
+    assert "| Chiffre d'affaires du mois 12 | 1 200 | 1 680 | 840 | 960 |" in r.stdout, r.stdout
+
+
+def test_un_essai_sans_effet_est_signale(projet):
+    r = calculer(projet, "--essai", "reprend = bas; prix_mensuel = 50", "--essai", "reprend = bas; prix_mensuel = 60")
+    assert "« essai 1 » donne exactement les résultats de « bas »" in r.stdout
+    assert "« essai 2 » donne exactement" not in r.stdout
+
+
+@pytest.mark.parametrize("essai, message", [
+    ("prix_mensuel 80", "« prix_mensuel 80 » est illisible"),
+    ("prix = 80", "prix (scenarios · essai 1)"),
+    ("reprend = gtm; prix_mensuel = 80", "« gtm » n'est pas un scénario du modèle"),
+    ("reprend = bas", "donne les hypothèses qui changent"),
+])
+def test_un_essai_mal_ecrit_est_explique(projet, essai, message):
+    r = calculer(projet, "--essai", essai)
+    assert r.returncode == 1
+    assert message in r.stdout, r.stdout
+
+
 def test_le_besoin_de_financement_est_le_creux_de_tresorerie(projet):
     hypotheses = HYPOTHESES.replace("cout_fixe_mensuel:\n  valeur: 150", "cout_fixe_mensuel:\n  valeur: 1000") \
                            .replace("budget_depart:\n  valeur: 1000", "budget_depart:\n  valeur: 0")
@@ -138,6 +192,14 @@ def test_les_departs_de_clients_sont_retires_chaque_mois(projet):
     assert calculer(projet).returncode == 0
     clients = [float(l["clients"]) for l in mois(projet)[:3]]
     assert clients == [10, 15, 17.5]
+
+
+def test_les_clients_signes_comptent_aussi_ceux_qui_sont_partis(projet):
+    ecrire(projet, {"business/hypotheses.yaml": HYPOTHESES.replace("churn_mensuel:\n  valeur: 0", "churn_mensuel:\n  valeur: 0.5")})
+    assert calculer(projet).returncode == 0
+    texte = (projet / "etudes/finance/previsionnel.md").read_text(encoding="utf-8")
+    # 2 par mois pendant 12 mois : 24 signés, dont il reste 4 quand la moitié part chaque mois.
+    assert "| Clients signés en 12 mois | 24 | 24 |\n| Clients au mois 12 | 4 | 4 |\n" in texte
 
 
 def test_les_types_de_lignes(projet):
@@ -206,12 +268,24 @@ def test_min_max_et_le_mois_sont_permis(projet):
     assert [float(l["nouveaux_clients"]) for l in mois(projet)[:4]] == [1, 2, 3, 3]
 
 
+def test_ceil_arrondit_au_nombre_entier_superieur(projet):
+    ecrire(projet, {"etudes/finance/modele.yaml": MODELE.replace(
+        "nouveaux_par_mois: nouveaux_clients_par_mois", "nouveaux_par_mois: ceil(nouveaux_clients_par_mois / 3 * mois)")})
+    assert calculer(projet).returncode == 0
+    # 2/3, 4/3 puis 2 exactement : un entier ne passe pas au suivant à cause des arrondis de calcul.
+    assert [float(l["nouveaux_clients"]) for l in mois(projet)[:3]] == [1, 2, 2]
+
+
 @pytest.mark.parametrize("modele, message", [
     (MODELE.replace("devise: EUR\n", ""), "devise"),
     (MODELE.replace("  churn_mensuel: churn_mensuel\n", "  churn: churn_mensuel\n"), "clé inconnue"),
     (MODELE.replace("    par_client_par_mois: prix_mensuel\n", "    par_clients: prix_mensuel\n"), "clé inconnue"),
     (MODELE.replace("scenarios:\n  bas:", "scenarios:\n  central:"), "central"),
     (MODELE.replace("churn_mensuel: churn_mensuel", "churn_mensuel: 1.5"), "entre 0 et 1"),
+    (MODELE + "  a_deux:\n    reprend: gmt\n    prix_mensuel: 80\n", "« gmt » n'est pas un scénario du modèle"),
+    (MODELE + "  a_deux:\n    reprend: bas\n", "donne les hypothèses qui changent"),
+    (MODELE + "  a:\n    reprend: b\n    prix_mensuel: 80\n  b:\n    reprend: a\n    prix_mensuel: 90\n", "en boucle"),
+    (MODELE.replace("scenarios:\n  bas:\n    prix_mensuel: prix_bas", "scenarios: [bas]"), "scenarios doit donner un nom"),
 ])
 def test_un_modele_mal_forme_est_explique(projet, modele, message):
     ecrire(projet, {"etudes/finance/modele.yaml": modele})
