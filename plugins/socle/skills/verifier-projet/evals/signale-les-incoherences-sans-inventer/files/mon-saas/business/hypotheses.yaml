@@ -1,0 +1,17 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+nombre_salons:
+  valeur: 11800
+  unite: salons
+  statut: sourcé
+  confiance: moyenne
+  source: chiffres officiels
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]
+prix_mensuel_concurrents:
+  valeur: 45
+  unite: EUR par mois
+  statut: sourcé
+  confiance: moyenne
+  source: S-201
+  mis_a_jour: 2026-11-20
+  utilise_par: [etude-marche]

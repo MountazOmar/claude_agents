@@ -1,0 +1,7 @@
+# Carte d'identité du projet, lue en premier par tous les agents de la base agent-team.
+nom: "Mon SaaS"
+cree_le: 2026-11-02
+stade: idee  # idee | validation | mvp | lance | croissance
+marche: "Belgique"  # pays ou zone visée
+ambition: bootstrap  # bootstrap | levee | a-definir
+vagues: [socle, business]  # plugins de la base activés pour ce projet

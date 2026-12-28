@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: prepare-le-kit-d-entretiens
+expected_outcome: |
+  Le kit d'entretiens du projet Salon Pro est prêt dans etudes/clients/ : un plan qui fixe d'avance
+  les seuils de chaque hypothèse testée, un guide qui interroge sur les faits passés sans question
+  hypothétique, une fiche de notes sans nom ni coordonnées, et une liste de canaux concrets pour
+  recruter des gérants de salons en Belgique.
+context:
+  scaffold_script: place-files.sh

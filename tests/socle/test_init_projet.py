@@ -15,6 +15,7 @@ SCRIPT = RACINE / "plugins/socle/skills/nouveau-projet/scripts/init_projet.py"
 FICHIERS_DU_MODELE = [
     "projet.yaml", "CLAUDE.md", "business/contexte.md", "business/hypotheses.yaml",
     "business/sources.md", "business/decisions.md", "etudes/.gitkeep", "livrables/.gitkeep",
+    ".gitignore",
 ]
 
 
