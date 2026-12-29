@@ -16,6 +16,14 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
 
 Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
 
+## Contrôles automatiques
+
+À la fin de chaque réponse, des scripts vérifient le projet. Ils se taisent s'il n'y a rien de nouveau.
+- **Sources** : signale une hypothèse sans source ou une source absente du registre, si l'erreur est apparue pendant la session.
+- **Calculs** (vague business) : si une hypothèse, le modèle ou un gabarit a changé, régénère `etudes/finance/previsionnel.md` et `.csv`, puis les livrables assemblés. Les synthèses écrites à la main ne sont pas touchées : c'est à toi de dire lesquelles sont périmées.
+
+C'est un filet, pas une excuse : lance quand même le calcul dès que tu en as besoin dans ta réponse. Le fondateur peut tout couper avec `controles_automatiques: false` dans `projet.yaml`.
+
 ## Règles
 
 1. **Chemins relatifs à la racine du projet.** Une session ouverte dans un projet n'écrit jamais dans la base agent-team : la base s'améliore depuis une session ouverte dans la base.

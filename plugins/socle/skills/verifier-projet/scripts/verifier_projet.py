@@ -326,6 +326,21 @@ def signaler_sources_non_citees(registre: dict[str, int], citations: dict[str, i
         )
 
 
+def controler(racine: Path) -> tuple[Rapport, dict, tuple[int, int, int]]:
+    """Tous les contrôles : le rapport, la carte d'identité, et le nombre d'hypothèses, de sources et de fichiers."""
+    rapport = Rapport()
+    fiche = verifier_fiche(racine, rapport)
+    for annexe in ("business/contexte.md", "business/decisions.md"):
+        if not (racine / annexe).is_file():
+            rapport.avertissement(annexe, "fichier manquant.")
+    registre = lire_registre(racine, rapport)
+    citations: dict[str, int] = {}
+    nb_hypotheses = verifier_hypotheses(racine, registre, citations, rapport)
+    nb_fichiers = verifier_citations(racine, registre, citations, rapport)
+    signaler_sources_non_citees(registre, citations, rapport)
+    return rapport, fiche, (nb_hypotheses, len(registre), nb_fichiers)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Vérifie la cohérence d'un projet SaaS de la base agent-team.")
     parser.add_argument("--dossier", default=".", help="dossier du projet, ou l'un de ses sous-dossiers (par défaut : le dossier courant)")
@@ -338,19 +353,10 @@ def main(argv: list[str] | None = None) -> int:
               "de la base agent-team : crée-le ou équipe-le avec /socle:nouveau-projet.")
         return 2
 
-    rapport = Rapport()
-    fiche = verifier_fiche(racine, rapport)
-    for annexe in ("business/contexte.md", "business/decisions.md"):
-        if not (racine / annexe).is_file():
-            rapport.avertissement(annexe, "fichier manquant.")
-    registre = lire_registre(racine, rapport)
-    citations: dict[str, int] = {}
-    nb_hypotheses = verifier_hypotheses(racine, registre, citations, rapport)
-    nb_fichiers = verifier_citations(racine, registre, citations, rapport)
-    signaler_sources_non_citees(registre, citations, rapport)
+    rapport, fiche, (nb_hypotheses, nb_sources, nb_fichiers) = controler(racine)
 
     print(f"Projet : {fiche.get('nom', '?')} ({racine})")
-    print(f"Lu : {compter(nb_hypotheses, 'hypothèse')}, {compter(len(registre), 'source')}, "
+    print(f"Lu : {compter(nb_hypotheses, 'hypothèse')}, {compter(nb_sources, 'source')}, "
           f"{compter(nb_fichiers, 'fichier')} Markdown.")
     for titre, lignes in (("Erreurs", rapport.erreurs), ("Avertissements", rapport.avertissements)):
         if lignes:
