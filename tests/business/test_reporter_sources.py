@@ -139,6 +139,20 @@ def test_la_simulation_n_ecrit_rien(projet):
     assert registre(projet) == REGISTRE
 
 
+def test_ne_reporte_que_les_sources_demandees(projet):
+    r = reporter(projet, "--seulement", "S-102, S-201", "etudes/marche/a.md", "etudes/marche/b.md")
+    assert r.returncode == 0, r.stdout
+    assert "Sources ajoutées : 2 (S-102, S-201)" in r.stdout
+    assert "| S-101 |" not in registre(projet)
+
+
+def test_une_source_demandee_mais_introuvable_bloque_tout(projet):
+    r = reporter(projet, "--seulement", "S-102,S-109", "etudes/marche/a.md")
+    assert r.returncode == 1
+    assert "S-109 n'est défini dans aucun de ces fichiers" in r.stdout
+    assert registre(projet) == REGISTRE
+
+
 def test_hors_projet(tmp_path):
     r = subprocess.run([sys.executable, str(SCRIPT), "--dossier", str(tmp_path), "a.md"],
                        capture_output=True, text=True)

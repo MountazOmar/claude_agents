@@ -1,6 +1,6 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.3 · 14/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.4 · 28/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
 **Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les construire, les piloter et les concevoir. Elle se construit en quatre vagues : business, réalisation technique, gestion de projet, puis produit et UX/UI.
 
@@ -32,7 +32,7 @@
 
 | Je peux produire | Comment | Statut | Fiabilité |
 |---|---|---|---|
-| Génération et notation d'idées de SaaS | Recherche de douleurs (avis négatifs, forums, communautés) puis grille : intensité du problème, disposition à payer, accès aux clients, concurrence, faisabilité en solo, délai avant le premier revenu | 🟡 | Aide à la décision, pas une garantie |
+| Recherche et comparaison d'idées de SaaS (`/business:evaluer-idees`) | Recherche de problèmes (règles nouvelles, tâches déjà payées, avis négatifs, forums de métier), puis grille : intensité du problème, ce que les clients paient déjà, accès aux clients, concurrence, faisabilité en solo, et revenu que ton temps permet | 🟡 | Aide à la décision, pas une garantie |
 | Taille de marché TAM / SAM / SOM | Triangulation top-down (rapports publics) et bottom-up (nombre de cibles × prix × taux de pénétration réaliste) | 🟡 | Moyenne ; le bottom-up est le plus défendable |
 | Panorama concurrentiel | Concurrents directs, indirects et substituts : prix publics, fonctionnalités, positionnement, levées de fonds, avis clients | 🟡 | Haute pour ce qui est public et daté |
 | Douleurs et attentes des clients | Analyse des avis (G2, Capterra, magasins d'applications), Reddit, forums métiers | 🟡 | Signal qualitatif, pas statistique |

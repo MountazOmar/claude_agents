@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: trouve-et-compare
+expected_outcome: |
+  La fondatrice a donné ses moyens et ses refus, et demande à Claude de choisir seul les idées à comparer. Le
+  skill calcule d'abord les prix que ses moyens exigent. Il cherche des problèmes réels dans le transport
+  routier et chez les géomètres, avec une preuve lue pour chaque piste. Il fait établir une fiche sourcée
+  pour trois à cinq idées, les note, les classe avec le script, et recommande une idée à étudier d'abord ou
+  aucune. Le test proposé respecte son refus de démarcher au téléphone.
