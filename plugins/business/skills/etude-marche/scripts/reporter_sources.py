@@ -19,7 +19,7 @@ restent cliquables.
 Codes de sortie : 0 si tout va bien, 1 en cas de problème (rien n'est écrit),
 2 si le dossier n'est pas un projet ou si le registre n'a pas de tableau.
 
-Usage : uv run reporter_sources.py [--dossier <projet>] [--simulation] <fichier> [<fichier>…]
+Usage : uv run reporter_sources.py [--dossier <projet>] [--seulement S-101,S-104] [--simulation] <fichier> [<fichier>…]
 """
 
 from __future__ import annotations
@@ -81,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Reporte dans le registre du projet les sources définies dans des fichiers d'étude.")
     parser.add_argument("fichiers", nargs="+", help="fichiers d'étude dont reporter les sources")
     parser.add_argument("--dossier", default=".", help="dossier du projet, ou l'un de ses sous-dossiers (par défaut : le dossier courant)")
+    parser.add_argument("--seulement", metavar="S-…,S-…", help="ne reporte que ces sources (par défaut : toutes)")
     parser.add_argument("--simulation", action="store_true", help="montre ce qui serait ajouté, sans rien écrire")
     args = parser.parse_args(argv)
 
@@ -105,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     deja_presentes: list[str] = []
     conservees: list[str] = []
     problemes: list[str] = []
+    voulues = {ident.strip() for ident in args.seulement.split(",") if ident.strip()} if args.seulement else None
+    trouvees: set[str] = set()
     for nom in args.fichiers:
         fichier = Path(nom).expanduser()
         if not fichier.is_absolute():
@@ -114,6 +117,9 @@ def main(argv: list[str] | None = None) -> int:
             continue
         lieu_fichier = fichier.resolve().relative_to(racine).as_posix() if fichier.resolve().is_relative_to(racine) else str(fichier)
         for numero, ident, cellules in definitions(fichier.read_text(encoding="utf-8")):
+            if voulues is not None and ident not in voulues:
+                continue
+            trouvees.add(ident)
             lieu = f"{lieu_fichier}:{numero}"
             if len(cellules) != COLONNES:
                 problemes.append(f"{lieu} · {ident} : {len(cellules)} colonnes au lieu de {COLONNES}.")
@@ -136,6 +142,9 @@ def main(argv: list[str] | None = None) -> int:
                                      "renumérote l'une des deux.")
                 continue
             nouvelles[ident] = (cellules, lieu)
+
+    for ident in sorted((voulues or set()) - trouvees):
+        problemes.append(f"{ident} n'est défini dans aucun de ces fichiers.")
 
     print(f"Registre : {registre}")
     if problemes:

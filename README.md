@@ -8,11 +8,21 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session | v0.5.0 |
-| `business` | Cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique | v0.6.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session | v0.5.1 |
+| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique | v0.7.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
+
+## Choisir une idée
+
+Avant de créer un projet, dans une session ouverte dans ce dépôt :
+
+```
+/business:evaluer-idees j'hésite entre un outil pour les syndics et une appli de budget
+```
+
+Sans idée, écris « trouve-moi une idée » : le skill cherche des problèmes réels dans les métiers que tu connais. Il compare de trois à cinq idées avec tes moyens (temps, revenu visé, contacts), calcule ce que chacune peut rapporter et propose un test court de la première. Tout est rangé dans `~/dev/idees`, hors de ce dépôt public.
 
 ## Créer un projet
 

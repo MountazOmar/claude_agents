@@ -1,0 +1,27 @@
+devise: EUR
+fondateur:
+  heures_par_semaine: {valeur: 8, source: "fondateur, 2026-12-20 : « 8 heures par semaine, le soir »"}
+  revenu_mensuel_vise: {valeur: 1500, source: "fondateur, 2026-12-20 : « 1 500 € par mois »"}
+  delai_revenu_vise_mois: {valeur: 24, source: "fondateur, 2026-12-20 : « dans deux ans »"}
+  lieu: "Nantes"
+  connait: "sa mère dirige un cabinet de syndic de trois personnes ; son frère est trésorier d'un club de handball"
+  sait_faire: "développement web"
+  refuse: "quitter son emploi, emprunter"
+
+idees:
+  budget-famille:
+    nom: "Budget de famille"
+    client: "familles avec enfants, en France"
+    offre: "une application qui répartit les dépenses du foyer entre les parents"
+  suivi-patients:
+    nom: "Suivi des patients à domicile"
+    client: "cabinets infirmiers, en France"
+    offre: "les patients saisissent leurs mesures, le cabinet reçoit une alerte quand elles sortent des limites"
+  benevoles-club:
+    nom: "Planning des bénévoles"
+    client: "clubs sportifs amateurs"
+    offre: "chaque bénévole choisit ses créneaux, avec un rappel la veille"
+  petits-syndics:
+    nom: "Suivi des demandes pour petits syndics"
+    client: "cabinets de syndic de moins de dix salariés, en France"
+    offre: "regroupe les demandes des copropriétaires reçues par courriel et par téléphone, avec leur suivi"

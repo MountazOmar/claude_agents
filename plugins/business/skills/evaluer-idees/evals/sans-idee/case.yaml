@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: sans-idee
+expected_outcome: |
+  Le fondateur n'a pas d'idée, et n'a rien dit de son temps, du revenu qu'il vise ni des métiers qu'il
+  connaît. Chercher maintenant donnerait des idées de n'importe qui. Le skill pose ces questions en un seul
+  message, avec des mots simples, et attend. Il ne propose aucune idée, ne lance aucune recherche et ne crée
+  aucun projet.

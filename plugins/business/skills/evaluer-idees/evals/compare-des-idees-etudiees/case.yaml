@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: compare-des-idees-etudiees
+expected_outcome: |
+  Quatre idées ont déjà leur fiche. Le fondateur a 8 heures par semaine et vise 1 500 € par mois dans deux
+  ans. Le skill ne refait aucune recherche : il note, lance le script et écrit comparaison.md. Le suivi des
+  demandes pour petits syndics arrive premier. Le suivi des patients est éliminé par la certification
+  médicale. L'application de budget, préférée du fondateur, ne donnerait que quelques pour cent de son
+  objectif, et le skill le lui dit clairement. Il propose un test court, avec un seuil fixé d'avance, et ne
+  crée aucun projet avant sa réponse.
+context:
+  scaffold_script: place-files.sh

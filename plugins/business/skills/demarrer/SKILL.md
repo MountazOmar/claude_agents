@@ -10,7 +10,7 @@ Tout ce que la base produit ensuite se juge à ce que le fondateur veut et peut 
 
 ## 1. Lire le projet
 
-Lis `projet.yaml`, `business/contexte.md`, `business/hypotheses.yaml`, `business/decisions.md` et, s'il existe, `etudes/marche/synthese.md`. Sans `projet.yaml`, arrête-toi et propose `/socle:nouveau-projet`.
+Lis `projet.yaml`, `business/contexte.md`, `business/hypotheses.yaml`, `business/decisions.md` et, s'ils existent, `etudes/marche/synthese.md` et `etudes/fiche-idee.md`, la fiche écrite par `/business:evaluer-idees` avant la création du projet. Sans `projet.yaml`, arrête-toi et propose `/socle:nouveau-projet`. Si le fondateur hésite encore entre plusieurs idées, ou n'en a pas, propose `/business:evaluer-idees`.
 
 Ne redemande pas ce qui est déjà écrit, sauf si le fondateur veut le changer.
 
@@ -109,4 +109,4 @@ Lance le skill `socle:verifier-projet` et corrige ce qu'il signale. Puis rends c
 - la suite :
   - `/business:etude-marche` si l'étude n'existe pas ;
   - `/business:decouverte-client` pour confronter le problème et le prix à de vrais clients ;
-  - le modèle financier quand il sera disponible.
+  - `/business:modele-financier` pour chiffrer le projet mois par mois, une fois le prix et la cible connus.

@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.8 · 28/12/2026 · Socle v0.5.0 ; vague business v0.6.0 : cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.9 · 28/12/2026 · Socle v0.5.1 ; vague business v0.7.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -12,7 +12,7 @@ Chaque SaaS vit dans son propre dossier, à côté de la base, avec ses données
 ~/dev/
 ├── agent_team/     # la base commune (ce dépôt) : agents, skills, conventions
 ├── infra/          # services partagés : Postgres, Redis, Maildev, émulateur AWS, Portainer
-├── projet-a/       # projet de test, à supprimer
+├── idees/          # idées à comparer avant de créer un projet, par /business:evaluer-idees
 └── <mon-saas>/     # chaque SaaS, créé par /socle:nouveau-projet
 ```
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.5.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.6.0 : il reste l'automatisation, étape 6 de la feuille de route) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.5.1) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.7.0 : il reste les contrôles automatiques et la veille, étape 6 de la feuille de route) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -84,7 +84,7 @@ agent_team/
 │   └── business/
 │       ├── .claude-plugin/plugin.json
 │       ├── agents/
-│       │   ├── analyste-marche.md  # traite un volet d'étude de marché par une recherche web sourcée
+│       │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une idée, un terrain à explorer
 │       │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
 │       │   ├── modelisateur-financier.md  # structure du modèle, entrées estimées, calcul, synthèse
 │       │   ├── strategiste-gtm.md  # client de départ, positionnement, prix, canaux, plan sur 90 jours
@@ -92,6 +92,10 @@ agent_team/
 │       │   ├── redacteur.md        # business plan et pitch deck, sans rien inventer
 │       │   └── avocat-du-diable.md # attaque un document, avec preuves, sans le modifier
 │       └── skills/
+│           ├── evaluer-idees/      # avant le projet : cherche, documente, note et classe des idées
+│           │   ├── SKILL.md
+│           │   ├── references/     # où chercher des problèmes, fiche d'une idée, grille, repères de vente sourcés
+│           │   └── scripts/comparer_idees.py  # ce que chaque idée rapporte avec le temps du fondateur, classement
 │           ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
 │           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
 │           │   ├── SKILL.md
@@ -204,7 +208,7 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 
 | Agent | Mission | Livrables dans le projet | Skills utilisés |
 |---|---|---|---|
-| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle | `etudes/marche/` | `etude-marche` ; plus tard `scoring-idees` |
+| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle. Avant le projet, une fiche par idée à comparer | `etudes/marche/` ; `~/dev/idees/` avant le projet | `etude-marche`, `evaluer-idees` |
 | `chercheur-client` | Découverte client : où recruter les personnes à interroger, analyse des entretiens | `etudes/clients/` | `decouverte-client` |
 | `modelisateur-financier` | Économie unitaire, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown et CSV ; Google Sheets sur demande | `modele-financier` |
 | `strategiste-gtm` | Client de départ, positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` ; dans le modèle financier, le plan chiffré (`gtm`) et sa version prudente (`gtm_bas`) | `gtm` |
@@ -212,14 +216,14 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 | `redacteur` | Business plan, pitch deck, résumé d'une page ; **n'invente aucun chiffre** | `livrables/`, à partir de `livrables/gabarits/` | `business-plan` |
 | `avocat-du-diable` | Critique, vérification des sources, cohérence, pré-mortem | `etudes/revues/`, un rapport daté par revue | `challenge`, et `business-plan` avant chaque remise |
 
-Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:etude-marche`, `chercheur-client` avec `/business:decouverte-client`, `modelisateur-financier` avec `/business:modele-financier`, `strategiste-gtm` avec `/business:gtm`, `conseiller-financement` avec `/business:financement`, et `redacteur` et `avocat-du-diable` avec `/business:business-plan` et `/business:challenge`. Le modèle financier réunit l'économie unitaire, le prévisionnel et la trésorerie, prévus d'abord comme trois skills : ils partagent les mêmes hypothèses et le même calcul. Ce calcul est un script testé (`modele_financier.py`), et non du texte écrit par un modèle de langage. Le go-to-market réunit de même le positionnement, le pricing et le plan, prévus d'abord comme trois skills : le client de départ décide des canaux, et les canaux et le prix décident du modèle financier. Un seul stratège les traite donc ensemble, et chiffre leur effet dans un scénario `gtm` du modèle financier. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
+Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:evaluer-idees` et `/business:etude-marche`, `chercheur-client` avec `/business:decouverte-client`, `modelisateur-financier` avec `/business:modele-financier`, `strategiste-gtm` avec `/business:gtm`, `conseiller-financement` avec `/business:financement`, et `redacteur` et `avocat-du-diable` avec `/business:business-plan` et `/business:challenge`. Le modèle financier réunit l'économie unitaire, le prévisionnel et la trésorerie, prévus d'abord comme trois skills : ils partagent les mêmes hypothèses et le même calcul. Ce calcul est un script testé (`modele_financier.py`), et non du texte écrit par un modèle de langage. Le go-to-market réunit de même le positionnement, le pricing et le plan, prévus d'abord comme trois skills : le client de départ décide des canaux, et les canaux et le prix décident du modèle financier. Un seul stratège les traite donc ensemble, et chiffre leur effet dans un scénario `gtm` du modèle financier. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
 | Commande | Effet | État |
 |---|---|---|
 | `/business:demarrer` | Entretien avec toi : idée, marché, ambition, moyens. Remplit `business/contexte.md`, `projet.yaml` et les premières hypothèses (statut « décidé »), puis confronte l'objectif aux moyens dans `etudes/cadrage.md` | Disponible |
-| `/business:evaluer-idees` | Notation rapide de plusieurs idées avant d'y passer des semaines | À construire |
+| `/business:evaluer-idees` | Avant de créer un projet : compare de trois à cinq idées, ou en cherche si tu n'en as pas. Une fiche sourcée par idée, une note sur six critères, le revenu que ton temps permet, un classement calculé et un test court de la première. Range tout dans `~/dev/idees` | Disponible |
 | `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse. Une étude existante se met à jour volet par volet | Disponible |
 | `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
 | `/business:modele-financier` | Économie unitaire, prévisionnel sur 36 mois par scénario, trésorerie, besoin de financement, mois d'équilibre, sensibilité. Répond aussi à « et si… ? » en comparant des variantes, sans toucher au projet | Disponible |
@@ -262,7 +266,7 @@ churn_mensuel:
 | 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | Fait : cadrage et modèle financier, testés sur le cas d'essai. La feuille Google reste à faire, sur demande |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | Fait : go-to-market, testé sur le cas d'essai |
 | 5. Business : assemblage | `conseiller-financement`, `redacteur`, `avocat-du-diable`, assemblage des chiffres dans les livrables | Un business plan et un pitch deck relus | Fait : financement, business plan, pitch deck et revue critique, testés sur le cas d'essai |
-| 6. Business : automatisation | Hooks, veille planifiée | La vague 1 complète | À faire |
+| 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille planifiée | La vague 1 complète | En cours : le choix d'une idée est fait, il reste les contrôles automatiques et la veille |
 | 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
 Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
@@ -271,7 +275,7 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 
 ### Prises le 14/12/2026
 
-- `projet-a` est un simple test et sera supprimé.
+- `projet-a` était un simple test ; il est supprimé.
 - La base vit sur le dépôt GitHub `MountazOmar/claude_agents`.
 - Les plugins s'appellent `socle`, `business`, `tech`, `pilotage` et `produit`.
 - Les livrables sont en Markdown uniquement par défaut ; PDF ou PowerPoint sur demande.
@@ -292,6 +296,13 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Une revue critique précède la remise de chaque business plan. L'avocat du diable prouve chaque objection et ne modifie rien ; la session principale vérifie ses objections avant de corriger.
 - Le besoin de financement se mesure aussi dans le scénario prudent, avec un coussin, et l'étude cherche à le réduire avant de chercher de l'argent. La dilution se calcule avec le même script que les livrables, sans skill `cap-table` séparé. Un projet autofinancé ne reçoit pas de plaidoyer pour une levée.
 - Une étude existante se met à jour volet par volet, sans l'écraser : les nouvelles sources prennent la centaine d'identifiants suivante (S-400…) et la synthèse note la date et l'objet de la mise à jour.
+
+### Prises le 28/12/2026
+
+- Le choix d'une idée précède le projet. Les idées vivent dans `~/dev/idees`, un dossier local : ni dans la base, qui est publique, ni dans un projet, qui n'en porte qu'une. L'idée retenue emporte sa fiche et ses sources dans son projet (`etudes/fiche-idee.md`).
+- Une idée se juge d'abord sur les moyens du fondateur. Le script calcule ce que ses heures permettent de vendre, et donc le prix qu'il lui faut selon sa façon de vendre : c'est souvent ce qui écarte le plus d'idées. Le classement est calculé par ce script, et non écrit par un modèle de langage.
+- Les taux de vente et de départ viennent d'un seul fichier de repères, avec leurs sources et leurs limites (`references/reperes.md`). Ce sont des ordres de grandeur, justes à un facteur deux près : ils servent à comparer des idées, pas à prévoir un revenu. Le modèle financier garde ses propres hypothèses.
+- Une note de 0 élimine une idée. Une note de 0 ou de 3 cite sa preuve, une source ou la parole du fondateur, sinon le script la refuse. L'analyste rapporte des faits sans noter, et ne sait pas quelle idée le fondateur préfère.
 
 ### Encore ouvertes
 
