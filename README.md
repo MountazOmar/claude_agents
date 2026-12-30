@@ -8,21 +8,29 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.1 |
-| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.9.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.2 |
+| `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
 
-## Choisir une idée
+## Trouver une opportunité, puis choisir une idée
 
-Avant de créer un projet, dans une session ouverte dans ce dépôt :
+Avant de créer un projet, dans une session ouverte dans ce dépôt, donne un domaine :
+
+```
+/business:evaluer-idees l'hygiène alimentaire en Belgique
+```
+
+Tu obtiens la **carte des opportunités** du domaine : les segments de clients, leurs problèmes et la preuve qu'ils existent, ce qu'ils paient déjà, ce qui existe et ce qui manque. Un analyste cherche les problèmes, un autre essaie de prouver qu'ils sont déjà réglés, et un script en déduit un verdict : opportunité, à vérifier, suspecte (personne ne paie), disputée ou écartée.
+
+Tu peux aussi donner tes idées :
 
 ```
 /business:evaluer-idees j'hésite entre un outil pour les syndics et une appli de budget
 ```
 
-Sans idée, écris « trouve-moi une idée » : le skill cherche des problèmes réels dans les métiers que tu connais. Il compare de trois à cinq idées avec tes moyens (temps, revenu visé, contacts), calcule ce que chacune peut rapporter et propose un test court de la première. Tout est rangé dans `~/dev/idees`, hors de ce dépôt public.
+Sans domaine ni idée, écris « trouve-moi une idée » : le skill part des métiers que tu connais. Il compare de trois à cinq idées avec tes moyens (temps, revenu visé, contacts), calcule ce que chacune peut rapporter et propose un test court de la première. Tout est rangé dans `~/dev/idees`, hors de ce dépôt public.
 
 ## Créer un projet
 

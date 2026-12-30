@@ -7,7 +7,8 @@
 
 Lit dans le dossier des idées :
 - idees.yaml : les moyens du fondateur, puis les chiffres et les notes de chaque idée ;
-- fiches/<idée>.md : les sources (S-…) citées dans idees.yaml, définies dans le tableau de chaque fiche.
+- fiches/<idée>.md : les sources (S-…) citées dans idees.yaml, définies dans le tableau de chaque fiche ;
+- cartes/<domaine>/ : les sources de la demande et de l'offre, quand une idée vient d'une carte.
 Quand une idée ne donne pas un taux de vente, le script prend le repère de references/reperes.md.
 
 Il calcule mois par mois les clients et le revenu que le temps du fondateur permet, en déduit la note
@@ -41,6 +42,7 @@ import reporter_sources as rs  # noqa: E402  (lecture des tableaux de sources)
 
 IDEES = "idees.yaml"
 FICHES = "fiches"
+CARTES = "cartes"
 COMPARAISON = "comparaison.md"
 REPERES = SKILL / "references/reperes.md"
 
@@ -297,9 +299,12 @@ def lire_idee(ident: str, brut: object, moyens: Moyens | None, reperes: Reperes,
 
 
 def controler_sources(dossier: Path, texte: str, idents: list[str], problemes: list[str]) -> None:
-    """Chaque S-… cité dans idees.yaml est défini dans une fiche ou dans les repères, une seule fois."""
+    """Chaque S-… cité dans idees.yaml est défini dans une fiche, une carte ou les repères, une seule fois."""
     connues = {ident: (cellules, REPERES.name)
                for _, ident, cellules in rs.definitions(REPERES.read_text(encoding="utf-8"))}
+    for chemin in sorted([*dossier.glob(f"{CARTES}/*/demande*.md"), *dossier.glob(f"{CARTES}/*/offre*.md")]):
+        for _, source, cellules in rs.definitions(chemin.read_text(encoding="utf-8")):
+            connues.setdefault(source, (cellules, chemin.relative_to(dossier).as_posix()))
     for ident in idents:
         fiche = dossier / FICHES / f"{ident}.md"
         lieu = f"{FICHES}/{ident}.md"
@@ -317,7 +322,7 @@ def controler_sources(dossier: Path, texte: str, idents: list[str], problemes: l
     for numero, ligne in enumerate(texte.splitlines(), 1):
         for source in ID_CITE.findall(ligne.split(" #", 1)[0]):
             if source not in connues:
-                problemes.append(f"{IDEES}:{numero} · {source} n'est défini dans aucune fiche.")
+                problemes.append(f"{IDEES}:{numero} · {source} n'est défini dans aucune fiche ni aucune carte.")
 
 
 # ---------------------------------------------------------------------------

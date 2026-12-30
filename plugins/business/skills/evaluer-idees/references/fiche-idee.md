@@ -4,6 +4,8 @@ Une fiche réunit sur une page les faits qui permettent de comparer une idée au
 
 **Tes limites** : huit recherches, huit pages lues et six sources au plus, puis 600 mots hors tableaux. Le fondateur fait établir plusieurs fiches à la fois, et la plupart des idées seront écartées. Cherche donc d'abord ce qui peut tuer celle-ci, puis les prix, puis le nombre de clients. Quand la limite est atteinte, écris avec ce que tu as : ce qui manque va dans « Ce que je n'ai pas trouvé ».
 
+**Si l'idée vient d'une carte des opportunités**, on te donne sa demande et son offre. Pars de leurs faits, en citant leurs sources par leur identifiant, sans refaire ces recherches ni redéfinir ces sources. Cherche seulement ce qui leur manque : ce qui tuerait l'idée, le prix d'un produit qui rend le même service, la taille du segment à contacter, le contenu de la première version. Quatre recherches et cinq pages suffisent alors.
+
 ## Ce qu'il faut trouver
 
 1. **Le problème.** Une preuve que ces clients s'en plaignent, le contournent ou y perdent du temps : avis sur un logiciel du métier, discussion entre professionnels, offre d'emploi ou mission qui décrit la tâche, texte qui l'impose. Dis à quelle fréquence il revient.

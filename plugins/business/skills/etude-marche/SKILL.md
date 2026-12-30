@@ -14,7 +14,7 @@ Les fichiers `references/…` cités ci-dessous sont dans le dossier de ce skill
 
 Lis `projet.yaml`, `business/contexte.md`, `business/hypotheses.yaml`, `business/sources.md` et, s'il existe, le dossier `etudes/marche/`. Sans `projet.yaml`, arrête-toi et propose `/socle:nouveau-projet`.
 
-Si `etudes/fiche-idee.md` existe, le projet vient de `/business:evaluer-idees`. Cette fiche n'est pas une étude : donne-la aux analystes comme point de départ, avec ce qui tuerait l'idée à vérifier en priorité.
+Si `etudes/fiche-idee.md` existe, le projet vient de `/business:evaluer-idees`. Cette fiche n'est pas une étude : donne-la aux analystes comme point de départ, avec ce qui tuerait l'idée à vérifier en priorité. S'il y a aussi une carte dans `etudes/opportunites/`, donne sa demande au volet A et au volet C, et son offre au volet B : ces faits n'ont pas à être cherchés deux fois, seulement complétés et vérifiés.
 
 Si une étude existe déjà, ne l'écrase pas. Si l'utilisateur demande de la compléter ou de la corriger, suis « Mettre à jour une étude existante » ; sinon, demande-lui s'il faut la mettre à jour ou la refaire.
 

@@ -316,7 +316,7 @@ def corriger(dossier, avant, apres):
     ("note: 2", "note: 4", "la note est 0, 1, 2 ou 3"),
     ("note: 2, confiance: moyenne", "note: 2, confiance: haute", "la confiance est faible, moyenne ou forte"),
     ("source: \"[S-101]\"", "source: \"au jugé\"", "un chiffre sourcé cite sa source"),
-    ("source: \"[S-101]\"", "source: \"[S-199]\"", "S-199 n'est défini dans aucune fiche"),
+    ("source: \"[S-101]\"", "source: \"[S-199]\"", "S-199 n'est défini dans aucune fiche ni aucune carte"),
     ("prix_mensuel:", "prix:", "prix : ce chiffre n'est pas connu"),
     ("prix_mensuel:", "prix:", "prix_mensuel : ce chiffre manque"),
     ("valeur: 100,", "valeur: \"100 €\",", "la valeur doit être un nombre positif"),
