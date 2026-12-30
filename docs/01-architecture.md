@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.9 · 28/12/2026 · Socle v0.5.1 ; vague business v0.7.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.10 · 29/12/2026 · Socle v0.6.0 ; vague business v0.8.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.5.1) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.7.0 : il reste les contrôles automatiques et la veille, étape 6 de la feuille de route) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.8.0 : il reste la veille, étape 6 de la feuille de route) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -75,14 +75,17 @@ agent_team/
 │   │   ├── conventions/
 │   │   │   └── projet-saas.md      # le contrat commun (§ 6)
 │   │   ├── hooks/
-│   │   │   ├── hooks.json          # déclare le hook de démarrage
-│   │   │   └── session-start.sh    # charge les conventions et la carte d'identité du projet
+│   │   │   ├── hooks.json          # déclare les hooks de démarrage et de fin de réponse
+│   │   │   ├── session-start.sh    # charge les conventions et la carte d'identité du projet
+│   │   │   ├── lancer.sh           # trouve le projet, puis lance un contrôle ; ne fait rien ailleurs
+│   │   │   └── controler_sources.py  # signale les erreurs de sources apparues pendant la session
 │   │   ├── skills/
 │   │   │   ├── nouveau-projet/     # crée ou équipe un projet : scripts/init_projet.py
 │   │   │   └── verifier-projet/    # contrôle hypothèses, sources et citations : scripts/verifier_projet.py
 │   │   └── templates/projet/       # modèle d'un projet SaaS (§ 5)
 │   └── business/
 │       ├── .claude-plugin/plugin.json
+│       ├── hooks/                  # recalculer.py : prévisionnel et livrables périmés, chiffres sans origine
 │       ├── agents/
 │       │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une idée, un terrain à explorer
 │       │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
@@ -266,7 +269,7 @@ churn_mensuel:
 | 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | Fait : cadrage et modèle financier, testés sur le cas d'essai. La feuille Google reste à faire, sur demande |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | Fait : go-to-market, testé sur le cas d'essai |
 | 5. Business : assemblage | `conseiller-financement`, `redacteur`, `avocat-du-diable`, assemblage des chiffres dans les livrables | Un business plan et un pitch deck relus | Fait : financement, business plan, pitch deck et revue critique, testés sur le cas d'essai |
-| 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille planifiée | La vague 1 complète | En cours : le choix d'une idée est fait, il reste les contrôles automatiques et la veille |
+| 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille planifiée | La vague 1 complète | En cours : le choix d'une idée et les contrôles automatiques sont faits, il reste la veille |
 | 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
 Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
@@ -303,6 +306,14 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Une idée se juge d'abord sur les moyens du fondateur. Le script calcule ce que ses heures permettent de vendre, et donc le prix qu'il lui faut selon sa façon de vendre : c'est souvent ce qui écarte le plus d'idées. Le classement est calculé par ce script, et non écrit par un modèle de langage.
 - Les taux de vente et de départ viennent d'un seul fichier de repères, avec leurs sources et leurs limites (`references/reperes.md`). Ce sont des ordres de grandeur, justes à un facteur deux près : ils servent à comparer des idées, pas à prévoir un revenu. Le modèle financier garde ses propres hypothèses.
 - Une note de 0 élimine une idée. Une note de 0 ou de 3 cite sa preuve, une source ou la parole du fondateur, sinon le script la refuse. L'analyste rapporte des faits sans noter, et ne sait pas quelle idée le fondateur préfère.
+
+### Prises le 29/12/2026
+
+- Les contrôles automatiques passent à la fin de chaque réponse, et non à chaque modification : un changement en plusieurs étapes ne donne pas de fausses alertes. Ils voient aussi ce qui a changé hors de Claude, par exemple dans l'éditeur.
+- Ils ne signalent que les problèmes apparus pendant la session, une seule fois, et Claude ne reprend la main qu'une fois par réponse. Ils attendent quand un agent travaille en arrière-plan.
+- Le recalcul ne touche qu'à des fichiers déjà produits par un script. Il n'en crée aucun et ne remplace jamais un livrable modifié à la main. Les synthèses écrites sont signalées comme périmées, pas réécrites.
+- Les chiffres sans origine sont cherchés dans `livrables/` et dans les hypothèses. Dans `etudes/`, seules les sources citées sont vérifiées : y contrôler chaque nombre donnerait trop de fausses alertes.
+- Chaque plugin s'installe seul : `lancer.sh` et la mémoire des problèmes sont donc copiés dans les deux, et un test vérifie que les copies restent identiques.
 
 ### Encore ouvertes
 

@@ -5,7 +5,7 @@ Ce dépôt (GitHub : `MountazOmar/claude_agents`) est un catalogue de plugins Cl
 ## Organisation
 
 - `.claude-plugin/marketplace.json` : le catalogue des plugins.
-- `plugins/socle/` : le commun à toutes les vagues (création de projet, conventions, hook de démarrage).
+- `plugins/socle/` : le commun à toutes les vagues (création de projet, conventions, hooks de démarrage et de contrôle).
 - `plugins/<vague>/` : un plugin par vague, construites dans l'ordre business, tech, pilotage, produit.
 - `docs/` : cartographie des capacités, architecture et décisions.
 - `tests/` : tests des scripts, lancés avec `uv run --with pytest pytest -q -p no:cacheprovider tests`.

@@ -8,8 +8,8 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session | v0.5.1 |
-| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique | v0.7.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.0 |
+| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, recalcul automatique | v0.8.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
@@ -33,6 +33,15 @@ Dans une session Claude Code ouverte dans ce dépôt, où les plugins sont charg
 ```
 
 Le projet est créé dans `~/dev/mon-saas`. Son `.claude/settings.json` déclare ce catalogue et active les plugins : à la première ouverture du projet, accepte l'installation des plugins `agent-team` si Claude Code la propose.
+
+## Contrôles automatiques
+
+Dans un projet, des scripts passent à la fin de chaque réponse de Claude, sans consommer de quota quand tout va bien :
+
+- **Une hypothèse a changé** : le prévisionnel et les livrables assemblés sont recalculés, et tu vois ce qui a bougé.
+- **Un chiffre n'a pas d'origine**, ou une source manque au registre : Claude est prévenu et corrige, ou te demande.
+
+Un livrable modifié à la main n'est jamais remplacé. Pour tout couper dans un projet, ajoute `controles_automatiques: false` à son `projet.yaml`.
 
 ## Utiliser un projet
 
