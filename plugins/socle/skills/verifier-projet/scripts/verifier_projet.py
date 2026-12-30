@@ -36,6 +36,7 @@ COLONNES_REGISTRE = 7
 REGISTRE = "business/sources.md"
 HYPOTHESES = "business/hypotheses.yaml"
 DOSSIERS_LUS = ("business", "etudes", "produit", "livrables")
+EXTENSIONS_LUES = (".md", ".feature")
 ENTRETIENS = "etudes/clients/entretiens"
 
 ID_CITE = re.compile(r"\bS-\d{3,}\b")
@@ -274,12 +275,12 @@ def fichiers_a_lire(racine: Path) -> list[Path]:
     for nom in DOSSIERS_LUS:
         dossier = racine / nom
         if dossier.is_dir():
-            fichiers += sorted(p for p in dossier.rglob("*.md") if p.is_file() and p != registre)
+            fichiers += sorted(p for p in dossier.rglob("*") if p.suffix in EXTENSIONS_LUES and p.is_file() and p != registre)
     return fichiers
 
 
 def verifier_citations(racine: Path, registre: dict[str, int], citations: dict[str, int], rapport: Rapport) -> int:
-    """Contrôle les identifiants cités dans les fichiers Markdown. Renvoie le nombre de fichiers lus."""
+    """Contrôle les identifiants cités dans les documents et les règles. Renvoie le nombre de fichiers lus."""
     fichiers = fichiers_a_lire(racine)
     for fichier in fichiers:
         relatif = fichier.relative_to(racine).as_posix()
@@ -357,7 +358,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Projet : {fiche.get('nom', '?')} ({racine})")
     print(f"Lu : {compter(nb_hypotheses, 'hypothèse')}, {compter(nb_sources, 'source')}, "
-          f"{compter(nb_fichiers, 'fichier')} Markdown.")
+          f"{compter(nb_fichiers, 'document')}.")
     for titre, lignes in (("Erreurs", rapport.erreurs), ("Avertissements", rapport.avertissements)):
         if lignes:
             print(f"\n{titre} ({len(lignes)})")

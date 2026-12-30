@@ -1,6 +1,6 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.7 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.8 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
 **Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les concevoir, les construire et les piloter. Elle se construit en quatre vagues : business, produit et UX/UI, réalisation technique, puis gestion de projet.
 
@@ -136,8 +136,11 @@ Les lignes qui portent une commande existent déjà. Les autres décrivent ce qu
 
 | Je peux produire | Comment | Statut | Limite |
 |---|---|---|---|
-| Spécification d'une fonction | Ses règles, ses cas d'erreur, ses textes, et des critères qu'un test peut vérifier, pour la vague technique | 🟢 | Les règles du métier viennent de toi et de tes clients |
-| Données gardées par le produit | Lesquelles, pourquoi, combien de temps, comment les effacer | 🟢 | À faire valider par un professionnel |
+| Modèle du métier (`/produit:specifications`) | Méthode DDD : les mots et leur sens, les contextes, les agrégats avec leurs commandes et leurs événements, dessinés comme dans un Event Storming | 🟢 testé le 30/12/2026 | Seul, on n'a pas les désaccords d'un vrai atelier : les questions les remplacent en partie |
+| Règles d'une fonction (`/produit:specifications`) | Chaque règle avec ses exemples en Gherkin et son origine ; un script relie le tout à la maquette et aux entretiens, et dit ce qui est prêt à coder | 🟢 testé le 30/12/2026 | Les règles viennent de toi et de tes clients. Ce que personne n'a dit est marqué comme supposé |
+| Réponse à « et si… ? » (`/produit:specifications`) | La règle qui couvre le cas ou, s'il n'y en a pas, la plus simple, avec la question à poser | 🟢 | La même |
+| Relecture avant de coder (agent `relecteur-specifications`) | Un relecteur séparé déroule chaque règle comme s'il devait la coder, et relit les entretiens cités | 🟡 | Il trouve les trous, pas ce que tes clients ont oublié de dire |
+| Données gardées par le produit (`/produit:specifications`) | Lesquelles, pourquoi, jusqu'à quand | 🟢 | À faire valider par un professionnel |
 
 ### 3.5 Suivre l'usage après le lancement
 
@@ -154,8 +157,8 @@ Chaque étape s'appuie sur la précédente, et une erreur y coûte plus cher à 
 |---|---|---|---|
 | 1 | `/produit:premiere-version` | Ce qu'on construit d'abord, ce qu'on laisse, et en combien de temps | Construite |
 | 2 | `/produit:prototype` | Une maquette à montrer sur un téléphone, de quoi la tester avec cinq personnes, puis ce qu'on en tire | Construite |
-| 3 | `/produit:specifications` | Chaque fonction décrite pour être codée et vérifiée | Prochaine |
-| 4 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | À faire |
+| 3 | `/produit:specifications` | Le modèle de ton métier (DDD), et les prochaines fonctions décrites pour être codées et vérifiées | Construite |
+| 4 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | Prochaine |
 
 ## 4. Vagues 3 et 4 : aperçu
 

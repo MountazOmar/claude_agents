@@ -94,7 +94,7 @@ def verifier(dossier):
 def test_un_projet_coherent_passe(projet):
     r = verifier(projet)
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "Lu : 2 hypothèses, 2 sources, 3 fichiers Markdown." in r.stdout
+    assert "Lu : 2 hypothèses, 2 sources, 3 documents." in r.stdout
     assert "Bilan : 0 erreur, 0 avertissement." in r.stdout
 
 
@@ -118,6 +118,15 @@ def test_le_projet_est_trouve_depuis_un_sous_dossier(projet):
     r = verifier(projet / "etudes/marche")
     assert r.returncode == 0, r.stdout
     assert f"({projet})" in r.stdout
+
+
+def test_les_regles_d_une_fonction_se_lisent_aussi(projet):
+    ecrire(projet, {"produit/specifications/F-01-agenda.feature": "    D'après : E-09, S-999\n", "produit/domaine.yaml": "S-998\n"})
+    r = verifier(projet)
+    assert r.returncode == 1
+    assert "produit/specifications/F-01-agenda.feature:1 · S-999 est citée" in r.stdout
+    assert "l'entretien E-09 est cité" in r.stdout
+    assert "4 documents" in r.stdout and "S-998" not in r.stdout
 
 
 def test_une_source_citee_absente_du_registre_est_une_erreur(projet):

@@ -16,6 +16,8 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `fonctions.yaml` : le parcours du client, chaque fonction avec sa preuve, son estimation et son tour, et le test qui décide.
   - `premiere-version.md` : ce qu'on construit d'abord, ce qu'on laisse, et pourquoi.
   - `maquette/` : la maquette cliquable (`maquette.html`, avec de fausses données), le plan de son essai (`plan-de-test.md`) et ce que les séances ont appris (`resultats.md`). Ce n'est pas le code du produit.
+  - `domaine.yaml` : le modèle du métier selon la méthode DDD (contextes, langage, agrégats, commandes, événements), et les questions ouvertes. `domaine.md` le donne à lire, avec l'état de chaque fonction.
+  - `specifications/` : un fichier par fonction (`F-01-….feature`), ses règles et leurs exemples en Gherkin.
   - `decisions.md` : journal des décisions sur le produit.
 - `livrables/` : documents finaux. Ceux qui contiennent des chiffres du projet sont assemblés à partir de leur gabarit, dans `livrables/gabarits/`.
 
@@ -89,6 +91,20 @@ fonctions:
 ```
 
 Une fonction (F-01) et une étape du parcours (P-1) gardent leur identifiant pour toujours, même abandonnées. Une spécification, une tâche ou un test les cite ainsi. L'ordre des fonctions `v1` est l'ordre de construction. Une fonction livrée reçoit en plus `heures_reelles`.
+
+### Une règle dans `produit/specifications/F-NN-….feature`
+
+```gherkin
+  Règle: R-01 · Un vélo noté a toujours un numéro où prévenir son client
+    S'applique à : NoterVelo
+    D'après : E-02, Q-01
+
+    Exemple: le numéro manque
+      Quand l'atelier note « Gazelle bleu » sans numéro
+      Alors aucun vélo n'est noté
+```
+
+`D'après` dit qui l'a racontée ou décidée. Une règle qui cite une question ouverte (Q-01) est encore une supposition. Qui code une fonction suit ses règles, emploie les noms de `domaine.yaml`, et fait de chaque exemple un test qui cite sa règle. Une règle et une question gardent leur identifiant pour toujours.
 
 ### Une décision dans `business/decisions.md` ou `produit/decisions.md`
 

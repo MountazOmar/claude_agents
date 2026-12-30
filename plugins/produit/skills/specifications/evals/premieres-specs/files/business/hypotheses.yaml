@@ -1,0 +1,33 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+prix_mensuel:
+  valeur: 19
+  unite: EUR par ferme et par mois
+  statut: estimé
+  confiance: faible
+  source: "sous le logiciel de facturation que paie E-04, 29 € par mois"
+  mis_a_jour: 2026-10-20
+  utilise_par: [gtm]
+heures_par_semaine:
+  valeur: 8
+  unite: heures par semaine
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-09-05 : « huit heures par semaine, le soir »"
+  mis_a_jour: 2026-09-05
+  utilise_par: [premiere-version]
+part_temps_vente:
+  valeur: 0.5
+  unite: ratio du temps de travail
+  statut: estimé
+  confiance: faible
+  source: "à confirmer par le fondateur"
+  mis_a_jour: 2026-11-28
+  utilise_par: [premiere-version]
+semaines_premiere_version:
+  valeur: 12
+  unite: semaines de construction, au plus
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-11-29 : « douze semaines, je veux être prêt au printemps »"
+  mis_a_jour: 2026-11-29
+  utilise_par: [premiere-version]
