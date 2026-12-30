@@ -94,6 +94,11 @@ def fonctions(projet, *remplacements):
     (projet / "produit/fonctions.yaml").write_text(changer(FONCTIONS, remplacements), encoding="utf-8")
 
 
+def motifs(projet, contenu):
+    (projet / "produit/design").mkdir(exist_ok=True)
+    (projet / "produit/design/systeme.yaml").write_text(f"motifs: {contenu}\n", encoding="utf-8")
+
+
 def sans_maquette(projet):
     (projet / "produit/maquette/maquette.html").unlink()
     modele = projet / "produit/domaine.yaml"
@@ -299,8 +304,10 @@ def test_les_prochains_numeros_sautent_ceux_qu_on_a_abandonnes(projet):
 
 @pytest.mark.parametrize("d_apres, compte", [
     ("E-02", "1 racontée"), ("E-02, Q-01", "1 supposée"), ("Q-01", "1 supposée"), ("Q-02", "1 décidée"), ("E-02, Q-02", "1 racontée"),
-    ("S-014", "1 lue"), ("fondateur, 2026-12-20", "1 décidée"), ("Bon sens", "1 de bon sens")])
+    ("S-014", "1 lue"), ("fondateur, 2026-12-20", "1 décidée"), ("Bon sens", "1 de bon sens"),
+    ("M-01", "1 commune"), ("E-02, M-01", "1 racontée"), ("M-01, Q-01", "1 supposée")])
 def test_ce_que_vaut_chaque_origine(projet, d_apres, compte):
+    motifs(projet, "{M-01: {nom: Défaire}}")
     modeliser(projet, ("questions:\n", 'questions:\n  Q-02: {demande: "x ?", en_attendant: "y", qui: clients, reponse: "z", le: 2027-01-08}\n'))
     decrire(projet, ("D'après : E-02, Q-01", "D'après : S-014"), texte=F01[:F01.index("  Règle: R-02")])
     decrire(projet, ("D'après : E-02", f"D'après : {d_apres}"), texte=F02, nom="F-02-marquer.feature")
@@ -311,10 +318,19 @@ def test_ce_que_vaut_chaque_origine(projet, d_apres, compte):
 @pytest.mark.parametrize("d_apres, attendu", [
     ("", "dis d'où vient cette règle"), ("l'usage", "dis d'où vient cette règle"), ("E-09", "E-09 n'a pas de notes"),
     ("S-999", "S-999 n'est pas dans business/sources.md"), ("Q-77", "Q-77 n'est pas dans les questions"),
-    ("fondateur, 2026-12-24", "aucune décision du 2026-12-24")])
+    ("fondateur, 2026-12-24", "aucune décision du 2026-12-24"), ("M-07", "M-07 n'est pas dans les motifs de produit/design/systeme.yaml")])
 def test_une_origine_se_retrouve_dans_le_projet(projet, d_apres, attendu):
+    motifs(projet, "{M-01: {nom: Défaire}}")
     decrire(projet, ("D'après : E-02, Q-01", f"D'après : {d_apres}"))
     une_seule(projet, attendu)
+
+
+@pytest.mark.parametrize("contenu", [None, "", "[M-01]", "3", '"M-01'])
+def test_un_motif_cite_sans_design_system_lisible_est_signale(projet, contenu):
+    if contenu is not None:
+        motifs(projet, contenu)
+    decrire(projet, ("D'après : E-02, Q-01", "D'après : M-01"))
+    une_seule(projet, "M-01 n'est pas dans les motifs")
 
 
 # --- Un modèle mal formé ---------------------------------------------------
@@ -535,6 +551,12 @@ def test_onze_questions_c_est_trop(projet):
 def test_une_regle_valide_peut_meriter_un_regard(projet, avant, apres, attendu):
     decrire(projet, (avant, apres))
     assert attendu in signaux(reussir(projet))
+
+
+def test_la_ligne_ecrite_par_le_design_ne_compte_pas_comme_un_mot_d_ecran(projet):
+    titre = "Fonctionnalité: F-01 · Noter un vélo en quinze secondes, sur un téléphone\n"
+    decrire(projet, (titre, titre + "  Interface : « Noter le vélo », 2 clics sur le bouton, 2 champs au plus (M-01)\n"))
+    assert signaux(reussir(projet)) == ""
 
 
 def test_un_seul_exemple_ne_montre_pas_ou_la_regle_dit_non(projet):

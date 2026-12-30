@@ -9,8 +9,8 @@ Lit dans le projet :
 - produit/domaine.yaml : contextes, langage, agrégats avec leurs commandes et leurs événements, politiques, vues, questions ;
 - produit/specifications/F-NN-….feature : les règles d'une fonction et leurs exemples, en Gherkin ;
 - produit/fonctions.yaml : ce que contient la première version ;
-- s'ils existent, produit/maquette/maquette.html, les notes d'entretien, le registre des sources et les journaux de
-  décisions : ce que les règles et le modèle citent doit s'y trouver.
+- s'ils existent, produit/maquette/maquette.html, produit/design/systeme.yaml, les notes d'entretien, le registre des
+  sources et les journaux de décisions : ce que les règles et le modèle citent doit s'y trouver.
 
 Écrit les tableaux et le schéma dans produit/domaine.md, entre les lignes « <!-- domaine … --> » et
 « <!-- fin du domaine --> », sans toucher au reste.
@@ -45,6 +45,7 @@ DOMAINE = "produit/domaine.yaml"
 DOCUMENT = "produit/domaine.md"
 SPECIFICATIONS = "produit/specifications"
 MAQUETTE = "produit/maquette/maquette.html"
+SYSTEME = "produit/design/systeme.yaml"
 ENTRETIENS = "etudes/clients/entretiens"
 REGISTRE = "business/sources.md"
 TRACES = ("produit/decisions.md", "business/decisions.md", "business/contexte.md", "business/hypotheses.yaml")
@@ -82,10 +83,12 @@ ID_QUESTION = re.compile(r"Q-\d{2,}")
 ENTRETIEN = re.compile(r"\bE-\d{2,3}\b")
 SOURCE = re.compile(r"\bS-\d{3,}\b")
 QUESTION = re.compile(r"\bQ-\d{2,}\b")
+MOTIF = re.compile(r"\bM-\d{2,}\b")
 DECISION = re.compile(r"\bfondateur\b\D{0,6}(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
 CITE = re.compile(r"\b(?:F-\d{2,}|P-\d+|R-\d{2,}|Q-\d{2,})\b")
 TITRE = re.compile(r"(F-\d{2,}|R-\d{2,})\s*[·:—-]\s*(.+)")
 ETIQUETTE = re.compile(r"^\s*(s['’]applique à|d['’]après)\s*:\s*(.*)$", re.IGNORECASE)
+LIGNE_INTERFACE = re.compile(r"^\s*Interface :")  # écrite par design.py : les clics et les motifs de la fonction
 MOT_CLE_ESPACE = re.compile(r"^\s*(Fonctionnalité|Règle|Exemples?|Scénario|Plan du [sS]cénario|Contexte)\s+:")
 PERSONNELLE = re.compile(r"^(?:nom|prenom|telephone|portable|mobile|courriel|email|mail|adresse|naissance|photo|iban|cin)s?(?:_|$)"
                          r"|_(?:nom|prenom|telephone|courriel|email|adresse|naissance|photo)$")
@@ -208,7 +211,7 @@ class Regle:
     fonction: str
     lieu: str
     concerne: tuple[str, ...]
-    origines: tuple[str, ...]    # E-…, S-…, Q-…, « fondateur, AAAA-MM-JJ » ou « bon sens »
+    origines: tuple[str, ...]    # E-…, S-…, Q-…, M-…, « fondateur, AAAA-MM-JJ » ou « bon sens »
     exemples: int
     a_la_main: int               # exemples marqués @a-la-main : une personne les vérifie, pas un test
 
@@ -221,7 +224,9 @@ class Regle:
             return "racontée"
         if citees or any(DECISION.search(o) for o in self.origines):
             return "décidée"
-        return "lue" if any(SOURCE.fullmatch(o) for o in self.origines) else BON_SENS
+        if any(SOURCE.fullmatch(o) for o in self.origines):
+            return "lue"
+        return "commune" if any(MOTIF.fullmatch(o) for o in self.origines) else BON_SENS
 
 
 @dataclass
@@ -519,13 +524,14 @@ class Lecteur:
 # ---------------------------------------------------------------------------
 
 def lire_origines(brut: str, lieu: str, racine: Path, questions: dict[str, Question], problemes: list[str]) -> tuple[str, ...]:
-    origines = [*ENTRETIEN.findall(brut), *SOURCE.findall(brut), *QUESTION.findall(brut)]
+    origines = [*ENTRETIEN.findall(brut), *SOURCE.findall(brut), *QUESTION.findall(brut), *MOTIF.findall(brut)]
     dates = DECISION.findall(brut)
     if re.search(rf"\b{BON_SENS}\b", brut, re.IGNORECASE):
         origines.append(BON_SENS)
     if not origines and not dates:
         problemes.append(f"{lieu} · D'après : dis d'où vient cette règle, un entretien (E-02), une source (S-014), une décision "
-                         f"(« fondateur, 2026-11-29 »), une question ouverte (Q-03), ou « {BON_SENS} » si personne ne la discuterait.")
+                         f"(« fondateur, 2026-11-29 »), une question ouverte (Q-03), un motif du design system (M-02), ou « {BON_SENS} » si "
+                         "personne ne la discuterait.")
     for ident in ENTRETIEN.findall(brut):
         if not any((racine / ENTRETIENS).glob(f"{ident}*.md")):
             problemes.append(f"{lieu} · D'après : {ident} n'a pas de notes dans {ENTRETIENS}/.")
@@ -534,6 +540,10 @@ def lire_origines(brut: str, lieu: str, racine: Path, questions: dict[str, Quest
     problemes += [f"{lieu} · D'après : {ident} n'est pas dans {REGISTRE}." for ident in SOURCE.findall(brut) if ident not in sources]
     problemes += [f"{lieu} · D'après : {ident} n'est pas dans les questions de {Path(DOMAINE).name}."
                   for ident in QUESTION.findall(brut) if ident not in questions]
+    if cites := MOTIF.findall(brut):
+        motifs = pv.lire_yaml(racine / SYSTEME, []).get("motifs") if (racine / SYSTEME).is_file() else None
+        connus = motifs if isinstance(motifs, dict) else {}
+        problemes += [f"{lieu} · D'après : {ident} n'est pas dans les motifs de {SYSTEME}." for ident in cites if ident not in connus]
     traces = "".join((racine / t).read_text(encoding="utf-8", errors="replace") for t in TRACES if (racine / t).is_file())
     for jour in dates:
         if jour not in traces:
@@ -720,7 +730,8 @@ class Bilan:
 
     def compter_origines(self, regles: list[Regle]) -> str:
         compte = Counter(r.d_ou_elle_vient(self.domaine.questions) for r in regles)
-        accord = {"racontée": "racontées", "lue": "lues", "décidée": "décidées", "supposée": "supposées", BON_SENS: f"de {BON_SENS}"}
+        accord = {"racontée": "racontées", "lue": "lues", "décidée": "décidées", "supposée": "supposées", "commune": "communes",
+                  BON_SENS: f"de {BON_SENS}"}
         return ", ".join(f"{compte[o]} {o if compte[o] == 1 and o != BON_SENS else accord[o]}" for o in accord if compte[o])
 
     @property
@@ -812,7 +823,8 @@ class Bilan:
                     trouves.append(f"« {refuse} » se dit « {mot.mot} » : {', '.join(lieux[:4])}" + ("…" if len(lieux) > 4 else ""))
         admis = {pv.sans_accents(m.mot) for m in self.domaine.langage}
         for spec in self.specs.values():
-            etapes = [ligne for ligne in spec.texte.splitlines() if not ETIQUETTE.match(ligne) and not ligne.lstrip().startswith("#")]
+            etapes = [ligne for ligne in spec.texte.splitlines()
+                      if not ETIQUETTE.match(ligne) and not LIGNE_INTERFACE.match(ligne) and not ligne.lstrip().startswith("#")]
             vus = dict.fromkeys(m[0].lower() for m in INTERFACE.finditer("\n".join(etapes)) if pv.sans_accents(m[0]) not in admis)
             if vus:
                 trouves.append(f"{spec.lieu} parle de l'écran ou de la technique ({', '.join(vus)}) : décris ce que la personne fait et "

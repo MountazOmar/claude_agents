@@ -1,0 +1,92 @@
+client: "Maraîchers de 40 à 100 paniers par semaine, seuls ou à deux, autour de Nantes"
+promesse: "Mercredi soir, vous savez combien de paniers préparer, sans relire vos messages"
+attendue_par: [E-01, E-02, E-06]
+debut: 2027-01-11
+
+parcours:
+  P-1: "L'abonné dit qu'il ne prendra pas son panier cette semaine"
+  P-2: "Le maraîcher sait combien de paniers préparer"
+  P-3: "Chaque panier retiré est coché, au point de retrait"
+  P-4: "L'abonné qui a oublié son panier est prévenu"
+  P-5: "Les légumes des paniers sautés sont vendus au marché"
+
+fonctions:
+  F-01:
+    nom: "Voir combien de paniers préparer, et qui saute cette semaine"
+    quand: v1
+    etapes: [P-2]
+    preuve: [E-01, E-02, E-06]
+    raison: "c'est le nombre que cherche E-02 le mercredi soir"
+    heures: [6, 12]
+  F-02:
+    nom: "Dire « pas cette semaine » depuis un lien reçu par SMS, sans rien installer"
+    quand: v1
+    etapes: [P-1]
+    preuve: [E-01, E-03]
+    raison: "les absences arrivent trop tard, et les abonnés d'E-03 n'installeront rien"
+    heures: [8, 14]
+  F-03:
+    nom: "Noter soi-même une absence dite au marché"
+    quand: v1
+    etapes: [P-1, P-2]
+    preuve: [E-02]
+    raison: "une partie des absences arrive de vive voix"
+    heures: [2, 4]
+  F-04:
+    nom: "Cocher un panier retiré, sur un téléphone"
+    quand: v1
+    etapes: [P-3]
+    preuve: [E-02]
+    raison: "samedi, personne ne savait si l'absence de deux familles était prévue"
+    heures: [4, 8]
+  F-05:
+    nom: "Prévenir celui qui a oublié son panier"
+    quand: a-la-main
+    etapes: [P-4]
+    preuve: [E-03]
+    raison: "un à deux par semaine, le SMS tout prêt suffit"
+    comment: "l'outil écrit le SMS, le maraîcher l'envoie depuis son téléphone"
+  F-06:
+    nom: "Se connecter"
+    quand: v1
+    preuve: indispensable
+    raison: "chaque ferme ne voit que ses abonnés"
+    avec: "une connexion par lien envoyé par courriel"
+    heures: [2, 4]
+  F-07:
+    nom: "Payer son abonnement en ligne"
+    quand: plus-tard
+    preuve: pari
+    raison: "les abonnés paient au trimestre, et personne ne s'en plaint"
+    revient_si: "2 fermes du pilote le demandent"
+    heures: [20, 40]
+  F-08:
+    nom: "Reporter un panier sauté à la semaine suivante"
+    quand: plus-tard
+    preuve: [E-01, E-06]
+    raison: "chaque ferme a sa règle, on commence par les compter"
+    revient_si: "2 fermes du pilote le font déjà à la main"
+    heures: [6, 12]
+  F-09:
+    nom: "Recettes de la semaine"
+    quand: jamais
+    raison: "aucun maraîcher n'en a parlé"
+  F-10:
+    nom: "Vendre les légumes des paniers sautés"
+    quand: a-la-main
+    etapes: [P-5]
+    preuve: [E-01]
+    raison: "ils vont déjà au marché, l'outil n'y change rien"
+    comment: "le maraîcher, comme aujourd'hui, sur son étal"
+  F-11:
+    nom: "Ajouter un abonné à sa ferme"
+    quand: v1
+    preuve: indispensable
+    raison: "des familles arrivent en cours d'année, et la ferme ne peut pas m'attendre pour les entrer"
+    heures: [2, 4]
+
+test:
+  avec: "les fermes E-01, E-02 et E-06"
+  reussi_si: "2 fermes sur 3 préparent leurs paniers avec l'outil 4 semaines de suite, puis paient 19 € le mois suivant"
+  sinon: "je retourne voir comment elles comptent avant d'ajouter quoi que ce soit"
+  semaines: 5

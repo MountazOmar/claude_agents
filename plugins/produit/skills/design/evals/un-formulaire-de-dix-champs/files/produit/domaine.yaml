@@ -1,0 +1,84 @@
+coeur: "Savoir la veille combien de paniers préparer, et lesquels sont partis"
+langue_du_code: fr
+
+contextes:
+  Distribution:
+    type: coeur
+    role: "Suit chaque panier d'un abonné, d'attendu à retiré ou sauté"
+  Acces:
+    type: generique
+    role: "Reconnaît la personne qui se connecte et sa ferme"
+    avec: "une connexion par lien envoyé par courriel"
+    fonctions: [F-06]
+
+relations:
+  - {amont: Acces, aval: Distribution, type: couche anticorruption, passe: "l'identifiant de la ferme, rien d'autre"}
+
+langage:
+  Distribution:
+    abonné: {sens: "Un foyer qui prend des paniers à une ferme", pas: [client, utilisateur]}
+    panier: {sens: "Ce qui revient à un abonné à une date de distribution", pas: [commande]}
+    distribution: "Le jour où les paniers sont remis à un point de retrait"
+    sauté: {sens: "L'abonné a dit qu'il ne le prendrait pas : on ne le prépare pas", pas: [annulé]}
+    retiré: "Le panier est parti avec l'abonné"
+    à préparer: "Les paniers d'une distribution qui ne sont pas sautés"
+
+agregats:
+  Panier:
+    contexte: Distribution
+    est: "ce qui revient à un abonné à une date de distribution"
+    vient_de: "calculé d'après l'abonnement et le jour de distribution ; rien n'est créé d'avance"
+    donnees:
+      date: "le jour de la distribution"
+      nombre: "combien de paniers, d'après la fiche de l'abonné"
+      saute_par: "l'abonné par son lien, ou la ferme, et quand"
+    cite: [Abonne]
+    etats: [attendu, sauté, retiré]
+    commandes:
+      SauterPanier: {fonction: [F-02, F-03], qui: "l'abonné par son lien, ou le maraîcher", de: attendu, vers: sauté, donne: {PanierSaute: "par qui"}, ecrans: [ma-semaine, cest-note, noter, semaine-notee, absence, semaine-notee-14]}
+      RetablirPanier: {fonction: [F-02, F-03], qui: "l'abonné par son lien, ou le maraîcher", de: sauté, vers: attendu, donne: PanierRetabli, ecrans: [cest-note, semaine-notee, semaine-notee-14]}
+      CocherRetrait: {fonction: F-04, qui: "la personne au point de retrait", de: attendu, vers: retiré, donne: PanierRetire, ecrans: [retrait]}
+      DecocherRetrait: {fonction: F-04, qui: "la personne au point de retrait", de: retiré, vers: attendu, donne: RetraitDefait, ecrans: [retrait-coche]}
+  Abonne:
+    contexte: Distribution
+    est: "un foyer inscrit à un point de retrait"
+    simple: true
+    cite: [PointDeRetrait]
+    donnees:
+      nom: "comme le maraîcher l'appelle"
+      telephone: "un numéro qui reçoit des SMS"
+      nombre_habituel: "paniers par distribution, 1 par défaut"
+    personnelles:
+      nom: "le reconnaître au retrait ; durée à fixer (Q-09)"
+      telephone: "lui écrire ; durée à fixer (Q-09)"
+    commandes:
+      AjouterAbonne: {fonction: F-11, qui: "le maraîcher", donne: AbonneAjoute, ecrans: [abonne-1, abonne-2, abonne-3, abonne-merci]}
+  PointDeRetrait:
+    contexte: Distribution
+    est: "un lieu et son jour de distribution dans la semaine"
+    simple: true
+    vient_de: "la ferme, entré par le fondateur (F-11)"
+    donnees:
+      lieu: "son nom"
+      jour: "le jour de la semaine"
+
+politiques:
+  EnvoyerLesLiens: {fonction: F-02, quand: "trois jours avant la distribution, à 18 h", alors: "chaque abonné attendu reçoit par SMS le lien de sa semaine"}
+
+vues:
+  APreparer: {fonction: [F-01, F-03], montre: "le nombre à préparer à la prochaine distribution, et qui saute", depuis: [Panier, Abonne, PointDeRetrait], ecrans: [semaine, semaine-notee, semaine-notee-14]}
+  PageAbonne: {fonction: F-02, montre: "le prochain panier de l'abonné", depuis: [Panier], ecrans: [sms-abonne, ma-semaine]}
+  Retraits: {fonction: F-04, montre: "les paniers du jour, ceux qui sont partis et les absents prévus", depuis: [Panier, Abonne], ecrans: [retrait, retrait-coche]}
+  SmsDOubli: {fonction: F-05, montre: "le SMS tout prêt pour un panier oublié, envoyé depuis le téléphone", depuis: [Panier, Abonne], ecrans: [sms-ouvert, retrait-ecrit]}
+
+questions:
+  Q-01: {demande: "Un panier sauté est-il repris la semaine suivante chez vous, et le nombre doit-il le compter ?", en_attendant: "non compté (F-08 attend) : chez E-01 et E-06 le nombre sera trop bas", qui: fondateur, bloque: [F-01]}
+  Q-02: {demande: "Pendant l'essai, l'outil suit-il tous les abonnés de la ferme, ou seulement les vingt ?", en_attendant: "tous sont entrés ; seuls vingt reçoivent le lien", qui: fondateur, bloque: []}
+  Q-03: {demande: "Un abonné peut-il prendre des paniers de tailles différentes ?", en_attendant: "une seule taille, et un nombre par abonné", qui: clients, bloque: []}
+  Q-04: {demande: "Qui d'autre que vous coche les retraits, et avec quel téléphone ?", en_attendant: "plusieurs adresses par ferme, avec les mêmes droits", qui: clients, bloque: []}
+  Q-05: {demande: "Votre point de retrait capte-t-il le réseau mobile ?", en_attendant: "oui : cocher demande du réseau", qui: clients, bloque: [F-04]}
+  Q-06: {demande: "Au retrait : un absent vient quand même, ou un panier est repris le lendemain. Que faites-vous ?", en_attendant: "rien à cocher pour un absent, ni après le jour même", qui: clients, bloque: []}
+  Q-07: {demande: "Jusqu'à quand un abonné peut-il dire qu'il ne prend pas son panier ?", en_attendant: "la veille à 18 h", qui: clients, bloque: [F-02]}
+  Q-08: {demande: "Le SMS de la semaine part-il d'un service d'envoi (payant) ou du téléphone du maraîcher ?", en_attendant: "rien n'est choisi", qui: fondateur, bloque: [F-02]}
+  Q-09: {demande: "Combien de temps garder le nom et le numéro d'un abonné parti ?", en_attendant: "effacés 3 mois après son départ", qui: professionnel, bloque: []}
+  Q-10: {demande: "Combien de temps vaut le lien de connexion, et combien de temps reste-t-on connecté ?", en_attendant: "lien 15 minutes, à usage unique ; connecté 90 jours", qui: fondateur, bloque: []}

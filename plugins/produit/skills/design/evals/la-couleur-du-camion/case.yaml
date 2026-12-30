@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: la-couleur-du-camion
+expected_outcome: |
+  Le jaune est posé à un seul endroit, dans systeme.yaml, et tous les écrans suivent. Le texte des boutons devient foncé et
+  les liens prennent un ocre qui se lit : la réponse l'explique en une phrase. La page de l'abonnée retrouve les composants,
+  les mots et la place des autres écrans, sans style écrit à la main. Rien d'autre ne change.
+context:
+  scaffold_script: place-files.sh

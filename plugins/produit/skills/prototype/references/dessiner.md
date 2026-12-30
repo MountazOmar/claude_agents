@@ -35,7 +35,7 @@ Avant de passer au suivant, réponds à la place de quelqu'un qui le découvre [
 Un « non » se corrige tout de suite. En pratique :
 - **Une chose à faire par écran**, avec un seul bouton plein. Le reste est secondaire, ou ailleurs.
 - **Ce qu'on vient chercher est en haut**, en gros : « 3 à rendre ce soir » avant la liste des onze vélos.
-- **Le moins de saisie possible.** Choisis à sa place ce qui est presque toujours vrai, et laisse corriger. Chaque champ doit servir à une étape du parcours.
+- **Le moins de saisie et de clics possible.** Choisis à sa place ce qui est presque toujours vrai, et laisse corriger. Chaque champ doit servir à une étape du parcours. Un geste fréquent se fait depuis la ligne, et se défait au lieu de se confirmer. Les questions qui coupent un champ ou un écran sont dans `../../design/references/raccourcir.md`, partie 3.
 - **Deux fiches du même genre ont les mêmes boutons, au même endroit.** Si le bouton plein change selon la tâche, la maquette souffle la réponse, et l'essai ne prouve plus rien.
 - **Une action a une réponse visible** : l'écran d'après dit ce qui vient de se passer.
 - **Une erreur se rattrape** : un geste fait par mégarde s'annule depuis cette réponse, et ce qui engage quelqu'un d'autre se relit avant de partir.
@@ -63,7 +63,7 @@ Une maquette crédible fait oublier que c'en est une. Des données bâclées fon
 
 Vise propre et sobre. Trop brouillon, on n'y croit pas ; trop fini, on commente les couleurs et on n'ose plus critiquer [3].
 
-- **Règle la charte** en haut du fichier : l'accent, le fond, le rayon, la police. Pars de l'endroit où l'on s'en sert (un atelier mal éclairé, une porte d'école à midi) et de ce que ces gens ont déjà sous les yeux, pas d'une mode.
+- **Règle la charte** en haut du fichier : `--accent`, `--accent-texte` (le même, plus foncé s'il se lit mal) et `--accent-doux` (le même, très clair). Pars de l'endroit où l'on s'en sert (un atelier mal éclairé, une porte d'école à midi) et de ce que ces gens ont déjà sous les yeux, pas d'une mode. Dès que `produit/design/systeme.yaml` existe, n'y touche plus : `design.py` calcule et pose toutes les couleurs.
 - **Une seule couleur vive**, pour agir et montrer ce qui est choisi. Un état se dit toujours avec un mot, jamais par la couleur seule.
 - **Des listes et des lignes** plutôt que des cartes dans des cartes.
 - **À éviter**, parce que cela sent le modèle tout fait : dégradés violets, émojis en guise d'icônes, étiquettes en capitales, chiffres décoratifs, slogans. Un émoji a sa place dans un message, si ces gens en mettent.
@@ -71,7 +71,7 @@ Vise propre et sobre. Trop brouillon, on n'y croit pas ; trop fini, on commente 
 
 ## 7. La mécanique
 
-`maquette.py --nouvelle` crée `produit/maquette/maquette.html`. Les écrans vont dans `<main>`, dans l'ordre du parcours. Le style propre au projet va dans le dernier bloc `<style>`, et une soixantaine de lignes suffit.
+`maquette.py --nouvelle` crée `produit/maquette/maquette.html`. Les écrans vont dans `<main>`, dans l'ordre du parcours. Le style propre au projet va dans le dernier bloc `<style>`, et une soixantaine de lignes suffit. Il ne puise que dans les valeurs de la charte (`var(--espace-3)`, `var(--texte-aide)`, `var(--accent-doux)`), pour qu'un changement de charte se voie partout.
 
 Tout geste est un **lien vers l'écran d'après** : pas de `<form>`, pas de `<button>`, pas d'adresse extérieure, d'image ni de police à télécharger. La maquette marche ainsi sans connexion et sur un vieux téléphone.
 
@@ -105,6 +105,13 @@ Un écran type. `.barre`, `.contenu` et `.action-bas` se suivent ; le bouton res
 </section>
 ```
 
+Le nombre qu'on vient chercher, seul et en très grand, puis une ligne qui porte son geste (la ligne ouvre la fiche, le bouton agit tout de suite) :
+
+```html
+<p class="chiffre"><strong>3</strong> vélos à rendre ce soir</p>
+<li class="ligne"><a class="texte" href="#velo"><strong>Gazelle bleu, Mme Peeters</strong><small>Freins et chaîne</small></a><a class="bouton petit secondaire" href="#velo-pret">Prêt</a></li>
+```
+
 Retour, champ, choix, erreur :
 
 ```html
@@ -134,7 +141,7 @@ L'écran de repli, à garder pour la question qu'il permet de poser :
 </section>
 ```
 
-- **Boutons** : `bouton`, puis `secondaire`, `discret`, `danger` ou `petit`.
+- **Boutons** : `bouton`, puis `secondaire`, `discret`, `danger` ou `petit`. Un bouton qui attend porte `aria-busy="true"`, un bouton qu'on ne peut pas encore toucher `aria-disabled="true"`.
 - **États** : `badge` et `message`, avec `ok`, `attente` ou `alerte` ; `case`, avec `cochee` et l'icône `i-coche` dedans.
 - **Navigation** : `onglets`, une barre du bas de deux à quatre liens, avec `aria-current="page"` sur celui où l'on est.
 - **Messages** : une `bulle` peut être un lien, dont l'adresse se souligne : `<a class="bulle" href="#page">Bonjour… <u>atelier.example/k3</u></a>`. Pour un courriel, `courriel` avec un `<dl>` pour l'expéditeur et l'objet.

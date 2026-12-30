@@ -8,9 +8,9 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.8.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.9.0 |
 | `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.1 |
-| `produit` | Contenu de la première version, relié aux preuves et au temps disponible ; maquette cliquable et son essai avec cinq personnes ; spécifications selon la méthode DDD. À venir : feuille de route | v0.3.0 |
+| `produit` | Contenu de la première version, relié aux preuves et au temps disponible ; maquette cliquable et son essai avec cinq personnes ; design system et parcours raccourcis ; spécifications selon la méthode DDD. À venir : feuille de route | v0.4.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 
@@ -74,6 +74,20 @@ Tu reçois les comptes face aux seuils, les écrans corrigés, et une décision 
 
 La maquette reste sur ta machine. Pour la voir sur ton téléphone, le skill te donne une commande qui l'ouvre à ton réseau Wi-Fi le temps de l'essai.
 
+## Raccourcir et unifier
+
+Quand la maquette existe, demande moins de clics et une seule identité :
+
+```
+/produit:design
+```
+
+Un designer reprend les gestes de tes clients, en commençant par ceux qui pèsent le plus sur un mois. Il retire des clics et des champs, donne les mêmes mots et les mêmes motifs à toutes les fonctions, et choisit la couleur, le caractère et les espacements du produit. Un script compte tout avant et après, sur la maquette elle-même : aucun chiffre n'est estimé à l'œil.
+
+Ouvre `produit/design/design-system.html` dans ton navigateur : c'est le guide de style, avec les clics de chaque geste, et ta maquette et ses composants à essayer dans la page.
+
+La suite s'y tient. Chaque fonction décrite porte ses clics et ses champs à ne pas dépasser, et le code reprendra `tokens.css`. Pour changer la couleur, dis « passe l'accent au vert » : la valeur change à un endroit, et tous les écrans suivent.
+
 ## Décrire avant de coder
 
 Quand une fonction peut commencer, demande sa description :
@@ -116,6 +130,7 @@ Dans une session ouverte dans le dossier du projet :
 | `/business:veille` | Revérifie sur le web les faits dont dépendent tes décisions (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et dit ce que chaque changement touche dans ton projet. Tu la lances toi-même, une fois par mois par exemple. Rapport dans `etudes/veille/` |
 | `/produit:premiere-version` | Décide ce que contient la première version : parcours du client, fonctions reliées à leur preuve, ce qui attend ou se fait à la main, semaines calculées, test qui décide. Dans `produit/` |
 | `/produit:prototype` | Dessine la maquette cliquable de la première version, la mesure, la fait relire et prépare son essai avec cinq personnes. Après les séances, analyse les notes, corrige les écrans et propose une décision. Dans `produit/maquette/` |
+| `/produit:design` | Retire les clics et les champs de trop des gestes fréquents, puis fixe une seule identité pour tout le produit : mots, motifs, composants, couleurs, tailles. Compte avant et après, et le reporte dans la maquette et les spécifications. Dans `produit/design/` |
 | `/produit:specifications` | Décrit les prochaines fonctions à coder selon la méthode DDD : modèle du métier, règles et cas d'erreur avec leurs exemples, origine de chaque règle, questions à trancher, puis ce qui est prêt à coder. Répond aussi à « et si… ? ». Dans `produit/domaine.md` et `produit/specifications/` |
 | `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée, et chaque entretien cité à ses notes |
 

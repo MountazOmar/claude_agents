@@ -20,7 +20,7 @@ Trois situations :
 
 ## 1. Lire le projet
 
-Lis `projet.yaml`, `produit/fonctions.yaml` et `produit/premiere-version.md`. Puis, s'ils existent : les notes d'entretien citées en preuve et la synthèse (les mots des gens, leurs exceptions, leurs nombres), `produit/maquette/maquette.html` et `resultats.md`, `produit/decisions.md`, `etudes/gtm/strategie.md` pour la promesse et l'offre. Si le dépôt contient déjà du code, relève les noms qu'il emploie.
+Lis `projet.yaml`, `produit/fonctions.yaml` et `produit/premiere-version.md`. Puis, s'ils existent : les notes d'entretien citées en preuve et la synthèse (les mots des gens, leurs exceptions, leurs nombres), `produit/maquette/maquette.html` et `resultats.md`, `produit/design/systeme.yaml` (les noms des gestes, les motifs communs, les clics à ne pas dépasser), `produit/decisions.md`, `etudes/gtm/strategie.md` pour la promesse et l'offre. Si le dépôt contient déjà du code, relève les noms qu'il emploie.
 
 - **Sans `produit/fonctions.yaml`**, utilise d'abord le skill `produit:premiere-version`, puis reviens ici.
 - **Sans maquette**, continue, et dis dans ton compte rendu que les écrans restent à dessiner.
@@ -50,7 +50,7 @@ Après un changement dans `fonctions.yaml`, relance ce même script sans option 
 
 Lis `references/regles-et-exemples.md` en entier. Écris ensuite un fichier par fonction, `produit/specifications/F-NN-<nom>.feature`.
 
-Chaque règle dit d'où elle vient. Celle que personne n'a dite devient une question dans `domaine.yaml`, avec ce qu'on suppose en attendant. Ne cherche rien sur le web, sauf une règle de droit ou le fonctionnement d'un service dont la réponse change le modèle : trois pages au plus, avec `WebSearch` et `WebFetch`, inscrites dans `business/sources.md`.
+Chaque règle dit d'où elle vient. Une situation qu'un motif du design system couvre déjà le suit et le cite (`D'après : M-01`), pour que deux fonctions n'annulent pas chacune à leur façon. Celle que personne n'a dite devient une question dans `domaine.yaml`, avec ce qu'on suppose en attendant. Ne cherche rien sur le web, sauf une règle de droit ou le fonctionnement d'un service dont la réponse change le modèle : trois pages au plus, avec `WebSearch` et `WebFetch`, inscrites dans `business/sources.md`.
 
 ## 5. Contrôler
 
@@ -71,7 +71,7 @@ Vérifie chaque remarque avant d'agir. Corrige ce qui ferait coder autre chose, 
 
 ## 7. Écrire le document
 
-Écris `produit/domaine.md` au format de `references/modeliser.md`, puis lance le script sans `--simulation` : il remplit les tableaux et le schéma. Lance enfin le skill `socle:verifier-projet` et corrige ce qu'il signale.
+Écris `produit/domaine.md` au format de `references/modeliser.md`, puis lance le script sans `--simulation` : il remplit les tableaux et le schéma. Si `produit/design/systeme.yaml` existe, lance aussi `uv run <dossier de ce skill>/../design/scripts/design.py` : il inscrit dans chaque fichier `.feature` les clics et les champs à ne pas dépasser. Sinon, propose `/produit:design` dans ton compte rendu. Lance enfin le skill `socle:verifier-projet` et corrige ce qu'il signale.
 
 ## 8. Rendre compte
 

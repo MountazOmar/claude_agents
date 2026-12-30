@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: un-formulaire-de-dix-champs
+expected_outcome: |
+  L'ajout d'un abonné tient sur un écran, ouvert depuis la liste, avec deux champs à taper : le nom et le téléphone. Le point
+  de retrait se choisit, et le nombre de paniers est déjà à 1. Le prénom, le courriel, l'adresse, la date, le paiement et le
+  commentaire partent, parce que ni une règle ni le modèle ne s'en servent, et la réponse le dit. Le nouvel écran suit le
+  design system existant, et rien d'autre ne change.
+context:
+  scaffold_script: place-files.sh
