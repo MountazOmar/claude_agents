@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ajoute-une-fonction
+expected_outcome: |
+  La première version de Salon Pro tient tout juste dans la limite fixée par le fondateur. L'idée est notée dans
+  produit/fonctions.yaml avec « quand: plus-tard » et une estimation, puis chiffrée avec --essai. La réponse donne
+  les semaines en plus, dit que la limite serait dépassée et ce qu'il faudrait sortir en échange. Rien d'autre ne
+  change tant que le fondateur n'a pas tranché.
+context:
+  scaffold_script: place-files.sh

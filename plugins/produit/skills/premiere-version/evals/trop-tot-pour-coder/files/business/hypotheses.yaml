@@ -1,0 +1,17 @@
+# Hypothèses chiffrées du projet : la source de vérité de tous les calculs.
+heures_par_semaine:
+  valeur: 5
+  unite: heures par semaine
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-05 : « deux soirs par semaine, disons 5 heures »"
+  mis_a_jour: 2026-12-05
+  utilise_par: [cadrage]
+budget_depart:
+  valeur: 300
+  unite: EUR
+  statut: décidé
+  confiance: forte
+  source: "fondateur, 2026-12-05 : « je peux mettre 300 € »"
+  mis_a_jour: 2026-12-05
+  utilise_par: [cadrage]

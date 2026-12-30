@@ -54,7 +54,7 @@ def test_cree_un_projet_complet(tmp_path, base):
     assert reglages["extraKnownMarketplaces"]["agent-team"]["source"] == {
         "source": "directory", "path": str(base.resolve())}
     assert reglages["enabledPlugins"] == {"socle@agent-team": True}
-    assert "Pas encore disponibles dans la base : business" in r.stdout
+    assert "Pas encore disponibles dans la base : business, produit" in r.stdout
     rendus = "".join((projet / f).read_text() for f in FICHIERS_DU_MODELE)
     assert "{{" not in rendus
 
@@ -97,6 +97,15 @@ def test_ajoute_une_vague_sans_toucher_au_reste(tmp_path, base):
     assert lire_json(projet / ".claude/settings.json")["enabledPlugins"] == {
         "socle@agent-team": True, "business@agent-team": True}
     assert (projet / "business/contexte.md").read_text() == contexte_avant
+
+
+def test_active_par_defaut_ce_qu_il_faut_pour_choisir_et_decrire_un_produit(tmp_path):
+    projet = tmp_path / "p"
+    r = lancer("--dossier", projet, "--base", RACINE)
+    assert r.returncode == 0, r.stderr
+    assert "vagues: [socle, business, produit]" in (projet / "projet.yaml").read_text()
+    assert set(lire_json(projet / ".claude/settings.json")["enabledPlugins"]) == {
+        "socle@agent-team", "business@agent-team", "produit@agent-team"}
 
 
 def test_respecte_un_plugin_desactive(tmp_path, base):

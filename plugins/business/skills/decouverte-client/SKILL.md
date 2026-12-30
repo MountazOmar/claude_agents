@@ -51,4 +51,4 @@ Lis `references/analyser.md`, puis :
    - Si les entretiens donnent une autre valeur que l'estimation, remplace-la et garde l'ancienne dans `source`.
    - Les opinions et les compliments ne changent aucun statut.
 5. **Vérifie** avec le skill `socle:verifier-projet`, et corrige ce qu'il signale.
-6. **Rends compte** : les verdicts, les surprises, ce que cela change à la décision, et les prochains entretiens ou tests à mener. Quand l'utilisateur tranche, consigne sa décision dans `business/decisions.md`.
+6. **Rends compte** : les verdicts, les surprises, ce que cela change à la décision, et les prochains entretiens ou tests à mener. Quand l'utilisateur tranche, consigne sa décision dans `business/decisions.md`. Si la vague produit est active, propose ensuite `/produit:premiere-version`, qui choisit quoi construire d'après ces entretiens.

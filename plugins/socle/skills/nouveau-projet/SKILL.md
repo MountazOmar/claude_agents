@@ -1,6 +1,6 @@
 ---
 name: nouveau-projet
-description: Crée un nouveau projet SaaS (dans ~/dev par défaut) ou équipe un dossier existant avec la structure commune de la base agent-team — projet.yaml, CLAUDE.md, business/, etudes/, livrables/ — et un .claude/settings.json qui active les plugins de la base. Utilise ce skill dès que l'utilisateur veut démarrer, créer, initialiser ou outiller un projet SaaS, brancher un projet sur la base agent-team, ajouter une vague (business, tech, pilotage, produit) à un projet, ou quand un agent de la base ne trouve pas de projet.yaml.
+description: Crée un nouveau projet SaaS (dans ~/dev par défaut) ou équipe un dossier existant avec la structure commune de la base agent-team — projet.yaml, CLAUDE.md, business/, etudes/, livrables/ — et un .claude/settings.json qui active les plugins de la base. Utilise ce skill dès que l'utilisateur veut démarrer, créer, initialiser ou outiller un projet SaaS, brancher un projet sur la base agent-team, ajouter une vague (business, produit, tech, pilotage) à un projet, ou quand un agent de la base ne trouve pas de projet.yaml.
 argument-hint: "[nom du projet] [dossier]"
 ---
 
@@ -12,7 +12,7 @@ Le travail mécanique est fait par `scripts/init_projet.py`, dans le dossier de 
 
 ## Déroulé
 
-1. **Recueille le minimum.** Seul le nom est nécessaire. Le dossier par défaut est `~/dev/<nom>`, en minuscules et avec des tirets (`Compta Facile` donne `~/dev/compta-facile`). Le stade (`idee` par défaut), le marché, l'ambition (`bootstrap`, `levee` ou `a-definir`) et les vagues (`socle,business` par défaut) sont facultatifs. Reprends ce que l'utilisateur a déjà dit sans le questionner sur le reste : l'entretien de démarrage de la vague business s'en chargera.
+1. **Recueille le minimum.** Seul le nom est nécessaire. Le dossier par défaut est `~/dev/<nom>`, en minuscules et avec des tirets (`Compta Facile` donne `~/dev/compta-facile`). Le stade (`idee` par défaut), le marché, l'ambition (`bootstrap`, `levee` ou `a-definir`) et les vagues (`socle,business,produit` par défaut) sont facultatifs. Reprends ce que l'utilisateur a déjà dit sans le questionner sur le reste : l'entretien de démarrage de la vague business s'en chargera.
 
 2. **Si le dossier existe déjà, simule d'abord.** L'option `--simulation` montre ce qui serait créé, conservé ou complété, sans rien écrire :
 
@@ -22,7 +22,7 @@ Le travail mécanique est fait par `scripts/init_projet.py`, dans le dossier de 
 
    Si le plan ne contient que des créations et des compléments, continue sans attendre. S'il affiche des remarques (base déclarée autrement, plugin désactivé, format inattendu), montre-les à l'utilisateur avant d'aller plus loin.
 
-3. **Applique** la même commande sans `--simulation`. Autres options : `--stade`, `--vagues socle,business`, `--base <dossier>` si la base n'est pas dans `~/dev/agent_team`, `--github <propriétaire/dépôt>` pour déclarer la base par son dépôt GitHub plutôt que par son dossier local.
+3. **Applique** la même commande sans `--simulation`. Autres options : `--stade`, `--vagues socle,business,produit`, `--base <dossier>` si la base n'est pas dans `~/dev/agent_team`, `--github <propriétaire/dépôt>` pour déclarer la base par son dépôt GitHub plutôt que par son dossier local.
 
 4. **Garde ce que l'utilisateur a déjà dit de son idée.** S'il l'a décrite, reporte-la en une ou deux phrases dans `business/contexte.md` (sous « Vision » ou « Problème ») et dans la section « Contexte » du `CLAUDE.md` du projet, avec ses mots, sans rien ajouter ni chiffrer. Sinon, cette information se perd avant l'entretien de démarrage.
 

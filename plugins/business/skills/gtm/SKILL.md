@@ -23,7 +23,7 @@ Les chemins ci-dessous partent du dossier de ce skill. Donne-les en entier au st
 Lis :
 - `projet.yaml`, puis `business/contexte.md`, `business/hypotheses.yaml`, `business/decisions.md` et `business/sources.md` ;
 - `etudes/cadrage.md` et les dossiers `etudes/marche/`, `etudes/clients/` et `etudes/finance/`, s'ils existent ;
-- `etudes/gtm/`, s'il existe.
+- `etudes/gtm/` et `produit/premiere-version.md`, s'ils existent.
 
 Sans `projet.yaml`, arrête-toi et propose `/socle:nouveau-projet`.
 
@@ -95,7 +95,8 @@ En quelques lignes :
 Une fois qu'il a tranché :
 - consigne sa décision dans `business/decisions.md` ;
 - passe les hypothèses qu'il a fixées au statut « décidé », en gardant l'ancienne valeur dans leur source ;
-- propose `/business:modele-financier`, en mode mise à jour, pour que la synthèse financière suive, puis `/business:business-plan` si des livrables existent déjà.
+- propose `/business:modele-financier`, en mode mise à jour, pour que la synthèse financière suive, puis `/business:business-plan` si des livrables existent déjà ;
+- si la vague produit est active, propose `/produit:premiere-version` : il choisit quoi construire pour tenir cette promesse, et quoi laisser de côté.
 
 Les envois, publications et dépenses du plan attendent son accord explicite.
 

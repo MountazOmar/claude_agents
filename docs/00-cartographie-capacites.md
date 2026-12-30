@@ -1,8 +1,8 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.5 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.6 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
-**Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les construire, les piloter et les concevoir. Elle se construit en quatre vagues : business, réalisation technique, gestion de projet, puis produit et UX/UI.
+**Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les concevoir, les construire et les piloter. Elle se construit en quatre vagues : business, produit et UX/UI, réalisation technique, puis gestion de projet.
 
 ## Légende
 
@@ -97,19 +97,78 @@ Format par défaut : Markdown dans le projet. Sur demande : Google Docs ou Slide
 - **Cohérence entre documents** : étude de marché, modèle financier, business plan et deck racontent la même histoire. 🟢
 - **Mémos de décision** (go, no-go, pivot) avec des critères posés à l'avance. 🟢
 
-## 3. Vagues 2 à 4 : aperçu
+## 3. Vague 2 : capacités produit et UX/UI
+
+La vague business dit à qui vendre, et ce que ces gens paient. Celle-ci dit quoi construire pour eux, à quoi ça ressemble, et comment savoir si ça marche. Elle s'arrête là où commence le code : à une fonction décrite assez précisément pour qu'on puisse vérifier qu'elle est faite.
+
+Les lignes qui portent une commande existent déjà. Les autres décrivent ce que je sais faire, et que la vague contiendra (ordre en § 3.6).
+
+### 3.1 Décider quoi construire
+
+| Je peux produire | Comment | Statut | Limite |
+|---|---|---|---|
+| Contenu de la première version (`/produit:premiere-version`) | Le parcours du client, chaque fonction reliée à sa preuve, ce qui attend ou se fait à la main, le temps calculé face à ta limite, le test fixé d'avance | 🟢 méthode et calcul · 🟡 estimations | Les heures sont des ordres de grandeur, que ta première fonction livrée corrige |
+| Réponse à « et si j'ajoutais… ? » (`/produit:premiere-version`) | Le même calcul : les semaines en plus, et ce qu'il faudrait sortir. L'idée est notée, la version ne change pas | 🟢 | La même |
+| Tri des retours après le lancement | Qui demande, combien de fois, ce qu'il fait en attendant ; puis l'ordre de ce qui suit | 🟢 | Il faut de vrais retours |
+
+### 3.2 Concevoir l'expérience
+
+| Je peux produire | Comment | Statut | Limite |
+|---|---|---|---|
+| Parcours et liste des écrans | Chaque étape du client, avec l'écran vide, l'erreur et l'attente, qu'on oublie souvent | 🟢 | |
+| Maquette cliquable | Des pages HTML qui s'ouvrent dans un navigateur, avec de fausses données, à montrer sur un téléphone | 🟢 | Rien ne s'enregistre : elle sert à montrer, pas à utiliser |
+| Relecture de ce que je dessine | Je capture la page avec Firefox, aux dimensions d'un téléphone, et je la regarde avant de te la donner | 🟢 testé le 30/12/2026 | Une image fixe : je ne clique pas |
+| Charte simple | Couleurs, tailles et espacements réunis dans un seul fichier, contrastes calculés | 🟢 | Une identité forte demande tes références, ou un graphiste |
+| Textes de l'interface | Boutons, erreurs, écrans vides, messages envoyés | 🟢 français et anglais · 🟡 autres langues | Une langue que tu ne lis pas se fait relire par quelqu'un dont c'est la langue |
+| Travail à partir de tes maquettes Figma | Connecteur Figma | 🟠 à autoriser | |
+| Logo, illustrations, photos | Un logo provisoire, dessiné en SVG | 🔴 pour le définitif | C'est le métier d'un graphiste |
+
+### 3.3 Vérifier avec des utilisateurs
+
+| Je peux produire | Comment | Statut | Limite |
+|---|---|---|---|
+| Plan de test d'une maquette | Les tâches à donner, ce qu'on observe sans aider, les seuils fixés d'avance ; cinq personnes au plus, puis on corrige et on recommence | 🟢 | 🔴 C'est toi qui es en face des gens |
+| Analyse des séances | Tes notes, une par personne, comparées aux seuils | 🟢 | Elle vaut ce que valent les notes |
+| Critique d'un écran | Un relecteur séparé, qui n'a pas dessiné l'écran, le confronte aux règles d'ergonomie connues | 🟡 | Il trouve les défauts évidents, pas ce qui surprendra tes clients |
+| Accessibilité | Contrastes, taille des boutons, clavier, libellés | 🟡 | Une partie seulement se vérifie sans utilisateur |
+
+### 3.4 Préparer la réalisation
+
+| Je peux produire | Comment | Statut | Limite |
+|---|---|---|---|
+| Spécification d'une fonction | Ses règles, ses cas d'erreur, ses textes, et des critères qu'un test peut vérifier, pour la vague technique | 🟢 | Les règles du métier viennent de toi et de tes clients |
+| Données gardées par le produit | Lesquelles, pourquoi, combien de temps, comment les effacer | 🟢 | À faire valider par un professionnel |
+
+### 3.5 Suivre l'usage après le lancement
+
+| Je peux produire | Comment | Statut | Limite |
+|---|---|---|---|
+| Ce qu'il faut compter | Les quelques gestes qui montrent qu'un client s'en sert vraiment, revient ou s'en va | 🟢 | |
+| Lecture des mesures | À partir d'un export, ou d'un outil d'analyse branché | 🟡 export · 🟠 outil à brancher | Avec trois clients, une conversation apprend plus qu'un graphique |
+
+### 3.6 Dans quel ordre
+
+Chaque étape s'appuie sur la précédente, et une erreur y coûte plus cher à corriger.
+
+| Étape | Commande | Ce que tu obtiens | État |
+|---|---|---|---|
+| 1 | `/produit:premiere-version` | Ce qu'on construit d'abord, ce qu'on laisse, et en combien de temps | Construite |
+| 2 | `/produit:prototype` | Une maquette à montrer sur un téléphone, et de quoi la tester avec cinq personnes | Prochaine |
+| 3 | `/produit:specifications` | Chaque fonction décrite pour être codée et vérifiée | À faire |
+| 4 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | À faire |
+
+## 4. Vagues 3 et 4 : aperçu
 
 Chaque vague aura sa propre cartographie détaillée au moment de la construire. Voici déjà ce que je couvre.
 
 | Vague | Ce que je sais faire | Déjà disponible | Limites ou à brancher |
 |---|---|---|---|
-| 2. Réalisation technique | Architecture, code back et front, base de données et migrations, authentification, facturation (Stripe), tests, revue de code, sécurité, conteneurs, intégration continue | git, GitHub CLI connecté, Docker et Compose, uv, services partagés de `~/dev/infra` ; commandes intégrées `/code-review`, `/security-review`, `/simplify` ; travail en parallèle dans des copies de travail séparées (worktrees) | 🔴 mise en production, secrets et dépenses cloud soumis à ton accord ; 🟠 comptes cloud à configurer |
-| 3. Gestion de projet | Découpage en lots et en tâches, estimation, planning, suivi d'avancement à partir de git, registre des risques, comptes rendus, rétrospectives | Fichiers du projet, tâches planifiées (point d'avancement hebdomadaire) | 🟠 Linear ou Atlassian à autoriser ; Asana est configuré mais sa connexion échoue ; les estimations restent indicatives |
-| 4. Produit et UX/UI | Roadmap, priorisation, spécifications (PRD), récits utilisateurs et critères d'acceptation, recherche utilisateur, parcours, prototypes cliquables, design system, critique de design, accessibilité, textes d'interface | Skills `design:*` (recherche utilisateur, synthèse, critique, design system, handoff, accessibilité, textes) ; Artifacts pour les prototypes | 🟠 Figma à autoriser ; 🔴 je ne remplace pas les tests avec de vrais utilisateurs ; une identité visuelle forte demande tes références |
+| 3. Réalisation technique | Architecture, code back et front, base de données et migrations, authentification, facturation (Stripe), tests, revue de code, sécurité, conteneurs, intégration continue | git, GitHub CLI connecté, Docker et Compose, uv, services partagés de `~/dev/infra` ; commandes intégrées `/code-review`, `/security-review`, `/simplify` ; travail en parallèle dans des copies de travail séparées (worktrees) | 🔴 mise en production, secrets et dépenses cloud soumis à ton accord ; 🟠 comptes cloud à configurer |
+| 4. Gestion de projet | Découpage en lots et en tâches, estimation, planning, suivi d'avancement à partir de git, registre des risques, comptes rendus, rétrospectives | Fichiers du projet, tâches planifiées (point d'avancement hebdomadaire) | 🟠 Linear ou Atlassian à autoriser ; Asana est configuré mais sa connexion échoue ; les estimations restent indicatives |
 
-## 4. Boîte à outils disponible ici
+## 5. Boîte à outils disponible ici
 
-État vérifié sur ta machine le 14/12/2026.
+État vérifié sur ta machine le 14/12/2026, sauf mention d'une autre date.
 
 | Capacité | Outil | Usage | Statut |
 |---|---|---|---|
@@ -122,9 +181,10 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 | Présentations | Google Slides (skill `google-workspace`), ou skill `pptx` | Pitch deck, sur demande | 🟠 connecteur Google Slides à ajouter ; un fichier .pptx demanderait d'installer Node.js |
 | PDF | Skill `pdf` | Business plan, dossiers de financement, sur demande | 🟡 librairies Python via `uv run`, pas encore testé |
 | Documents partageables | Claude Docs (skill `docs`) | Business plan commentable, export Word ou PDF | 🟢 sans installation |
+| Voir une page web | Firefox, déjà installé, lancé sans fenêtre | Relire une maquette aux dimensions d'un téléphone | 🟢 testé le 30/12/2026, sans rien installer |
 | Pages interactives | Artifacts | Simulateur de rentabilité, tableau de bord des KPI, prototypes, formulaires qui conservent leurs données | 🟢 sans installation |
 | Graphiques | Skill `dataviz`, outil `chart` | MRR, trésorerie, scénarios | 🟢 |
-| Développement | git, GitHub CLI connecté, Docker et Compose, services partagés de `~/dev/infra` | Vague 2 : code, tests, conteneurs | 🟢 |
+| Développement | git, GitHub CLI connecté, Docker et Compose, services partagés de `~/dev/infra` | Vague 3 : code, tests, conteneurs | 🟢 |
 | Recherche utilisateur et design | Skills `design:*` | Guides d'entretien, synthèses, critique, design system, accessibilité, textes d'interface | 🟢 |
 | Sous-agents | Outil Agent | Rôles spécialisés, travail en parallèle | 🟢 |
 | Création de skills | Skill `skill-creator` | Créer, tester (evals) et optimiser nos skills | 🟢 |
@@ -133,12 +193,12 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 | Connecteurs | Notion, Slack, Linear, Atlassian, Intercom, Figma | Documents, notifications, gestion de projet, retours clients, maquettes | 🟠 à autoriser dans les réglages des connecteurs claude.ai ou via `/mcp` ; Asana est configuré mais sa connexion échoue, à réessayer |
 | Données métier | Serveurs MCP (Stripe, analytics, CRM, Google Sheets…) | Métriques réelles après le lancement | 🟠 à brancher |
 
-## 5. Les briques Claude Code pour construire le système
+## 6. Les briques Claude Code pour construire le système
 
 | Brique | Où, dans notre système | Rôle | Exemple |
 |---|---|---|---|
 | Catalogue de plugins | `agent_team/.claude-plugin/marketplace.json` | **La distribution** : la base commune, que chaque projet déclare | `agent-team` |
-| Plugin | `agent_team/plugins/<nom>/`, décrit par `.claude-plugin/plugin.json` | **Un paquet par vague**, activé projet par projet | `socle`, `business`, puis `tech`, `pilotage`, `produit` |
+| Plugin | `agent_team/plugins/<nom>/`, décrit par `.claude-plugin/plugin.json` | **Un paquet par vague**, activé projet par projet | `socle`, `business`, `produit`, puis `tech`, `pilotage` |
 | Sous-agent | `agents/<nom>.md` dans un plugin | **Un collaborateur** : contexte séparé, prompt système, outils et modèle dédiés ; il rend un résumé | `analyste-marche`, `modelisateur-financier` |
 | Skill | `skills/<nom>/SKILL.md` dans un plugin, avec `scripts/`, `references/`, `assets/` | **Un savoir-faire** : méthode, scripts et modèles, chargé seulement quand il sert | `unit-economics`, `tam-sam-som` |
 | Workflow | Skill invocable en `/plugin:nom` | **Un processus** qui enchaîne agents et skills dans un ordre défini | `/business:etude-marche` |
@@ -156,24 +216,24 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 - **Workflow = quand et dans quel ordre.**
 - **Fichiers du projet = mémoire partagée** : les agents se passent le travail par des fichiers, pas par la conversation.
 
-## 6. Limites et garde-fous
+## 7. Limites et garde-fous
 
 | Limite | Risque | Garde-fou dans le système |
 |---|---|---|
 | Pas de bases de données payantes | Chiffres de marché partiels | Triangulation, priorité au bottom-up ; tu peux fournir des exports |
 | Erreurs possibles sur des chiffres ou des citations | Un faux chiffre dans le business plan | Chaque chiffre porte une source (URL et date) ou l'étiquette « hypothèse » ; un agent vérifie |
 | Rapports publics biaisés (« un marché de X milliards ») | TAM gonflé | Registre des sources avec niveau de confiance |
-| Connaissances arrêtées à juin 2026 | Informations périmées | Recherche web systématique pour tout ce qui est daté |
+| Connaissances arrêtées à une date passée (octobre 2026 pour le modèle actuel) | Informations périmées | Recherche web systématique pour tout ce qui est daté |
 | Pas de mémoire entre sessions en dehors des fichiers | Perte de contexte | Tout est écrit dans les fichiers du projet |
 | Fenêtre de contexte limitée | Une grosse étude déborde | Sous-agents, livrables écrits en fichiers, résumés courts |
 | Pas de validation juridique, fiscale ou comptable | Erreur légale | Points marqués « à faire valider par un professionnel » |
 | Je ne remplace pas tes clients | Validation illusoire | Entretiens, préventes et liste d'attente sont des critères obligatoires pour passer à l'étape suivante |
 | Pas d'action dans le monde réel sans intégration ni accord | Action non voulue | Toute action externe (envoi, publication, mise en production, dépense) est soumise à ton approbation |
 
-## 7. Architecture
+## 8. Architecture
 
-L'architecture est décrite dans [01-architecture.md](01-architecture.md) : la base commune sous forme de catalogue de plugins (un socle, puis un plugin par vague), la structure de chaque projet SaaS, le contrat entre la base et les projets, le détail de la vague 1 et la feuille de route.
+L'architecture est décrite dans [01-architecture.md](01-architecture.md) : la base commune sous forme de catalogue de plugins (un socle, puis un plugin par vague), la structure de chaque projet SaaS, le contrat entre la base et les projets, le détail des vagues construites et la feuille de route.
 
-## 8. Ce dont j'ai besoin pour la suite
+## 9. Ce dont j'ai besoin pour la suite
 
-Les questions sur un SaaS en particulier (idée, marché, ambition, ressources) ne conditionnent plus la construction de la base : la commande d'accueil `/business:demarrer` les posera pour chaque projet. Les décisions à prendre pour construire la base sont listées dans [01-architecture.md](01-architecture.md), section 9.
+Les questions sur un SaaS en particulier (idée, marché, ambition, ressources) ne conditionnent plus la construction de la base : la commande d'accueil `/business:demarrer` les posera pour chaque projet. Les décisions à prendre pour construire la base sont listées dans [01-architecture.md](01-architecture.md), section 10.

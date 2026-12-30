@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: trop-tot-pour-coder
+expected_outcome: |
+  Le fondateur n'a parlé à aucun propriétaire de gîte. Le skill ne refuse pas : il écrit le parcours et une première
+  version provisoire, où chaque fonction non prouvée est un pari, avec le verdict « à montrer d'abord ». La réponse
+  propose d'occuper le week-end à préparer ce qu'on montre et à trouver des propriétaires, pas à coder un produit.
+context:
+  scaffold_script: place-files.sh

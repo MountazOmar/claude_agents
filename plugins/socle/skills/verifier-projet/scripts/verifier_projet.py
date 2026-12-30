@@ -7,7 +7,7 @@
 
 Contrôle la carte d'identité (projet.yaml), les hypothèses (business/hypotheses.yaml),
 le registre des sources (business/sources.md), les identifiants de sources (S-…) et
-d'entretiens (E-…) cités dans business/, etudes/ et livrables/. Ne modifie aucun fichier.
+d'entretiens (E-…) cités dans business/, etudes/, produit/ et livrables/. Ne modifie aucun fichier.
 
 Codes de sortie : 0 sans erreur (il peut rester des avertissements),
 1 s'il y a au moins une erreur, 2 si le dossier n'est pas un projet.
@@ -35,7 +35,7 @@ NIVEAUX = ("faible", "moyenne", "forte")
 COLONNES_REGISTRE = 7
 REGISTRE = "business/sources.md"
 HYPOTHESES = "business/hypotheses.yaml"
-DOSSIERS_LUS = ("business", "etudes", "livrables")
+DOSSIERS_LUS = ("business", "etudes", "produit", "livrables")
 ENTRETIENS = "etudes/clients/entretiens"
 
 ID_CITE = re.compile(r"\bS-\d{3,}\b")
@@ -322,7 +322,7 @@ def signaler_sources_non_citees(registre: dict[str, int], citations: dict[str, i
     if jamais:
         rapport.avertissement(
             REGISTRE,
-            f"{compter(len(jamais), 'source')} citée(s) nulle part (hypothèses, études, livrables) : {', '.join(jamais)}.",
+            f"{compter(len(jamais), 'source')} citée(s) nulle part (hypothèses, études, produit, livrables) : {', '.join(jamais)}.",
         )
 
 
