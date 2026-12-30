@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.11 · 30/12/2026 · Socle v0.6.1 ; vague business v0.9.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.12 · 30/12/2026 · Socle v0.6.2 ; vague business v0.10.0 : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.1) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.9.0) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.2) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.10.0) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -87,7 +87,7 @@ agent_team/
 │       ├── .claude-plugin/plugin.json
 │       ├── hooks/                  # recalculer.py : prévisionnel et livrables périmés, chiffres sans origine
 │       ├── agents/
-│       │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une idée, un terrain à explorer
+│       │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une carte des opportunités, une idée, un relevé de veille
 │       │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
 │       │   ├── modelisateur-financier.md  # structure du modèle, entrées estimées, calcul, synthèse
 │       │   ├── strategiste-gtm.md  # client de départ, positionnement, prix, canaux, plan sur 90 jours
@@ -95,10 +95,10 @@ agent_team/
 │       │   ├── redacteur.md        # business plan et pitch deck, sans rien inventer
 │       │   └── avocat-du-diable.md # attaque un document, avec preuves, sans le modifier
 │       └── skills/
-│           ├── evaluer-idees/      # avant le projet : cherche, documente, note et classe des idées
+│           ├── evaluer-idees/      # avant le projet : carte des opportunités d'un domaine, puis comparaison d'idées
 │           │   ├── SKILL.md
-│           │   ├── references/     # où chercher des problèmes, fiche d'une idée, grille, repères de vente sourcés
-│           │   └── scripts/comparer_idees.py  # ce que chaque idée rapporte avec le temps du fondateur, classement
+│           │   ├── references/     # carte (demande, offre), fiche d'une idée, grille, repères de vente sourcés
+│           │   └── scripts/        # cartographier.py : manque et verdict de chaque problème ; comparer_idees.py : revenu et classement
 │           ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
 │           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
 │           │   ├── SKILL.md
@@ -211,7 +211,7 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 
 | Agent | Mission | Livrables dans le projet | Skills utilisés |
 |---|---|---|---|
-| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle. Avant le projet, une fiche par idée à comparer. Ensuite, un relevé par passe de veille | `etudes/marche/` et `etudes/veille/` ; `~/dev/idees/` avant le projet | `etude-marche`, `evaluer-idees`, `veille` |
+| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle. Avant le projet, la demande puis l'offre d'un domaine, et une fiche par idée à comparer. Ensuite, un relevé par passe de veille | `etudes/marche/` et `etudes/veille/` ; `~/dev/idees/` avant le projet | `etude-marche`, `evaluer-idees`, `veille` |
 | `chercheur-client` | Découverte client : où recruter les personnes à interroger, analyse des entretiens | `etudes/clients/` | `decouverte-client` |
 | `modelisateur-financier` | Économie unitaire, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown et CSV ; Google Sheets sur demande | `modele-financier` |
 | `strategiste-gtm` | Client de départ, positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` ; dans le modèle financier, le plan chiffré (`gtm`) et sa version prudente (`gtm_bas`) | `gtm` |
@@ -226,7 +226,7 @@ Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analy
 | Commande | Effet | État |
 |---|---|---|
 | `/business:demarrer` | Entretien avec toi : idée, marché, ambition, moyens. Remplit `business/contexte.md`, `projet.yaml` et les premières hypothèses (statut « décidé »), puis confronte l'objectif aux moyens dans `etudes/cadrage.md` | Disponible |
-| `/business:evaluer-idees` | Avant de créer un projet : compare de trois à cinq idées, ou en cherche si tu n'en as pas. Une fiche sourcée par idée, une note sur six critères, le revenu que ton temps permet, un classement calculé et un test court de la première. Range tout dans `~/dev/idees` | Disponible |
+| `/business:evaluer-idees` | Avant de créer un projet. À partir d'un domaine : la carte des segments, de leurs problèmes prouvés et de ce qui manque dans l'offre. À partir d'idées : compare de trois à cinq idées. Une fiche sourcée par idée, une note sur six critères, le revenu que ton temps permet, un classement calculé et un test court de la première. Range tout dans `~/dev/idees` | Disponible |
 | `/business:etude-marche` | Marché, concurrence et clients, en trois volets traités en parallèle, puis une synthèse. Une étude existante se met à jour volet par volet | Disponible |
 | `/business:decouverte-client` | Avant les entretiens : hypothèses à tester, recrutement, guide et fiche de notes. Après : analyse, synthèse, mise à jour des hypothèses | Disponible |
 | `/business:modele-financier` | Économie unitaire, prévisionnel sur 36 mois par scénario, trésorerie, besoin de financement, mois d'équilibre, sensibilité. Répond aussi à « et si… ? » en comparant des variantes, sans toucher au projet | Disponible |
@@ -321,6 +321,15 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Elle suit une liste courte de faits précis, et non « les concurrents » en général : c'est ce qui permet de comparer une passe à la suivante. Un point vu récemment n'est pas relu.
 - Un point est inchangé, changé, corrigé ou non vérifié. « Corrigé » veut dire que l'étude se trompait, ce qui n'est pas un mouvement du marché. « Non vérifié » n'est jamais présenté comme « inchangé ». Un script refuse un statut sans preuve.
 - Elle signale et chiffre, sans modifier ni hypothèse ni étude : adapter le plan est la décision du fondateur.
+
+- `/business:evaluer-idees` commence par une carte des opportunités quand le fondateur arrive avec un domaine ou sans idée. Une opportunité réunit un segment, un problème constaté, une dépense déjà faite et un manque prouvé. Elle vaut ce que vaut son maillon le plus faible.
+- La demande et l'offre sont cherchées par deux analystes, l'un après l'autre : celui qui a trouvé un problème croit facilement que rien ne le règle. Le second doit essayer de prouver que le manque n'existe pas.
+- Le manque ne se note pas, il se déduit : un script le calcule d'après ce que chaque solution règle, et le dit non prouvé si moins de trois solutions ont été regardées, ou si l'analyste signale ce qu'il n'a pas pu regarder. Un problème déduit d'une règle, que personne ne décrit, ne peut pas donner une opportunité. Un manque sans dépense existante est « suspect ».
+- La carte garde six problèmes au plus. Il faut regarder trois solutions pour chacun : au-delà, la recherche survole et aucun manque n'est prouvé.
+- Quand deux analystes cherchent la demande, ils se partagent les clients, jamais les raisons d'acheter. Au premier essai, le meilleur segment avait deux raisons d'acheter, et il est tombé entre les deux analystes. Claude relit donc la demande et cherche lui-même le client évident qui manque, avant de faire chercher l'offre.
+- Un accès incertain n'empêche pas une opportunité : il dépend des contacts du fondateur, pas du marché.
+- La carte montre la taille de chaque segment à côté de son verdict : dix grands comptes et cinq mille artisans ne se vendent pas de la même façon.
+- La carte ne demande pas les moyens du fondateur : ils servent à comparer des idées, pas à décrire un marché. Elle remplace la liste de pistes de la première version.
 
 ### Encore ouvertes
 

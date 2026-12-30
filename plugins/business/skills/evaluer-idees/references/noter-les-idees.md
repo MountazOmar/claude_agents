@@ -59,12 +59,14 @@ Chaque note va de 0 à 3. Les quatre premiers critères comptent double. Un 0 é
 
 | Critère | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| `probleme` (double) : fait-il mal, et souvent ? | Un confort, ou un besoin qui ne revient pas : personne ne s'abonne pour ça | Une gêne, ou un besoin de quelques fois par an | Il revient au moins chaque mois, et les gens le contournent à la main : tableur, papier, messages | Il revient chaque semaine et coûte un temps ou un argent qu'on peut chiffrer, ou une règle l'impose à une date connue |
+| `probleme` (double) : fait-il mal, et souvent ? | Un confort, ou un besoin qui ne revient pas : personne ne s'abonne pour ça | Une gêne, ou un besoin de quelques fois par an | Il revient au moins chaque mois, et les gens le contournent à la main : tableur, papier, messages | Il revient chaque semaine et coûte un temps ou un argent qu'on peut chiffrer, ou une règle contrôlée l'impose à une date connue |
 | `paiement` (double) : paient-ils déjà pour le régler ? | Rien, ni argent ni temps | Un outil gratuit ou généraliste leur suffit | Ils y passent un temps qu'on peut chiffrer, ou paient quelqu'un pour le faire | Ils paient des logiciels pour ça, à des prix publics |
 | `acces` (double) : le fondateur peut-il leur parler ? | Aucun moyen qui respecte ses horaires et ses refus | Des inconnus, sans lieu ni liste pour les trouver | Un annuaire, un lieu ou une communauté où les joindre à ses heures | Il en connaît, ou quelqu'un le présente |
 | `objectif` (double) : calculé par le script, par demi-points | Moins d'un quart du revenu visé | Un tiers | Deux tiers | Tout le revenu visé |
 | `place` : en reste-t-il une ? | Un produit gratuit ou bien installé le fait déjà pour eux | Des concurrents solides, et une différence mince | Un métier, une taille d'entreprise, une langue ou un pays mal servi | Un manque constaté chez tous les produits regardés |
 | `realisation` : peut-il le faire seul ? | Il faut un agrément, un accès ou un capital qu'il n'aura pas | Tout dépend d'un tiers ou d'une règle qui peut le bloquer | Faisable, avec une partie difficile | Rien ne bloque, et il sait déjà le faire |
+
+**Une règle que personne ne contrôle ne vaut pas plus de 1** en `probleme` : elle ne fait mal à personne. Cherche qui contrôle et quelles sanctions sont tombées.
 
 **Un 0 ou un 3 se prouve.** Il décide du classement : sa raison cite donc une source d'une fiche (S-…) ou ce qu'a dit le fondateur (« fondateur : … »). Une confiance forte aussi. Sans preuve, la note est 1 ou 2, et la confiance faible.
 

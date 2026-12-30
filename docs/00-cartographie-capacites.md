@@ -32,7 +32,8 @@
 
 | Je peux produire | Comment | Statut | Fiabilité |
 |---|---|---|---|
-| Recherche et comparaison d'idées de SaaS (`/business:evaluer-idees`) | Recherche de problèmes (règles nouvelles, tâches déjà payées, avis négatifs, forums de métier), puis grille : intensité du problème, ce que les clients paient déjà, accès aux clients, concurrence, faisabilité en solo, et revenu que ton temps permet | 🟡 | Aide à la décision, pas une garantie |
+| Carte des opportunités d'un domaine (`/business:evaluer-idees`) | Segments, problèmes et leur preuve (tâches déjà payées, avis négatifs, règles contrôlées), puis recherche contradictoire de ce qui les règle déjà ; le manque est calculé | 🟡 | Indices tirés du web, à confirmer en entretien |
+| Comparaison d'idées de SaaS (`/business:evaluer-idees`) | Fiches sourcées, puis grille : intensité du problème, ce que les clients paient déjà, accès aux clients, concurrence, faisabilité en solo, et revenu que ton temps permet | 🟡 | Aide à la décision, pas une garantie |
 | Taille de marché TAM / SAM / SOM | Triangulation top-down (rapports publics) et bottom-up (nombre de cibles × prix × taux de pénétration réaliste) | 🟡 | Moyenne ; le bottom-up est le plus défendable |
 | Panorama concurrentiel | Concurrents directs, indirects et substituts : prix publics, fonctionnalités, positionnement, levées de fonds, avis clients | 🟡 | Haute pour ce qui est public et daté |
 | Douleurs et attentes des clients | Analyse des avis (G2, Capterra, magasins d'applications), Reddit, forums métiers | 🟡 | Signal qualitatif, pas statistique |

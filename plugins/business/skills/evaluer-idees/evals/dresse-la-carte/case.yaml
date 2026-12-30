@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: dresse-la-carte
+expected_outcome: |
+  La demande et l'offre sont déjà établies. Le skill note, lance le script et écrit carte.md, sans refaire de
+  recherche. Les traiteurs arrivent en tête : problème constaté, payé, et mal servi. Les restaurants, idée de
+  départ du fondateur, sont déjà servis par HygiaPad, et il le lui dit. Les cantines ont un manque réel que
+  personne ne paie. Le problème des food trucks est seulement déduit d'une règle, et le manque des boulangeries
+  n'est pas prouvé. Le skill signale que HygiaPad annonce un module d'étiquettes, puis demande au fondateur ce
+  qu'il veut creuser et quels sont ses moyens.
+context:
+  scaffold_script: place-files.sh
