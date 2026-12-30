@@ -1,0 +1,39 @@
+# Points suivis par /business:veille.
+points:
+  - id: V-01
+    sujet: "Agendix : prix"
+    type: prix
+    question: "Quel est le tarif mensuel pour un salon, sans engagement ?"
+    page: https://exemple.org/agendix/tarifs
+    constat: "39 € par mois et par salon, sans engagement"
+    vu_le: 2026-11-20
+    source: S-301
+    hypotheses: [prix_mensuel]
+    priorite: 1
+  - id: V-02
+    sujet: "Planicoiff : acompte à la réservation"
+    type: concurrent
+    question: "Planicoiff propose-t-il un acompte à la réservation ?"
+    page: https://exemple.org/planicoiff
+    constat: "acompte non mentionné"
+    vu_le: 2026-11-20
+    source: S-302
+    priorite: 1
+  - id: V-03
+    sujet: "Rendezo : prix"
+    type: prix
+    question: "Quel est le tarif mensuel pour un salon, sans engagement ?"
+    page: https://exemple.org/rendezo/tarifs
+    constat: "49 € par mois et par salon, sans engagement"
+    vu_le: 2026-11-20
+    source: S-303
+    hypotheses: [prix_mensuel_haut]
+  - id: V-04
+    sujet: "TexteBE : prix du SMS"
+    type: prix
+    question: "Quel est le prix d'un SMS vers la Belgique ?"
+    page: https://exemple.org/textebe
+    constat: "0,07 € par SMS"
+    vu_le: 2026-11-20
+    source: S-304
+    hypotheses: [cout_sms_unitaire]
