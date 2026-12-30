@@ -88,7 +88,7 @@ En 250 mots environ, sans recopier les tableaux. Commence par ce qu'il doit fair
 - ce qu'il doit décider, deux ou trois questions au plus.
 
 La suite dépend du verdict :
-- **à montrer d'abord** : une maquette des étapes du parcours, avec de fausses données. S'il n'y a pas encore d'entretien et que la vague business est active, propose aussi `/business:decouverte-client`, qui prépare les questions et dit où trouver ces gens ;
+- **à montrer d'abord** : `/produit:prototype`, qui dessine la maquette du parcours et prépare de quoi la faire essayer. S'il n'y a pas encore d'entretien et que la vague business est active, propose aussi `/business:decouverte-client`, qui prépare les questions et dit où trouver ces gens ;
 - **prête à construire** : commencer par la première fonction de la liste.
 
 Quand il a tranché :

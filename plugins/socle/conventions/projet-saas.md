@@ -15,6 +15,7 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
 - `produit/` : source de vérité de la vague produit, créée par `/produit:premiere-version`.
   - `fonctions.yaml` : le parcours du client, chaque fonction avec sa preuve, son estimation et son tour, et le test qui décide.
   - `premiere-version.md` : ce qu'on construit d'abord, ce qu'on laisse, et pourquoi.
+  - `maquette/` : la maquette cliquable (`maquette.html`, avec de fausses données), le plan de son essai (`plan-de-test.md`) et ce que les séances ont appris (`resultats.md`). Ce n'est pas le code du produit.
   - `decisions.md` : journal des décisions sur le produit.
 - `livrables/` : documents finaux. Ceux qui contiennent des chiffres du projet sont assemblés à partir de leur gabarit, dans `livrables/gabarits/`.
 
@@ -68,7 +69,7 @@ Une hypothèse au statut « décidé » est un choix du fondateur : budget de d�
 
 ### Un entretien dans `etudes/clients/entretiens/`
 
-Un fichier par entretien, nommé par son identifiant (`E-07.md`, ou `E-07-gerante-casablanca.md`), au format de la fiche d'entretien du projet. On le cite par son identifiant (E-07) dans les hypothèses, les synthèses et les livrables.
+Un fichier par entretien, nommé par son identifiant (`E-07.md`, ou `E-07-gerante-casablanca.md`), au format de la fiche d'entretien du projet. On le cite par son identifiant (E-07) dans les hypothèses, les synthèses et les livrables. Quand la personne essaie une maquette, le résultat va dans la même fiche, sous « Essai de la maquette ».
 
 ### Un gabarit dans `livrables/gabarits/`
 

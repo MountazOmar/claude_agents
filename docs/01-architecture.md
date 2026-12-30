@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.13 · 30/12/2026 · Socle v0.7.0 ; vague business v0.10.1, complète : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille ; vague produit v0.1.0, commencée : contenu de la première version. Le tout est testé sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.14 · 30/12/2026 · Socle v0.7.1 ; vague business v0.10.1, complète : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille ; vague produit v0.2.0, en cours : contenu de la première version, puis maquette cliquable. Le tout est testé sur des cas d'essai fictifs, dont un étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,9 +22,9 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.7.0) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.7.1) |
 | 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.10.1) |
-| 2 | `produit` | Décider quoi construire et le concevoir : première version, maquettes, tests avec des utilisateurs, spécifications, feuille de route | En cours (v0.1.0) |
+| 2 | `produit` | Décider quoi construire et le concevoir : première version, maquettes, tests avec des utilisateurs, spécifications, feuille de route | En cours (v0.2.0) |
 | 3 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 4 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 
@@ -127,11 +127,18 @@ agent_team/
 │   │       └── veille/             # revérifie sur le web les faits qui décident
 │   └── produit/
 │       ├── .claude-plugin/plugin.json
+│       ├── agents/
+│       │   └── relecteur-ecrans.md # découvre la maquette et refait les tâches, sans l'avoir dessinée
 │       └── skills/
-│           └── premiere-version/   # ce qu'on construit d'abord, ce qu'on laisse, en combien de temps
+│           ├── premiere-version/   # ce qu'on construit d'abord, ce qu'on laisse, en combien de temps
+│           │   ├── SKILL.md
+│           │   ├── references/     # méthode : preuves, parcours, coupes, estimation, test, formats
+│           │   └── scripts/premiere_version.py  # contrôle la liste, calcule les semaines et le verdict
+│           └── prototype/          # la maquette cliquable, son essai avec cinq personnes, ce qu'on en tire
 │               ├── SKILL.md
-│               ├── references/     # méthode : preuves, parcours, coupes, estimation, test, formats
-│               └── scripts/premiere_version.py  # contrôle la liste, calcule les semaines et le verdict
+│               ├── assets/base.html  # page de départ : charte, composants, icônes, navigation
+│               ├── references/     # dessiner.md, puis essayer.md : séances, seuils, analyse
+│               └── scripts/        # maquette.py et mesurer.js : contrôle, mesure dans Firefox, images
 ├── tests/                          # tests des scripts (pytest, lancé avec uv)
 ├── docs/                           # cartographie, architecture
 ├── CLAUDE.md                       # règles pour faire évoluer la base
@@ -160,6 +167,7 @@ La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
 ├── produit/                # vague 2 : source de vérité du produit, créée par /produit:premiere-version
 │   ├── fonctions.yaml      # parcours du client, fonctions avec leur preuve et leur estimation, test
 │   ├── premiere-version.md # ce qu'on construit d'abord, ce qu'on laisse, et pourquoi
+│   ├── maquette/           # maquette.html, plan-de-test.md, puis resultats.md, par /produit:prototype
 │   └── decisions.md        # journal des décisions sur le produit
 ├── livrables/              # documents finaux, assemblés à partir de livrables/gabarits/
 └── …                       # dossiers des vagues suivantes, définis avec elles
@@ -288,7 +296,7 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
 | Commande | Effet | État |
 |---|---|---|
 | `/produit:premiere-version` | Écrit le parcours du client, relie chaque fonction à sa preuve, coupe ce qui attend ou se fait à la main, calcule les semaines face à la limite du fondateur, fixe le test qui décide. Répond aussi à « et si j'ajoutais… ? » : l'idée est notée et chiffrée, la version ne change pas | Disponible |
-| `/produit:prototype` | Une maquette cliquable avec de fausses données, relue par un agent qui ne l'a pas dessinée, et de quoi la tester avec cinq personnes | À construire |
+| `/produit:prototype` | Dessine la maquette cliquable de la première version, avec de fausses données ; la mesure et la regarde dans un navigateur ; la fait relire par `relecteur-ecrans`, qui ne l'a pas dessinée ; prépare les tâches et les seuils de l'essai. Au retour des séances, compte, corrige et propose une décision | Disponible |
 | `/produit:specifications` | Pour chaque fonction : règles, cas d'erreur, textes, et critères qu'un test peut vérifier | À construire |
 | `/produit:feuille-de-route` | Après le lancement : tri des retours, et ordre de ce qui suit | À construire |
 
@@ -298,6 +306,7 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
 2. **Le temps du fondateur est la limite.** Quand ça ne tient pas, on retire une fonction ; on ne baisse pas l'estimation.
 3. **Rien ne disparaît sans trace.** Une idée écartée garde sa ligne, sa raison et ce qui la ferait revenir.
 4. **Le test est écrit avant le code**, avec des actes et des seuils.
+5. **Comprendre n'est pas vouloir.** Une tâche réussie juge l'écran ; seul un engagement juge le besoin.
 
 ## 9. Feuille de route
 
@@ -311,7 +320,7 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
 | 5. Business : assemblage | `conseiller-financement`, `redacteur`, `avocat-du-diable`, assemblage des chiffres dans les livrables | Un business plan et un pitch deck relus | Fait : financement, business plan, pitch deck et revue critique, testés sur le cas d'essai |
 | 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille | La vague 1 complète | Fait : choix d'une idée, contrôles automatiques et veille, testés sur le cas d'essai |
 | 7. Produit : première version | Cartographie de la vague, `/produit:premiere-version`, dossier `produit/` dans les conventions | Une première version qui tient dans le temps du fondateur | Fait, testé sur le cas d'essai |
-| 8. Produit : maquette | `/produit:prototype`, son relecteur, plan de test et analyse | Une maquette montrée à cinq personnes | À faire |
+| 8. Produit : maquette | `/produit:prototype`, son relecteur, plan de test et analyse | Une maquette prête à montrer à cinq personnes, et une décision tirée de leurs séances | Fait, testé sur des cas d'essai, séances inventées comprises. Aucune vraie personne ne l'a encore essayée |
 | 9. Produit : spécifications, puis feuille de route | `/produit:specifications`, `/produit:feuille-de-route` | Une fonction que la vague technique peut coder et vérifier | À faire |
 | 10 et 11. Vagues 3 et 4 | `tech`, puis `pilotage`. Chacune commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
@@ -383,6 +392,14 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - La preuve et la taille sont deux questions, et le verdict répond aux deux : « à montrer d'abord, et trop grosse ». Avec un seul mot, la taille cachait le manque de clients.
 - « Indispensable » est réservé à ce que le client ne vient pas chercher, comme se connecter ou sauvegarder. Au premier essai, ce mot servait aussi à des étapes du parcours que personne n'avait racontées : ce sont des paris, et le script le refuse.
 - Une fonction livrée porte ses heures réelles. Un dépassement se reporte sur tout ce qui reste ; aller plus vite que prévu ne réduit rien, car une bonne surprise ne se répète pas forcément.
+
+- La maquette est un seul fichier HTML, qui ne charge rien d'Internet : il s'ouvre partout, se copie et se suit dans git. Ce n'est pas le début du code ; elle est faite pour être jetée.
+- Elle ne montre que la première version. Un écran pour une idée qui attend prendrait la place des autres dans la conversation, et « ça me plaît » ne prouve rien.
+- Un script mesure ce que l'œil rate (contrastes, taille des boutons, liens sans suite, écrans impossibles à atteindre) dans le Firefox de la machine, sans rien installer d'autre. Il ne sait pas dire si un écran se comprend : Claude ouvre donc chaque image.
+- Celui qui dessine sait où appuyer. Un relecteur séparé refait donc les tâches en découvrant les écrans. Au deuxième essai, il a trouvé deux blocages que ni le script ni l'auteur n'avaient vus : un panier impossible à cocher, et aucun moyen d'annuler.
+- Les tâches, les seuils et la demande finale s'écrivent avant les séances. Un seuil manqué retient la fonction de cette tâche ; les autres peuvent commencer.
+- Le résultat d'une séance va dans la fiche d'entretien de la personne : ce qu'elle raconte et ce qu'elle fait devant l'écran se lisent ensemble.
+- Mettre la maquette en ligne, ou l'envoyer, attend l'accord du fondateur, même avec de fausses données.
 
 ### Encore ouvertes
 

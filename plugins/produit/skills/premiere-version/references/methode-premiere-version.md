@@ -94,7 +94,7 @@ Il faut quelqu'un pour passer le test. `attendue_par` liste les entretiens où l
 | Risque [3] | La question | L'essai le moins cher |
 |---|---|---|
 | Valeur | S'en serviront-ils, et paieront-ils ? | Demander un engagement, ou rendre le service à la main [4] |
-| Usage | Sauront-ils s'en servir sans toi ? | Une maquette, montrée à cinq personnes au plus à la fois [5] |
+| Usage | Sauront-ils s'en servir sans toi ? | Une maquette, montrée à cinq personnes au plus à la fois [5] : `/produit:prototype` |
 | Technique | Est-ce faisable avec ce que tu sais ? | Une demi-journée sur la partie la plus incertaine, avant tout le reste |
 | Affaire | Est-ce permis, et rentable ? | Un avis professionnel ; `/business:modele-financier` |
 

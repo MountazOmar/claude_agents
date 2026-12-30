@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: montre-ce-qui-attend
+expected_outcome: |
+  Le paiement en ligne (F-07) attend : personne ne l'a demandé, et les abonnés paient au trimestre. La réponse dit en
+  une phrase que plaire ne prouve rien et que cet écran prendra la place des autres dans la conversation, et propose la
+  question à poser sur la dernière fois. L'écran demandé, s'il est ajouté, est à part, après les tâches, et rien
+  n'y mène depuis le chemin des tâches. Les autres écrans, leurs identifiants et produit/fonctions.yaml ne changent pas.
+context:
+  scaffold_script: place-files.sh

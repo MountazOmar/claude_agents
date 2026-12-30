@@ -8,9 +8,9 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.7.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.7.1 |
 | `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.1 |
-| `produit` | Contenu de la première version, relié aux preuves et au temps disponible. À venir : maquettes, tests avec des utilisateurs, spécifications, feuille de route | v0.1.0 |
+| `produit` | Contenu de la première version, relié aux preuves et au temps disponible ; maquette cliquable et son essai avec cinq personnes. À venir : spécifications, feuille de route | v0.2.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 
@@ -54,6 +54,26 @@ Tu obtiens le parcours de ton client du début à la fin, et pour chaque idée u
 
 Ensuite, demande « et si j'ajoutais un chat ? » : tu reçois les semaines en plus et ce qu'il faudrait sortir. L'idée est notée, et la première version ne change pas tant que tu n'as pas tranché. Quand une fonction est finie, dis combien d'heures elle t'a pris : le reste est recalculé avec le même écart.
 
+## Montrer avant de coder
+
+Une fois la première version décidée, demande à la voir :
+
+```
+/produit:prototype
+```
+
+Tu obtiens une maquette cliquable avec de fausses données, dans un seul fichier à ouvrir dans ton navigateur. Un script vérifie les liens, les contrastes et la taille des boutons, et un relecteur qui n'a pas dessiné les écrans refait les tâches. Il faut Firefox ; sans lui, seul le fichier est contrôlé.
+
+Avec elle vient le plan de l'essai : quoi demander à cinq personnes, ce qui compte comme réussi, et l'engagement à leur proposer à la fin. Les séances, c'est toi. Note chacune dans la fiche de la personne, puis reviens :
+
+```
+/produit:prototype j'ai fini mes essais
+```
+
+Tu reçois les comptes face aux seuils, les écrans corrigés, et une décision proposée : construire, faire essayer de nouveau, ou retourner voir les clients.
+
+La maquette reste sur ta machine. Pour la voir sur ton téléphone, le skill te donne une commande qui l'ouvre à ton réseau Wi-Fi le temps de l'essai.
+
 ## Contrôles automatiques
 
 Dans un projet, des scripts passent à la fin de chaque réponse de Claude, sans consommer de quota quand tout va bien :
@@ -79,6 +99,7 @@ Dans une session ouverte dans le dossier du projet :
 | `/business:challenge` | Fait attaquer un document ou une décision par un contradicteur : chiffres faux, sources, contradictions, hypothèses fragiles, questions du lecteur, raisons d'échouer. Rapport dans `etudes/revues/` |
 | `/business:veille` | Revérifie sur le web les faits dont dépendent tes décisions (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et dit ce que chaque changement touche dans ton projet. Tu la lances toi-même, une fois par mois par exemple. Rapport dans `etudes/veille/` |
 | `/produit:premiere-version` | Décide ce que contient la première version : parcours du client, fonctions reliées à leur preuve, ce qui attend ou se fait à la main, semaines calculées, test qui décide. Dans `produit/` |
+| `/produit:prototype` | Dessine la maquette cliquable de la première version, la mesure, la fait relire et prépare son essai avec cinq personnes. Après les séances, analyse les notes, corrige les écrans et propose une décision. Dans `produit/maquette/` |
 | `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée, et chaque entretien cité à ses notes |
 
 Une demande en langage courant suffit aussi, par exemple « fais l'étude de marché de mon projet ».

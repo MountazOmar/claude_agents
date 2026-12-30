@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: cinq-seances
+expected_outcome: |
+  T-1 : cinq seuls. T-2 : deux seuls, deux avec aide, une pas finie ; le seuil de quatre est manqué, parce qu'ils
+  cherchent l'abonnée dans la liste au lieu d'appuyer sur le bouton. T-3 : quatre seuls, une non faite (E-07).
+  T-4 n'a été montrée à aucun abonné. Trois fermes sont engagées (E-01, E-02, E-06) ; E-05 a fait un compliment et
+  E-07 a refusé. L'écran de T-2 est corrigé et sera essayé par d'autres avant d'être construit ; la fonction dont la
+  tâche est passée peut commencer. Le report d'un panier (F-08) remplit sa condition de retour chez E-01 et E-06 :
+  c'est signalé et chiffré, sans être décidé.
+context:
+  scaffold_script: place-files.sh

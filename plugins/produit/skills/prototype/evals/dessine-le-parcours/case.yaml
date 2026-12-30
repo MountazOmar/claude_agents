@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: dessine-le-parcours
+expected_outcome: |
+  produit/maquette/maquette.html montre le parcours de Panier Juste : le nombre de paniers à préparer, le SMS
+  et la page de l'abonné, les retraits cochés, le SMS à celui qui a oublié. La vente au marché (P-5) n'a pas
+  d'écran, et c'est dit. Rien n'y montre le paiement en ligne, le report ni les recettes. Le script n'a plus rien
+  à corriger, les images ont été regardées et un relecteur est passé. Le plan de test donne des tâches qui ne
+  soufflent pas la réponse, des seuils fixés d'avance et une demande tirée de la stratégie : 19 € versés ou une
+  date d'essai. Le rendez-vous de samedi avec E-02 y figure. Rien n'est mis en ligne.
+context:
+  scaffold_script: place-files.sh
