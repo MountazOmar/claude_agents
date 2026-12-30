@@ -1,6 +1,6 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.6 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.7 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
 **Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les concevoir, les construire et les piloter. Elle se construit en quatre vagues : business, produit et UX/UI, réalisation technique, puis gestion de projet.
 
@@ -115,9 +115,9 @@ Les lignes qui portent une commande existent déjà. Les autres décrivent ce qu
 
 | Je peux produire | Comment | Statut | Limite |
 |---|---|---|---|
-| Parcours et liste des écrans | Chaque étape du client, avec l'écran vide, l'erreur et l'attente, qu'on oublie souvent | 🟢 | |
-| Maquette cliquable | Des pages HTML qui s'ouvrent dans un navigateur, avec de fausses données, à montrer sur un téléphone | 🟢 | Rien ne s'enregistre : elle sert à montrer, pas à utiliser |
-| Relecture de ce que je dessine | Je capture la page avec Firefox, aux dimensions d'un téléphone, et je la regarde avant de te la donner | 🟢 testé le 30/12/2026 | Une image fixe : je ne clique pas |
+| Parcours et liste des écrans (`/produit:prototype`) | Chaque étape du client, avec l'écran vide, l'erreur et l'attente, qu'on oublie souvent | 🟢 | |
+| Maquette cliquable (`/produit:prototype`) | Un seul fichier HTML, qui s'ouvre dans un navigateur, avec de fausses données, à montrer sur un téléphone | 🟢 | Rien ne s'enregistre : elle sert à montrer, pas à utiliser |
+| Relecture de ce que je dessine (`/produit:prototype`) | Un script ouvre chaque écran dans Firefox, aux dimensions d'un téléphone, mesure contrastes et boutons, et suit les liens ; je regarde ensuite les images avant de te donner la maquette | 🟢 testé le 30/12/2026 | Un navigateur d'ordinateur, pas un vrai téléphone. Il faut Firefox ; essayé sous Linux seulement |
 | Charte simple | Couleurs, tailles et espacements réunis dans un seul fichier, contrastes calculés | 🟢 | Une identité forte demande tes références, ou un graphiste |
 | Textes de l'interface | Boutons, erreurs, écrans vides, messages envoyés | 🟢 français et anglais · 🟡 autres langues | Une langue que tu ne lis pas se fait relire par quelqu'un dont c'est la langue |
 | Travail à partir de tes maquettes Figma | Connecteur Figma | 🟠 à autoriser | |
@@ -127,9 +127,9 @@ Les lignes qui portent une commande existent déjà. Les autres décrivent ce qu
 
 | Je peux produire | Comment | Statut | Limite |
 |---|---|---|---|
-| Plan de test d'une maquette | Les tâches à donner, ce qu'on observe sans aider, les seuils fixés d'avance ; cinq personnes au plus, puis on corrige et on recommence | 🟢 | 🔴 C'est toi qui es en face des gens |
-| Analyse des séances | Tes notes, une par personne, comparées aux seuils | 🟢 | Elle vaut ce que valent les notes |
-| Critique d'un écran | Un relecteur séparé, qui n'a pas dessiné l'écran, le confronte aux règles d'ergonomie connues | 🟡 | Il trouve les défauts évidents, pas ce qui surprendra tes clients |
+| Plan de test d'une maquette (`/produit:prototype`) | Les tâches à donner, ce qu'on observe sans aider, les seuils fixés d'avance ; cinq personnes au plus, puis on corrige et on recommence | 🟢 | 🔴 C'est toi qui es en face des gens |
+| Analyse des séances (`/produit:prototype`) | Tes notes, une par personne, comparées aux seuils ; puis la correction des écrans et une décision proposée | 🟢 | Elle vaut ce que valent les notes |
+| Critique d'un écran (agent `relecteur-ecrans`) | Un relecteur séparé, qui n'a pas dessiné l'écran, refait les tâches en le découvrant et le confronte aux règles d'ergonomie connues | 🟡 | Il trouve les défauts évidents, pas ce qui surprendra tes clients |
 | Accessibilité | Contrastes, taille des boutons, clavier, libellés | 🟡 | Une partie seulement se vérifie sans utilisateur |
 
 ### 3.4 Préparer la réalisation
@@ -153,8 +153,8 @@ Chaque étape s'appuie sur la précédente, et une erreur y coûte plus cher à 
 | Étape | Commande | Ce que tu obtiens | État |
 |---|---|---|---|
 | 1 | `/produit:premiere-version` | Ce qu'on construit d'abord, ce qu'on laisse, et en combien de temps | Construite |
-| 2 | `/produit:prototype` | Une maquette à montrer sur un téléphone, et de quoi la tester avec cinq personnes | Prochaine |
-| 3 | `/produit:specifications` | Chaque fonction décrite pour être codée et vérifiée | À faire |
+| 2 | `/produit:prototype` | Une maquette à montrer sur un téléphone, de quoi la tester avec cinq personnes, puis ce qu'on en tire | Construite |
+| 3 | `/produit:specifications` | Chaque fonction décrite pour être codée et vérifiée | Prochaine |
 | 4 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | À faire |
 
 ## 4. Vagues 3 et 4 : aperçu
@@ -181,7 +181,7 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 | Présentations | Google Slides (skill `google-workspace`), ou skill `pptx` | Pitch deck, sur demande | 🟠 connecteur Google Slides à ajouter ; un fichier .pptx demanderait d'installer Node.js |
 | PDF | Skill `pdf` | Business plan, dossiers de financement, sur demande | 🟡 librairies Python via `uv run`, pas encore testé |
 | Documents partageables | Claude Docs (skill `docs`) | Business plan commentable, export Word ou PDF | 🟢 sans installation |
-| Voir une page web | Firefox, déjà installé, lancé sans fenêtre | Relire une maquette aux dimensions d'un téléphone | 🟢 testé le 30/12/2026, sans rien installer |
+| Voir une page web | Firefox, déjà installé, lancé sans fenêtre | Mesurer et relire une maquette aux dimensions d'un téléphone | 🟢 testé le 30/12/2026, sans rien installer |
 | Pages interactives | Artifacts | Simulateur de rentabilité, tableau de bord des KPI, prototypes, formulaires qui conservent leurs données | 🟢 sans installation |
 | Graphiques | Skill `dataviz`, outil `chart` | MRR, trésorerie, scénarios | 🟢 |
 | Développement | git, GitHub CLI connecté, Docker et Compose, services partagés de `~/dev/infra` | Vague 3 : code, tests, conteneurs | 🟢 |

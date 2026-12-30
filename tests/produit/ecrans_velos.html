@@ -1,0 +1,96 @@
+<section class="ecran" id="atelier" data-titre="Les vélos à l'atelier" data-etapes="P-2" data-fonctions="F-01 F-02" data-depart>
+  <header class="barre">
+    <h1>À l'atelier</h1>
+    <a href="#premier-jour" aria-label="Chercher un vélo"><svg class="icone" aria-hidden="true"><use href="#i-recherche"/></svg></a>
+  </header>
+  <div class="contenu">
+    <div class="bilan">
+      <p><strong>11</strong> vélos chez nous</p>
+      <p><strong>3</strong> à rendre ce soir</p>
+    </div>
+    <ul class="liste">
+      <li><a class="ligne" href="#velo"><span class="texte"><strong>Gazelle bleu, Mme Peeters</strong><small>Freins et chaîne</small></span><span class="badge alerte">Ce soir</span></a></li>
+      <li><a class="ligne" href="#velo"><span class="texte"><strong>Cargo Babboe, Joris</strong><small>Roue avant voilée</small></span><span class="badge alerte">Ce soir</span></a></li>
+      <li><a class="ligne" href="#velo"><span class="texte"><strong>Vélo pliant, M. Claes</strong><small>Révision</small></span><span class="badge attente">Demain</span></a></li>
+      <li><a class="ligne" href="#velo"><span class="texte"><strong>VTT noir, Hanne</strong><small>Dérailleur, pièce commandée</small></span><span class="valeur">Vendredi</span></a></li>
+    </ul>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#noter"><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Noter un vélo</a></div>
+</section>
+
+<section class="ecran" id="noter" data-titre="Noter un vélo" data-etapes="P-1" data-fonctions="F-01">
+  <header class="barre">
+    <a class="retour" href="#atelier" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+    <h1>Noter un vélo</h1>
+  </header>
+  <div class="contenu">
+    <p class="champ"><label for="velo-nom">Quel vélo ?</label><input id="velo-nom" data-garde="velo" placeholder="Gazelle bleu, Mme Peeters"></p>
+    <p class="champ"><label for="velo-tel">Téléphone du client</label><input id="velo-tel" type="tel" inputmode="tel"></p>
+    <fieldset class="choix">
+      <legend>À rendre</legend>
+      <label><input type="radio" name="rendre" checked> Ce soir</label>
+      <label><input type="radio" name="rendre"> Demain</label>
+      <label><input type="radio" name="rendre"> Plus tard</label>
+    </fieldset>
+    <p class="champ"><label for="velo-travail">Travail à faire</label><textarea id="velo-travail" rows="2"></textarea></p>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#noter-erreur">Enregistrer</a></div>
+</section>
+
+<section class="ecran" id="noter-erreur" data-titre="Noter un vélo : téléphone oublié" data-etapes="P-1" data-fonctions="F-01">
+  <header class="barre">
+    <a class="retour" href="#atelier" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+    <h1>Noter un vélo</h1>
+  </header>
+  <div class="contenu">
+    <p class="champ"><label for="velo-nom-2">Quel vélo ?</label><input id="velo-nom-2" value="Gazelle bleu, Mme Peeters"></p>
+    <p class="champ"><label for="velo-tel-2">Téléphone du client</label><input id="velo-tel-2" type="tel" aria-invalid="true" aria-describedby="velo-tel-erreur"><span class="erreur" id="velo-tel-erreur">Ajoute un numéro : c'est là que partira le message.</span></p>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#velo">Enregistrer</a></div>
+</section>
+
+<section class="ecran" id="velo" data-titre="Un vélo" data-etapes="P-2" data-fonctions="F-02">
+  <header class="barre">
+    <a class="retour" href="#atelier" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+    <h1 data-montre="velo">Gazelle bleu, Mme Peeters</h1>
+  </header>
+  <div class="contenu">
+    <p class="message ok"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg><span>Vélo noté, à rendre ce soir.</span></p>
+    <h2>Freins et chaîne</h2>
+    <p>Déposé ce matin à 8 h 40. La cliente demande qu'on regarde aussi l'éclairage arrière.</p>
+    <p><a class="bouton secondaire petit" href="#noter">Corriger</a></p>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#prevenir">Le vélo est prêt</a></div>
+</section>
+
+<section class="ecran" id="prevenir" data-titre="Prévenir le client" data-etapes="P-3" data-fonctions="F-03">
+  <header class="barre">
+    <a class="retour" href="#velo" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+    <h1>Prévenir Mme Peeters</h1>
+  </header>
+  <div class="contenu">
+    <p class="champ"><label for="texte">Le message</label><textarea id="texte" rows="5">Bonjour, votre vélo est prêt. L'atelier est ouvert jusqu'à 18 h 30. Le montant est de 45 €.</textarea></p>
+    <p class="aide">Il part de ton téléphone, avec ton numéro.</p>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#recu">Envoyer le message</a><a class="bouton discret" href="#atelier">Plus tard</a></div>
+</section>
+
+<section class="ecran" id="recu" data-titre="Ce que reçoit la cliente" data-qui="la cliente" data-etapes="P-3" data-fonctions="F-03" data-fin>
+  <header class="barre"><h1>Atelier du Pont</h1></header>
+  <div class="fil">
+    <time>Aujourd'hui, 16 h 12</time>
+    <p class="bulle">Bonjour, votre vélo est prêt. L'atelier est ouvert jusqu'à 18 h 30. Le montant est de 45 €.</p>
+    <p class="bulle moi">Merci, je passe à 18 h !</p>
+  </div>
+</section>
+
+<section class="ecran" id="premier-jour" data-titre="Le premier jour, rien n'est noté" data-etapes="P-1" data-fonctions="F-01">
+  <header class="barre"><h1>À l'atelier</h1></header>
+  <div class="contenu">
+    <div class="vide">
+      <h2>Aucun vélo pour l'instant</h2>
+      <p>Note ceux qui sont déjà là : quinze secondes chacun.</p>
+      <a class="bouton" href="#noter">Noter le premier</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panier Juste</title>
+<!--
+  Une maquette cliquable : rien ne s'enregistre et toutes les données sont inventées.
+  Chaque écran est une <section class="ecran">, chaque geste un lien vers l'écran suivant.
+  Ce fichier s'ouvre dans un navigateur, sans connexion. Ajoute #planche à son adresse pour voir tous les écrans.
+-->
+<style>
+/* 1. Charte : ce qui change d'un projet à l'autre */
+:root {
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --encre: #111512;
+  --encre-douce: #444b47;
+  --trait: #c4c9c2;
+  --trait-champ: #7d8580;
+  --accent: #245a4c;
+  --sur-accent: #ffffff;
+  --accent-doux: #e3eeea;
+  --alerte: #9b2c12;
+  --alerte-douce: #fae9e3;
+  --attente: #6f4e00;
+  --attente-douce: #faefd4;
+  --ok: #205f39;
+  --ok-doux: #e3f1e7;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titre: var(--police);
+  --rayon: 10px;
+  --mention: "Maquette · données inventées";
+}
+
+/* 2. Socle */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.45 var(--police); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--police-titre); line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 22px; }
+h3 { font-size: 16px; }
+a { color: var(--accent); }
+small, .aide { font-size: 14px; color: var(--encre-douce); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .retour .icone { transform: scaleX(-1); }
+
+/* 3. Un seul écran à la fois : celui de l'adresse, sinon celui du départ. Rien de cela ne demande de script. */
+.ecran { display: none; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--fond); }
+.ecran:target { display: flex; }
+body:not(:has(.ecran:target)) .ecran[data-depart] { display: flex; }
+.ecran::after { content: var(--mention); padding: 10px 16px; text-align: center; font-size: 12px; color: var(--encre-douce); }
+.outils { display: none; }
+
+/* 4. Composants */
+.barre { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 4px 16px; background: var(--surface); border-bottom: 1px solid var(--trait); }
+.barre h1 { flex: 1; min-width: 0; font-size: 18px; }
+.barre a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--encre); }
+.barre .retour { margin-inline-start: -12px; }
+.barre a:last-child:not(.retour) { margin-inline-end: -12px; }
+
+.contenu { flex: 1 0 auto; display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+
+.bilan { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.bilan strong { display: block; font: 700 30px/1.15 var(--police-titre); font-variant-numeric: tabular-nums; }
+
+.liste { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); overflow: clip; }
+.liste > * + * { border-top: 1px solid var(--trait); }
+.ligne { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; color: inherit; text-decoration: none; }
+.ligne .texte { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ligne .texte strong, .ligne .texte small { display: block; }
+.ligne .valeur { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+a.ligne::after { content: "›"; font-size: 22px; line-height: 1; color: var(--encre-douce); }
+.case { flex: none; width: 30px; height: 30px; border: 2.5px solid var(--accent); border-radius: 7px; background: var(--surface); }
+.case.cochee { background: var(--accent); color: var(--sur-accent); }
+.case .icone { display: block; width: 100%; height: 100%; }
+a.ligne:has(.case)::after { content: none; }
+
+.bouton { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 20px; border: 0; border-radius: var(--rayon); background: var(--accent); color: var(--sur-accent); font: 600 17px/1.25 var(--police); text-align: center; text-decoration: none; }
+.bouton.secondaire { background: var(--surface); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--trait-champ); }
+.bouton.discret { background: none; color: var(--accent); }
+.bouton.danger { background: var(--alerte); color: #ffffff; }
+.bouton.petit { display: inline-flex; min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.action-bas { position: sticky; bottom: 0; z-index: 1; display: grid; gap: 8px; margin-top: auto; padding: 12px 16px; background: var(--fond); border-top: 1px solid var(--trait); }
+
+.champ { display: grid; gap: 6px; }
+.champ label, .choix legend { font-size: 15px; font-weight: 600; }
+.champ input, .champ select, .champ textarea { width: 100%; min-height: 50px; padding: 10px 12px; font: inherit; font-size: 17px; color: inherit; background: var(--surface); border: 1.5px solid var(--trait-champ); border-radius: var(--rayon); }
+.champ ::placeholder { color: var(--encre-douce); opacity: 1; }
+.champ .erreur { font-size: 14px; font-weight: 600; color: var(--alerte); }
+.champ [aria-invalid="true"] { border: 2px solid var(--alerte); }
+
+.choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
+.choix legend { padding: 0 0 6px; }
+.choix label { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 14px; background: var(--surface); border: 1.5px solid var(--trait-champ); border-radius: var(--rayon); }
+.choix input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.choix label:has(:checked) { border-color: var(--accent); background: var(--accent-doux); font-weight: 600; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--accent-doux); color: var(--accent); }
+.badge.alerte, .message.alerte { background: var(--alerte-douce); color: var(--alerte); }
+.badge.attente, .message.attente { background: var(--attente-douce); color: var(--attente); }
+.badge.ok, .message.ok { background: var(--ok-doux); color: var(--ok); }
+.message { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--rayon); background: var(--accent-doux); }
+.message > a { flex: none; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin: -10px 0 -10px auto; color: inherit; font-weight: 600; }
+.vide { flex: 1 0 auto; display: grid; align-content: start; justify-items: center; gap: 12px; padding: 40px 16px; text-align: center; }
+
+.onglets { position: sticky; bottom: 0; z-index: 1; display: flex; margin-top: auto; background: var(--surface); border-top: 1px solid var(--trait); }
+.onglets a { flex: 1; display: grid; place-content: center; justify-items: center; gap: 2px; min-height: 58px; font-size: 13px; color: var(--encre-douce); text-decoration: none; }
+.onglets a[aria-current] { color: var(--accent); font-weight: 600; }
+.action-bas:has(+ .onglets) { bottom: 59px; }
+
+/* Ce que l'autre personne reçoit : une conversation, ou un courriel */
+.fil { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.fil time { align-self: center; font-size: 13px; color: var(--encre-douce); }
+.bulle { align-self: flex-start; max-width: 86%; min-height: 44px; padding: 10px 14px; border-radius: 16px; border-end-start-radius: 4px; background: var(--surface); border: 1px solid var(--trait); overflow-wrap: anywhere; }
+.bulle.moi { align-self: flex-end; border-radius: 16px; border-end-end-radius: 4px; background: var(--accent-doux); border-color: transparent; }
+a.bulle { color: inherit; text-decoration: none; }
+a.bulle u { color: var(--accent); }
+.courriel { flex: 1 0 auto; display: grid; align-content: start; gap: 14px; padding: 16px; background: var(--surface); }
+.courriel dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding-bottom: 12px; border-bottom: 1px solid var(--trait); font-size: 14px; }
+.courriel dt { color: var(--encre-douce); }
+
+/* Un écran d'ordinateur : data-appareil="ordinateur" */
+.page { flex: 1; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.menu { display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; background: var(--surface); border-inline-end: 1px solid var(--trait); }
+.menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: var(--rayon); color: var(--encre); text-decoration: none; }
+.menu a[aria-current] { background: var(--accent-doux); color: var(--accent); font-weight: 600; }
+.tableau { width: 100%; border-collapse: collapse; background: var(--surface); }
+.tableau th { font-size: 14px; color: var(--encre-douce); }
+.tableau th, .tableau td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--trait); }
+.tableau .nombre { text-align: end; font-variant-numeric: tabular-nums; }
+
+/* 5. Sur un ordinateur, l'écran s'affiche dans un cadre de téléphone, et #planche les montre tous */
+@media (min-width: 700px) {
+  body { background: #d9dcd8; }
+  .ecran { width: 390px; min-height: 780px; margin: 32px auto; scroll-margin-top: 32px; border-radius: 26px; box-shadow: 0 0 0 8px #1f2421; overflow: clip; }
+  .ecran[data-appareil="ordinateur"] { width: min(1200px, 100% - 48px); min-height: 680px; border-radius: 10px; box-shadow: 0 0 0 1px #1f2421; }
+  .outils { position: fixed; inset-inline-end: 20px; bottom: 16px; display: block; }
+  .outils a { display: inline-block; padding: 10px 14px; font-size: 14px; color: #1f2421; }
+}
+#planche:target { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 28px 44px; padding: 28px 16px 72px; }
+#planche:target .ecran { display: flex; margin: 0; }
+#planche:target .ecran::before { content: attr(data-titre); padding: 10px 16px; background: #1f2421; color: #ffffff; font-size: 14px; font-weight: 600; }
+</style>
+<style>
+/* 6. Propre à ce projet : lu dehors, en plein soleil, les mains sales */
+.grand .nombre { font-size: 52px; line-height: 1.1; font-weight: 800; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-telephone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-personne" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<main id="planche" data-hors-ecran="P-5">
+<section class="ecran" id="semaine" data-titre="Mercredi soir" data-depart data-etapes="P-2" data-fonctions="F-01">
+<header class="barre"><h1>Mercredi 6 janvier</h1></header><div class="contenu">
+<div class="grand"><p>Demain, jeudi, préparez</p><p class="nombre">43 paniers</p><p><small>48 abonnés, 5 absents</small></p></div>
+<h3>Ils ne prennent pas leur panier demain</h3><ul class="liste"><li><div class="ligne"><span class="texte"><strong>Famille Guilbaud</strong><small>A prévenu par le lien, lundi</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Claire Hervouet</strong><small>A prévenu par le lien, mardi</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Marc Brosseau</strong><small>Noté par vous, au marché</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Les Tessier</strong><small>A prévenu par le lien, mercredi à 8 h 10</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Sophie Lebreton</strong><small>Noté par vous, reçu par courriel</small></span></div></li></ul>
+<ul class="liste"><li><a class="ligne" href="#pas-encore"><span class="texte"><strong>Samedi : 34 paniers</strong><small>37 abonnés, 3 absents pour l’instant</small></span></a></li></ul>
+</div><div class="action-bas"><a class="bouton" href="#noter"><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Noter une absence</a></div><nav class="onglets"><a href="#semaine" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>À préparer</a><a href="#pas-encore"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg>Retraits</a></nav>
+</section>
+<section class="ecran" id="noter" data-titre="Qui sera absent ?" data-etapes="P-1" data-fonctions="F-03">
+<header class="barre"><a class="retour" href="#semaine" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a><h1>Qui ne vient pas ?</h1></header><div class="contenu"><p class="champ"><label for="q">Chercher un abonné</label><input id="q" placeholder="Nom"></p><ul class="liste"><li><a class="ligne" href="#pas-encore"><span class="texte"><strong>Alain Moreau</strong></span></a></li><li><a class="ligne" href="#pas-encore"><span class="texte"><strong>Famille Padiou</strong></span></a></li><li><a class="ligne" href="#absence"><span class="texte"><strong>Nadia Rondeau</strong></span></a></li><li><a class="ligne" href="#pas-encore"><span class="texte"><strong>Paul Sorin</strong></span></a></li></ul><p><small>Et 81 autres</small></p></div>
+</section>
+<section class="ecran" id="absence" data-titre="Noter l’absence" data-etapes="P-1" data-fonctions="F-03">
+<header class="barre"><a class="retour" href="#noter" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a><h1>Nadia Rondeau</h1></header><div class="contenu"><fieldset class="choix"><legend>Quel panier ne prend-elle pas ?</legend><label><input type="radio" name="s" checked> Demain, jeudi 7</label><label><input type="radio" name="s"> Jeudi 14</label></fieldset></div>
+<div class="action-bas"><a class="bouton" href="#semaine-notee">Noter son absence</a></div>
+</section>
+<section class="ecran" id="semaine-notee" data-titre="Absence notée" data-etapes="P-2" data-fonctions="F-01 F-03">
+<header class="barre"><h1>Mercredi 6 janvier</h1></header><div class="contenu"><p class="message ok"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg><span>Noté : Nadia Rondeau ne vient pas demain.</span><a href="#semaine">Annuler</a></p>
+<div class="grand"><p>Demain, jeudi, préparez</p><p class="nombre">42 paniers</p><p><small>48 abonnés, 6 absents</small></p></div>
+<h3>Ils ne prennent pas leur panier demain</h3><ul class="liste"><li><div class="ligne"><span class="texte"><strong>Nadia Rondeau</strong><small>Noté par vous, à l’instant</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Famille Guilbaud</strong><small>A prévenu par le lien, lundi</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Claire Hervouet</strong><small>A prévenu par le lien, mardi</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Marc Brosseau</strong><small>Noté par vous, au marché</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Les Tessier</strong><small>A prévenu par le lien, mercredi à 8 h 10</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Sophie Lebreton</strong><small>Noté par vous, reçu par courriel</small></span></div></li></ul>
+<ul class="liste"><li><a class="ligne" href="#pas-encore"><span class="texte"><strong>Samedi : 34 paniers</strong><small>37 abonnés, 3 absents pour l’instant</small></span></a></li></ul>
+</div><div class="action-bas"><a class="bouton" href="#noter"><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Noter une absence</a></div><nav class="onglets"><a href="#semaine" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>À préparer</a><a href="#pas-encore"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg>Retraits</a></nav>
+</section>
+<section class="ecran" id="retrait" data-titre="Au point de retrait" data-etapes="P-3" data-fonctions="F-04" data-tache="T-3">
+<header class="barre"><h1>Retrait du samedi 9</h1></header><div class="contenu"><div class="grand"><p class="nombre">Reste 2</p><p><small>32 paniers retirés sur 34</small></p></div>
+<h3>Pas encore venus</h3><ul class="liste"><li><a class="ligne" href="#retrait-coche"><span class="case"></span><span class="texte"><strong>Famille Caillaud-Deniaud de la Bretonnière</strong><small>Toucher quand le panier part</small></span></a></li><li><a class="ligne" href="#pas-encore"><span class="case"></span><span class="texte"><strong>Julien Pasquier</strong><small>Toucher quand le panier part</small></span></a></li></ul>
+<h3>Absents prévus : 3</h3><ul class="liste"><li><div class="ligne"><span class="texte"><strong>Hélène Praud</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Famille Chauvet</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Inès Benali</strong><small>Pas de panier à préparer</small></span></div></li></ul></div><nav class="onglets"><a href="#semaine"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>À préparer</a><a href="#retrait" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg>Retraits</a></nav>
+</section>
+<section class="ecran" id="retrait-coche" data-titre="Panier coché" data-etapes="P-3" data-fonctions="F-04" >
+<header class="barre"><h1>Retrait du samedi 9</h1></header><div class="contenu"><p class="message ok"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg><span>Coché : Famille Caillaud-Deniaud de la Bretonnière</span><a href="#retrait">Annuler</a></p><div class="grand"><p class="nombre">Reste 1</p><p><small>33 paniers retirés sur 34</small></p></div>
+<h3>Pas encore venus</h3><ul class="liste"><li><a class="ligne" href="#pas-encore"><span class="case"></span><span class="texte"><strong>Julien Pasquier</strong><small>N’a pas prévenu · toucher s’il passe</small></span></a></li></ul>
+<h3>Absents prévus : 3</h3><ul class="liste"><li><div class="ligne"><span class="texte"><strong>Hélène Praud</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Famille Chauvet</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Inès Benali</strong><small>Pas de panier à préparer</small></span></div></li></ul></div><div class="action-bas"><a class="bouton" href="#oubli">Prévenir Julien Pasquier</a></div><nav class="onglets"><a href="#semaine"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>À préparer</a><a href="#retrait" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg>Retraits</a></nav>
+</section>
+<section class="ecran" id="retrait-ecrit" data-titre="SMS envoyé" data-etapes="P-3" data-fonctions="F-04" >
+<header class="barre"><h1>Retrait du samedi 9</h1></header><div class="contenu"><p class="message ok"><span>SMS envoyé à Julien Pasquier.</span></p><div class="grand"><p class="nombre">Reste 1</p><p><small>33 paniers retirés sur 34</small></p></div>
+<h3>Pas encore venus</h3><ul class="liste"><li><a class="ligne" href="#pas-encore"><span class="case"></span><span class="texte"><strong>Julien Pasquier</strong><small>SMS envoyé · toucher s’il passe</small></span></a></li></ul>
+<h3>Absents prévus : 3</h3><ul class="liste"><li><div class="ligne"><span class="texte"><strong>Hélène Praud</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Famille Chauvet</strong><small>Pas de panier à préparer</small></span></div></li><li><div class="ligne"><span class="texte"><strong>Inès Benali</strong><small>Pas de panier à préparer</small></span></div></li></ul></div><nav class="onglets"><a href="#semaine"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>À préparer</a><a href="#retrait" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg>Retraits</a></nav>
+</section>
+<section class="ecran" id="oubli" data-titre="SMS tout prêt" data-etapes="P-4" data-fonctions="F-05">
+<header class="barre"><a class="retour" href="#retrait-coche" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a><h1>Prévenir Julien Pasquier</h1></header><div class="contenu"><p>Ce SMS partira de votre téléphone, quand vous l’enverrez.</p><p class="bulle">Bonjour Julien, votre panier vous attend encore à la Ferme du Pré Clair. Répondez à ce SMS pour convenir d’une heure.</p><p><small>06 •• •• •• 41</small></p></div>
+<div class="action-bas"><a class="bouton" href="#sms-ouvert">Ouvrir dans mes SMS</a><a class="bouton discret" href="#retrait-coche">Ne pas écrire</a></div>
+</section>
+<section class="ecran" id="sms-ouvert" data-titre="Dans vos SMS" data-etapes="P-4" data-fonctions="F-05" data-fin>
+<header class="barre"><a class="retour" href="#oubli" aria-label="Retour"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a><h1>Julien Pasquier</h1></header><div class="fil"><time>Brouillon, pas encore envoyé</time><p class="bulle moi">Bonjour Julien, votre panier vous attend encore à la Ferme du Pré Clair. Répondez à ce SMS pour convenir d’une heure.</p></div><div class="action-bas"><a class="bouton" href="#retrait-ecrit">Envoyer</a><a class="bouton secondaire" href="#retrait-coche">Revenir sans envoyer</a></div>
+</section>
+<section class="ecran" id="sms-abonne" data-titre="SMS reçu par l’abonnée" data-qui="l’abonnée" data-tache="T-4" data-etapes="P-1" data-fonctions="F-02">
+<header class="barre"><h1>Ferme du Pré Clair</h1></header><div class="fil"><time>Lundi, 18 h 00</time><a class="bulle" href="#ma-semaine">Ferme du Pré Clair : votre panier est prévu jeudi. Vous ne le prenez pas ? Dites-le avant mercredi 18 h : <u>panier.example/k7</u></a></div>
+</section>
+<section class="ecran" id="ma-semaine" data-titre="Page de l’abonnée" data-qui="l’abonnée" data-etapes="P-1" data-fonctions="F-02">
+<header class="barre"><h1>Ferme du Pré Clair</h1></header><div class="contenu"><h2>Bonjour Nadia</h2><p>Votre panier vous attend jeudi 7 janvier.</p></div><div class="action-bas"><a class="bouton" href="#cest-note">Pas de panier cette semaine</a></div>
+</section>
+<section class="ecran" id="cest-note" data-titre="Absence enregistrée" data-qui="l’abonnée" data-etapes="P-1" data-fonctions="F-02" data-fin>
+<header class="barre"><h1>Ferme du Pré Clair</h1></header><div class="contenu"><p class="message ok"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg><span>C’est noté : pas de panier pour vous jeudi 7 janvier.</span></p><p>La ferme le voit. Vous n’avez rien d’autre à faire.</p></div><div class="action-bas"><a class="bouton secondaire" href="#ma-semaine">Annuler, je viens</a></div>
+</section>
+<section class="ecran" id="pas-encore" data-titre="Pas encore dessiné" >
+<div class="vide"><h2>Pas encore dessiné</h2><p>Que pensiez-vous trouver ici ?</p><a class="bouton secondaire" href="#semaine">Revenir</a></div>
+</section>
+</main>
+
+<p class="outils"><a href="#planche">Tous les écrans</a><a href="#">Revenir au début</a></p>
+
+<script>
+// Un navigateur trop ancien pour :has() n'afficherait rien au départ. Écrit à l'ancienne, pour lui.
+(function () {
+  var depart = document.querySelector('.ecran[data-depart]');
+  var moderne = window.CSS && CSS.supports && CSS.supports('selector(:has(a))');
+  if (depart && !moderne && !document.querySelector(':target')) location.replace('#' + depart.id);
+})();
+</script>
+<script>
+// Du confort seulement : sans ce script, la maquette marche quand même.
+(() => {
+  // En français, « 45 € », « 18 h 30 » et le mot avant un deux-points ne se coupent pas en fin de ligne.
+  const textes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (textes.nextNode()) {
+    const noeud = textes.currentNode, parent = noeud.parentElement;
+    if (!/^fr/.test(parent.closest('[lang]')?.lang) || parent.closest('script, style, textarea')) continue;
+    noeud.data = noeud.data
+      .replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+      .replace(/(\d) (?=\d{3}(?!\d)|(?:€|%|h|min|km|kg|m²|MAD|DH|CHF|F)(?![\p{L}\d]))/gu, '$1\u00a0')
+      .replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0');
+  }
+
+  // Ce qu'on tape dans un champ data-garde="montant" s'affiche partout où il y a data-montre="montant".
+  document.addEventListener('input', ({ target }) => {
+    if (!target.dataset.garde) return;
+    document.querySelectorAll(`[data-montre="${target.dataset.garde}"]`).forEach((place) => {
+      place.dataset.defaut ??= place.textContent;
+      place.textContent = target.value.trim() || place.dataset.defaut;
+    });
+  });
+
+  // La touche Entrée du clavier vaut le bouton principal de l'écran.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.matches('input')) return;
+    e.preventDefault();
+    e.target.closest('.ecran')?.querySelector('a.bouton:not(.secondaire, .discret)')?.click();
+  });
+})();
+</script>
+</body>
+</html>

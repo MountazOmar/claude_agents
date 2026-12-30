@@ -1,0 +1,71 @@
+<section class="ecran" id="longue" data-titre="Une longue liste, avec des onglets" data-etapes="P-1 P-2 P-3" data-fonctions="F-01 F-02" data-depart>
+  <header class="barre"><h1>Tous les vélos de l'atelier et ceux qui attendent une pièce</h1><a href="#ordinateur" aria-label="Menu"><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></a></header>
+  <div class="contenu">
+    <p class="message attente"><svg class="icone" aria-hidden="true"><use href="#i-horloge"/></svg><span>Deux pièces arrivent demain matin, et une troisième vendredi.</span><a href="#courriel">Annuler</a></p>
+    <p class="message alerte"><svg class="icone" aria-hidden="true"><use href="#i-alerte"/></svg><span>Un vélo attend son propriétaire depuis onze jours.</span></p>
+    <ul class="liste">
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Vélo cargo électrique bleu nuit, Mme Vandenbroucke-Verstraeten</strong><small>Batterie, feux et garde-boue arrière à remplacer</small></span><span class="valeur">1 245,50 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Gazelle bleu</strong><small>Freins</small></span><span class="badge ok">Prêt</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Koga gris</strong><small>Chaîne</small></span><span class="badge attente">Pièce</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="case"></span><span class="texte"><strong>Peugeot</strong><small>Toucher quand il repart</small></span></a></li>
+      <li><div class="ligne"><span class="case cochee"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span><span class="texte"><strong>Décathlon</strong><small>Reparti à 10 h</small></span></div></li>
+      <li><div class="ligne"><span class="texte"><strong>Tandem</strong><small>Pédalier</small></span><span class="badge">En cours</span></div></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Batavus noir</strong><small>Selle</small></span><span class="valeur">18 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Trek rouge</strong><small>Révision</small></span><span class="valeur">60 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Oxford vert</strong><small>Éclairage</small></span><span class="valeur">35 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Norta blanc</strong><small>Dérailleur</small></span><span class="valeur">72 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Brompton</strong><small>Pneu arrière</small></span><span class="valeur">29 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>Specialized</strong><small>Fourche</small></span><span class="valeur">210 €</span></a></li>
+    </ul>
+    <p class="aide">Et 14 autres.</p>
+    <a class="bouton danger" href="#courriel">Retirer ce vélo</a>
+  </div>
+  <div class="action-bas"><a class="bouton" href="#courriel">Noter un vélo</a></div>
+  <nav class="onglets" aria-label="Rubriques">
+    <a href="#longue" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-document"/></svg>Vélos</a>
+    <a href="#courriel"><svg class="icone" aria-hidden="true"><use href="#i-message"/></svg>Messages</a>
+    <a href="#ordinateur"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Semaine</a>
+    <a href="#arabe"><svg class="icone" aria-hidden="true"><use href="#i-personne"/></svg>Compte</a>
+  </nav>
+</section>
+
+<section class="ecran" id="courriel" data-titre="Le courriel reçu" data-qui="le client">
+  <article class="courriel">
+    <dl><dt>De</dt><dd>Atelier du Pont</dd><dt>Objet</dt><dd>Votre vélo est prêt</dd></dl>
+    <h2>Votre vélo est prêt</h2>
+    <p>Bonjour, vous pouvez le reprendre jusqu'à 18 h 30. Le montant est de 45 €.</p>
+    <a class="bouton" href="#arabe">Choisir une heure</a>
+    <p>Un empêchement ? <a href="#arabe">Dites-le-nous</a>, nous le gardons.</p>
+  </article>
+</section>
+
+<section class="ecran" id="arabe" lang="ar" dir="rtl" data-titre="Un écran en arabe" data-qui="le client">
+  <header class="barre"><a class="retour" href="#courriel" aria-label="رجوع"><svg class="icone" aria-hidden="true"><use href="#i-retour"/></svg></a><h1>الدراجة جاهزة</h1></header>
+  <div class="contenu">
+    <ul class="liste">
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>دراجة زرقاء</strong><small>الفرامل والسلسلة</small></span><span class="valeur">45 €</span></a></li>
+      <li><a class="ligne" href="#courriel"><span class="texte"><strong>دراجة سوداء</strong><small>العجلة الأمامية</small></span><span class="badge ok">جاهزة</span></a></li>
+    </ul>
+    <p class="champ"><label for="nom-ar">الاسم</label><input id="nom-ar" placeholder="اكتب الاسم"></p>
+  </div>
+  <div class="fil"><time>16:12</time><p class="bulle">مرحبا، دراجتك جاهزة.</p><p class="bulle moi">شكرا</p><a class="bulle" href="#courriel">الموعد: <u>atelier.example/k3</u></a></div>
+  <div class="action-bas"><a class="bouton" href="#courriel">تأكيد</a></div>
+</section>
+
+<section class="ecran" id="ordinateur" data-titre="La semaine, sur un ordinateur" data-appareil="ordinateur" data-fin>
+  <header class="barre"><h1>Atelier du Pont</h1><a href="#longue" aria-label="Chercher"><svg class="icone" aria-hidden="true"><use href="#i-recherche"/></svg></a></header>
+  <div class="page">
+    <nav class="menu" aria-label="Rubriques"><a href="#ordinateur" aria-current="page">La semaine</a><a href="#longue">Les vélos</a><a href="#courriel">Les messages</a></nav>
+    <div class="contenu">
+      <h2>Semaine du 7 au 11 septembre</h2>
+      <table class="tableau">
+        <thead><tr><th>Vélo</th><th>Travail</th><th>À rendre</th><th class="nombre">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>Gazelle bleu, Mme Peeters</td><td>Freins et chaîne</td><td><span class="badge alerte">Ce soir</span></td><td class="nombre">45,00 €</td></tr>
+          <tr><td>Cargo Babboe, Joris</td><td>Roue avant voilée</td><td>Mardi</td><td class="nombre">1 245,50 €</td></tr>
+        </tbody>
+      </table>
+      <p><a class="bouton petit" href="#longue">Noter un vélo</a></p>
+    </div>
+  </div>
+</section>
