@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.12 · 30/12/2026 · Socle v0.6.2 ; vague business v0.10.0 : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.13 · 30/12/2026 · Socle v0.7.0 ; vague business v0.10.1, complète : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille ; vague produit v0.1.0, commencée : contenu de la première version. Le tout est testé sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,13 +22,13 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.2) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.10.0) |
-| 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
-| 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
-| 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.7.0) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.10.1) |
+| 2 | `produit` | Décider quoi construire et le concevoir : première version, maquettes, tests avec des utilisateurs, spécifications, feuille de route | En cours (v0.1.0) |
+| 3 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
+| 4 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 
-L'ordre de construction n'est pas l'ordre d'utilisation dans un projet. Dans un projet, on passe en général du business au produit, puis à la technique, et le pilotage accompagne l'ensemble. Les vagues échangent donc par des fichiers du projet, dans des formats fixés par le socle (§ 6), pour que chaque nouvelle vague se branche sur les précédentes.
+Dans un projet, on suit en général le même ordre : du business au produit, puis à la technique, et le pilotage accompagne l'ensemble. Les vagues échangent par des fichiers du projet, dans des formats fixés par le socle (§ 6), pour que chaque nouvelle vague se branche sur les précédentes.
 
 ## 3. Comment la base atteint les projets
 
@@ -67,7 +67,7 @@ Mécanisme vérifié dans Claude Code 2.1.346 :
 ```
 agent_team/
 ├── .claude-plugin/
-│   └── marketplace.json            # catalogue : socle, puis business, tech, pilotage, produit
+│   └── marketplace.json            # catalogue : socle, puis business, produit, tech, pilotage
 ├── .claude/settings.json           # mode développement : plugins chargés depuis le disque
 ├── plugins/
 │   ├── socle/
@@ -83,54 +83,62 @@ agent_team/
 │   │   │   ├── nouveau-projet/     # crée ou équipe un projet : scripts/init_projet.py
 │   │   │   └── verifier-projet/    # contrôle hypothèses, sources et citations : scripts/verifier_projet.py
 │   │   └── templates/projet/       # modèle d'un projet SaaS (§ 5)
-│   └── business/
+│   ├── business/
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── hooks/                  # recalculer.py : prévisionnel et livrables périmés, chiffres sans origine
+│   │   ├── agents/
+│   │   │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une carte des opportunités, une idée, un relevé de veille
+│   │   │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
+│   │   │   ├── modelisateur-financier.md  # structure du modèle, entrées estimées, calcul, synthèse
+│   │   │   ├── strategiste-gtm.md  # client de départ, positionnement, prix, canaux, plan sur 90 jours
+│   │   │   ├── conseiller-financement.md  # ce qui manque, comment le réduire, où le trouver
+│   │   │   ├── redacteur.md        # business plan et pitch deck, sans rien inventer
+│   │   │   └── avocat-du-diable.md # attaque un document, avec preuves, sans le modifier
+│   │   └── skills/
+│   │       ├── evaluer-idees/      # avant le projet : carte des opportunités d'un domaine, puis comparaison d'idées
+│   │       │   ├── SKILL.md
+│   │       │   ├── references/     # carte (demande, offre), fiche d'une idée, grille, repères de vente sourcés
+│   │       │   └── scripts/        # cartographier.py : manque et verdict de chaque problème ; comparer_idees.py : revenu et classement
+│   │       ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
+│   │       ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
+│   │       │   ├── SKILL.md
+│   │       │   ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
+│   │       │   └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
+│   │       ├── decouverte-client/  # kit d'entretiens, puis analyse des entretiens et mise à jour des hypothèses
+│   │       │   ├── SKILL.md
+│   │       │   └── references/     # méthode The Mom Test, formats du kit et de l'analyse
+│   │       ├── modele-financier/   # lance le modélisateur, relit le calcul et la synthèse
+│   │       │   ├── SKILL.md
+│   │       │   ├── references/     # méthode du modèle, format de la synthèse
+│   │       │   └── scripts/modele_financier.py  # calcule le prévisionnel, les scénarios et la sensibilité
+│   │       ├── gtm/                # lance le stratège, relit la cohérence avec le temps et le modèle
+│   │       │   ├── SKILL.md
+│   │       │   └── references/     # méthode : client de départ, positionnement, prix, canaux, plan, formats
+│   │       ├── financement/        # lance le conseiller, refait ses calculs, consolide ses sources
+│   │       │   ├── SKILL.md
+│   │       │   └── references/     # méthode : besoin, coussin, sources d'argent, plan, dilution, format
+│   │       ├── business-plan/      # rédaction, contrôle, revue, correction
+│   │       │   ├── SKILL.md
+│   │       │   ├── references/     # méthode : lecteur, scénario de référence, gabarits, formats
+│   │       │   └── scripts/assembler.py  # remplit les gabarits avec les chiffres du projet
+│   │       ├── challenge/          # revue critique de n'importe quel document business
+│   │       │   ├── SKILL.md
+│   │       │   └── references/     # méthode : cinq passes, gravité, format du rapport
+│   │       └── veille/             # revérifie sur le web les faits qui décident
+│   └── produit/
 │       ├── .claude-plugin/plugin.json
-│       ├── hooks/                  # recalculer.py : prévisionnel et livrables périmés, chiffres sans origine
-│       ├── agents/
-│       │   ├── analyste-marche.md  # recherche web sourcée : un volet d'étude, une carte des opportunités, une idée, un relevé de veille
-│       │   ├── chercheur-client.md # trouve où recruter les personnes à interroger, analyse des entretiens
-│       │   ├── modelisateur-financier.md  # structure du modèle, entrées estimées, calcul, synthèse
-│       │   ├── strategiste-gtm.md  # client de départ, positionnement, prix, canaux, plan sur 90 jours
-│       │   ├── conseiller-financement.md  # ce qui manque, comment le réduire, où le trouver
-│       │   ├── redacteur.md        # business plan et pitch deck, sans rien inventer
-│       │   └── avocat-du-diable.md # attaque un document, avec preuves, sans le modifier
 │       └── skills/
-│           ├── evaluer-idees/      # avant le projet : carte des opportunités d'un domaine, puis comparaison d'idées
-│           │   ├── SKILL.md
-│           │   ├── references/     # carte (demande, offre), fiche d'une idée, grille, repères de vente sourcés
-│           │   └── scripts/        # cartographier.py : manque et verdict de chaque problème ; comparer_idees.py : revenu et classement
-│           ├── demarrer/           # cadrage avec le fondateur : contexte, ambition, moyens, confrontation
-│           ├── etude-marche/       # lance trois analystes en parallèle, consolide, synthétise
-│           │   ├── SKILL.md
-│           │   ├── references/     # méthode de chaque volet, formats des volets et de la synthèse
-│           │   └── scripts/reporter_sources.py  # reporte les sources des volets dans le registre
-│           ├── decouverte-client/  # kit d'entretiens, puis analyse des entretiens et mise à jour des hypothèses
-│           │   ├── SKILL.md
-│           │   └── references/     # méthode The Mom Test, formats du kit et de l'analyse
-│           ├── modele-financier/   # lance le modélisateur, relit le calcul et la synthèse
-│           │   ├── SKILL.md
-│           │   ├── references/     # méthode du modèle, format de la synthèse
-│           │   └── scripts/modele_financier.py  # calcule le prévisionnel, les scénarios et la sensibilité
-│           ├── gtm/                # lance le stratège, relit la cohérence avec le temps et le modèle
-│           │   ├── SKILL.md
-│           │   └── references/     # méthode : client de départ, positionnement, prix, canaux, plan, formats
-│           ├── financement/        # lance le conseiller, refait ses calculs, consolide ses sources
-│           │   ├── SKILL.md
-│           │   └── references/     # méthode : besoin, coussin, sources d'argent, plan, dilution, format
-│           ├── business-plan/      # rédaction, contrôle, revue, correction
-│           │   ├── SKILL.md
-│           │   ├── references/     # méthode : lecteur, scénario de référence, gabarits, formats
-│           │   └── scripts/assembler.py  # remplit les gabarits avec les chiffres du projet
-│           └── challenge/          # revue critique de n'importe quel document business
+│           └── premiere-version/   # ce qu'on construit d'abord, ce qu'on laisse, en combien de temps
 │               ├── SKILL.md
-│               └── references/     # méthode : cinq passes, gravité, format du rapport
+│               ├── references/     # méthode : preuves, parcours, coupes, estimation, test, formats
+│               └── scripts/premiere_version.py  # contrôle la liste, calcule les semaines et le verdict
 ├── tests/                          # tests des scripts (pytest, lancé avec uv)
 ├── docs/                           # cartographie, architecture
 ├── CLAUDE.md                       # règles pour faire évoluer la base
 └── README.md
 ```
 
-Chaque skill a son `SKILL.md`, ses scripts éventuels et ses cas de test dans `evals/`, au format de `claude plugin eval`. Les vagues suivantes ajouteront `plugins/tech/`, `plugins/pilotage/` et `plugins/produit/`, chacun avec ses `agents/` et ses `skills/`.
+Chaque skill a son `SKILL.md`, ses scripts éventuels et ses cas de test dans `evals/`, au format de `claude plugin eval`. Les vagues suivantes ajouteront `plugins/tech/` et `plugins/pilotage/`, chacun avec ses `agents/` et ses `skills/`.
 
 Les conventions et le modèle vivent dans le plugin `socle`, pas à la racine du dépôt : un plugin installé ne voit de façon fiable que ses propres fichiers.
 
@@ -149,6 +157,10 @@ La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
 │   ├── sources.md          # registre des sources datées
 │   └── decisions.md        # journal des décisions
 ├── etudes/                 # analyses en Markdown : cadrage.md, puis marché, clients, finance, GTM, financement, revues…
+├── produit/                # vague 2 : source de vérité du produit, créée par /produit:premiere-version
+│   ├── fonctions.yaml      # parcours du client, fonctions avec leur preuve et leur estimation, test
+│   ├── premiere-version.md # ce qu'on construit d'abord, ce qu'on laisse, et pourquoi
+│   └── decisions.md        # journal des décisions sur le produit
 ├── livrables/              # documents finaux, assemblés à partir de livrables/gabarits/
 └── …                       # dossiers des vagues suivantes, définis avec elles
 ```
@@ -173,7 +185,7 @@ Le script ne remplace jamais un fichier existant : dans un projet qui contient d
 2. **Chaque agent lit d'abord `projet.yaml`.** Si le fichier n'existe pas, l'agent s'arrête et propose `/socle:nouveau-projet`.
 3. **Les chemins sont relatifs à la racine du projet.** Aucun chemin absolu dans les agents ni dans les skills.
 4. **Une session ouverte dans un projet n'écrit jamais dans `agent_team`.** On améliore la base depuis une session ouverte dans `agent_team`.
-5. **Les vagues se passent le relais par des fichiers du projet.** Par exemple, `tech` reprend la grille tarifaire décidée par `business` pour coder la facturation, et `produit` reprend la cible et le positionnement.
+5. **Les vagues se passent le relais par des fichiers du projet.** Par exemple, `produit` part des entretiens et du client de départ choisis par `business`. `tech` reprendra ses fonctions, chacune sous un identifiant qui ne change jamais (F-01), et la grille tarifaire pour coder la facturation.
 6. **Les scripts Python déclarent leurs librairies dans leur en-tête** (format standard PEP 723) et s'exécutent avec `uv run`. Il n'y a aucun environnement Python global à maintenir.
 7. **Les conventions communes vivent dans le socle** (`plugins/socle/conventions/projet-saas.md`). Au début de chaque session ouverte dans un projet, un hook du socle les ajoute au contexte, avec la carte d'identité du projet. Les modifier dans la base suffit à les mettre à jour partout.
 8. **Formats** : Markdown par défaut. Sur demande, la suite Google (Sheets, Docs, Slides) de préférence, sinon PDF ou PowerPoint.
@@ -259,7 +271,35 @@ churn_mensuel:
 5. **Tu décides aux points clés** : prix, go ou no-go, financement.
 6. **On itère** : Lean Canvas, puis validation, puis business plan complet. Pas l'inverse.
 
-## 8. Feuille de route
+## 8. Vague 2 : produit
+
+Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à quoi ça ressemble, et comment savoir que c'est bien fait. La [cartographie](00-cartographie-capacites.md) (§ 3) détaille ce que je sais faire pour chacune.
+
+```
+ business/ et etudes/                 produit/                          code
+ entretiens, promesse, temps  ─►  fonctions.yaml = SOURCE DE VÉRITÉ  ─►  vague tech
+                                  parcours P-1… · fonctions F-01…
+                                        │            ▲
+                                        ▼            │
+                                  première version, maquette, tests,
+                                  spécifications, feuille de route
+```
+
+| Commande | Effet | État |
+|---|---|---|
+| `/produit:premiere-version` | Écrit le parcours du client, relie chaque fonction à sa preuve, coupe ce qui attend ou se fait à la main, calcule les semaines face à la limite du fondateur, fixe le test qui décide. Répond aussi à « et si j'ajoutais… ? » : l'idée est notée et chiffrée, la version ne change pas | Disponible |
+| `/produit:prototype` | Une maquette cliquable avec de fausses données, relue par un agent qui ne l'a pas dessinée, et de quoi la tester avec cinq personnes | À construire |
+| `/produit:specifications` | Pour chaque fonction : règles, cas d'erreur, textes, et critères qu'un test peut vérifier | À construire |
+| `/produit:feuille-de-route` | Après le lancement : tri des retours, et ordre de ce qui suit | À construire |
+
+### Principes
+
+1. **Une fonction a une preuve, ou c'est un pari**, et un pari se montre avant de se construire.
+2. **Le temps du fondateur est la limite.** Quand ça ne tient pas, on retire une fonction ; on ne baisse pas l'estimation.
+3. **Rien ne disparaît sans trace.** Une idée écartée garde sa ligne, sa raison et ce qui la ferait revenir.
+4. **Le test est écrit avant le code**, avec des actes et des seuils.
+
+## 9. Feuille de route
 
 | Étape | Contenu | Résultat testable | État |
 |---|---|---|---|
@@ -270,11 +310,14 @@ churn_mensuel:
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | Fait : go-to-market, testé sur le cas d'essai |
 | 5. Business : assemblage | `conseiller-financement`, `redacteur`, `avocat-du-diable`, assemblage des chiffres dans les livrables | Un business plan et un pitch deck relus | Fait : financement, business plan, pitch deck et revue critique, testés sur le cas d'essai |
 | 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille | La vague 1 complète | Fait : choix d'une idée, contrôles automatiques et veille, testés sur le cas d'essai |
-| 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
+| 7. Produit : première version | Cartographie de la vague, `/produit:premiere-version`, dossier `produit/` dans les conventions | Une première version qui tient dans le temps du fondateur | Fait, testé sur le cas d'essai |
+| 8. Produit : maquette | `/produit:prototype`, son relecteur, plan de test et analyse | Une maquette montrée à cinq personnes | À faire |
+| 9. Produit : spécifications, puis feuille de route | `/produit:specifications`, `/produit:feuille-de-route` | Une fonction que la vague technique peut coder et vérifier | À faire |
+| 10 et 11. Vagues 3 et 4 | `tech`, puis `pilotage`. Chacune commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
 Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
 
-## 9. Décisions
+## 10. Décisions
 
 ### Prises le 14/12/2026
 
@@ -330,6 +373,16 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Un accès incertain n'empêche pas une opportunité : il dépend des contacts du fondateur, pas du marché.
 - La carte montre la taille de chaque segment à côté de son verdict : dix grands comptes et cinq mille artisans ne se vendent pas de la même façon.
 - La carte ne demande pas les moyens du fondateur : ils servent à comparer des idées, pas à décrire un marché. Elle remplace la liste de pistes de la première version.
+
+- La vague produit passe avant la vague technique : il faut savoir quoi construire avant de le construire.
+- Le contenu de la première version vit dans `produit/fonctions.yaml`. Un script en tire les tableaux, les semaines et le verdict : une liste écrite par un modèle de langage paraît toujours tenir dans le temps.
+- Le skill travaille dans la session principale, avec le fondateur et sans agent : choisir et couper sont ses décisions.
+- Il faut trois clients engagés pour dire « prête à construire ». C'est une règle de prudence, pas une mesure : avec deux, un seul départ et le test n'apprend plus rien.
+- Sans entretien, le skill ne refuse pas. Il écrit une première version provisoire, faite de paris, avec le verdict « à montrer d'abord ».
+- Les heures se comptent sur le haut de la fourchette, et la limite se fixe avant de compter. Si ça dépasse, le skill coupe ou présente le choix ; il ne repousse jamais la limite lui-même.
+- La preuve et la taille sont deux questions, et le verdict répond aux deux : « à montrer d'abord, et trop grosse ». Avec un seul mot, la taille cachait le manque de clients.
+- « Indispensable » est réservé à ce que le client ne vient pas chercher, comme se connecter ou sauvegarder. Au premier essai, ce mot servait aussi à des étapes du parcours que personne n'avait racontées : ce sont des paris, et le script le refuse.
+- Une fonction livrée porte ses heures réelles. Un dépassement se reporte sur tout ce qui reste ; aller plus vite que prévu ne réduit rien, car une bonne surprise ne se répète pas forcément.
 
 ### Encore ouvertes
 

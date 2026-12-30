@@ -109,4 +109,5 @@ Lance le skill `socle:verifier-projet` et corrige ce qu'il signale. Puis rends c
 - la suite :
   - `/business:etude-marche` si l'étude n'existe pas ;
   - `/business:decouverte-client` pour confronter le problème et le prix à de vrais clients ;
-  - `/business:modele-financier` pour chiffrer le projet mois par mois, une fois le prix et la cible connus.
+  - `/business:modele-financier` pour chiffrer le projet mois par mois, une fois le prix et la cible connus ;
+  - `/produit:premiere-version`, si la vague produit est active, pour choisir quoi construire une fois des clients entendus.

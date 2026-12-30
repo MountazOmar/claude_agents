@@ -1,6 +1,6 @@
 # Conventions des projets SaaS (base agent-team)
 
-Cette session est ouverte dans un projet SaaS outillé par la base commune agent-team. Ces conventions valent pour toutes les vagues : business, tech, pilotage et produit.
+Cette session est ouverte dans un projet SaaS outillé par la base commune agent-team. Ces conventions valent pour toutes les vagues : business, produit, tech et pilotage.
 
 ## Structure du projet
 
@@ -12,6 +12,10 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `sources.md` : registre des sources datées.
   - `decisions.md` : journal des décisions.
 - `etudes/` : analyses en Markdown, rangées par thème (`marche/`, `clients/`, `finance/`, `gtm/`, `financement/`…). Le cadrage du projet, qui confronte l'objectif du fondateur à ses moyens, est dans `etudes/cadrage.md`. La fiche de l'idée d'origine, quand elle vient de `/business:evaluer-idees`, est dans `etudes/fiche-idee.md`, et la carte des opportunités dont elle est tirée, s'il y en a une, dans `etudes/opportunites/`. Les notes d'entretien vont dans `etudes/clients/entretiens/`, un fichier par entretien. Les revues critiques vont dans `etudes/revues/`, un rapport daté par revue. La veille vit dans `etudes/veille/` : la liste des points suivis (`suivi.yaml`), puis un relevé et un rapport datés par passe.
+- `produit/` : source de vérité de la vague produit, créée par `/produit:premiere-version`.
+  - `fonctions.yaml` : le parcours du client, chaque fonction avec sa preuve, son estimation et son tour, et le test qui décide.
+  - `premiere-version.md` : ce qu'on construit d'abord, ce qu'on laisse, et pourquoi.
+  - `decisions.md` : journal des décisions sur le produit.
 - `livrables/` : documents finaux. Ceux qui contiennent des chiffres du projet sont assemblés à partir de leur gabarit, dans `livrables/gabarits/`.
 
 Les vagues suivantes ajouteront leurs dossiers, et leurs formats rejoindront ces conventions.
@@ -30,7 +34,7 @@ C'est un filet, pas une excuse : lance quand même le calcul dès que tu en as b
 2. **Markdown par défaut.** Un format bureautique seulement sur demande explicite : la suite Google (Sheets, Docs, Slides) de préférence, sinon PDF ou PowerPoint.
 3. **Aucun chiffre sans origine.** Un chiffre cite une source de `business/sources.md`, ou renvoie à une hypothèse de `business/hypotheses.yaml` avec son statut et sa confiance. Un chiffre retenu de mémoire ou approximé n'a pas sa place dans un livrable.
 4. **Les calculs partent des hypothèses.** Un livrable reprend un chiffre du calcul qui l'a produit au lieu de le retaper, pour que changer une hypothèse mette tout à jour. Après un changement d'hypothèse ou de modèle, relance donc le calcul (`/business:modele-financier`), puis l'assemblage des livrables s'il y en a (`/business:business-plan`).
-5. **Les décisions structurantes sont consignées** dans le journal de leur vague (`business/decisions.md` pour la vague business).
+5. **Les décisions structurantes sont consignées** dans le journal de leur vague : `business/decisions.md` ou `produit/decisions.md`.
 6. **Juridique, fiscal, comptable** : tout point de ce type porte la mention « À faire valider par un professionnel ».
 7. **Actions externes** : un envoi, une publication, une dépense ou une mise en production attend l'accord explicite de l'utilisateur.
 8. **Scripts Python** : dépendances déclarées dans l'en-tête du script (PEP 723), exécution avec `uv run`.
@@ -70,7 +74,22 @@ Un fichier par entretien, nommé par son identifiant (`E-07.md`, ou `E-07-gerant
 
 Un document Markdown où chaque chiffre du projet est un nom entre doubles accolades, que l'assemblage remplace par sa valeur : `{{prix_mensuel}}` pour une hypothèse, `{{gtm.clients_fin}}` pour un indicateur d'un scénario, `{{ceil(revenu_mensuel_vise / prix_mensuel)}}` pour un calcul. Un chiffre repris d'une étude indique son fichier dans un commentaire : `<!-- origine : etudes/cadrage.md -->`. Une ligne `<!-- longueur : 2500 -->` fixe le nombre de mots à ne pas dépasser, hors annexes ; l'assemblage signale un document trop long. On modifie le gabarit, jamais le document assemblé dans `livrables/`.
 
-### Une décision dans `business/decisions.md`
+### Une fonction dans `produit/fonctions.yaml`
+
+```yaml
+fonctions:
+  F-01:
+    nom: "Noter un vélo en quinze secondes, sur un téléphone"
+    quand: v1             # v1 | a-la-main | plus-tard | jamais
+    etapes: [P-1]         # étapes du parcours qu'elle fait passer
+    preuve: [E-01, E-02]  # entretiens et sources, ou « pari », ou « indispensable »
+    raison: "sans elle, il n'y a rien à suivre"
+    heures: [5, 10]       # heures du fondateur, de la plus basse à la plus haute
+```
+
+Une fonction (F-01) et une étape du parcours (P-1) gardent leur identifiant pour toujours, même abandonnées. Une spécification, une tâche ou un test les cite ainsi. L'ordre des fonctions `v1` est l'ordre de construction. Une fonction livrée reçoit en plus `heures_reelles`.
+
+### Une décision dans `business/decisions.md` ou `produit/decisions.md`
 
 La plus récente en haut :
 

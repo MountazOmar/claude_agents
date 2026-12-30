@@ -128,6 +128,14 @@ def test_une_source_citee_absente_du_registre_est_une_erreur(projet):
     assert "S-999 est citée mais absente de business/sources.md" in r.stdout
 
 
+def test_les_preuves_citees_dans_produit_sont_controlees(projet):
+    ecrire(projet, {"produit/premiere-version.md": "Demandée par E-07, prix relevé [S-998].\n"})
+    r = verifier(projet)
+    assert r.returncode == 1
+    assert "produit/premiere-version.md:1 · S-998 est citée mais absente de business/sources.md" in r.stdout
+    assert "produit/premiere-version.md:1 · l'entretien E-07 est cité" in r.stdout
+
+
 def test_une_source_du_tableau_d_une_etude_doit_etre_reportee_au_registre(projet):
     ligne = "| S-150 | Rapport sectoriel | https://exemple.org/rapport | 2025 | 2026-12-01 | moyenne | tendances |\n"
     ecrire(projet, {"etudes/marche/synthese.md": SYNTHESE + ligne})
@@ -201,7 +209,7 @@ def test_les_defauts_mineurs_sont_des_avertissements(projet):
     assert "S-003 : pas de lien." in r.stdout
     assert "S-003 : date de consultation « hier » inattendue" in r.stdout
     assert "S-003 : fiabilité « correcte » inattendue" in r.stdout
-    assert "1 source citée(s) nulle part (hypothèses, études, livrables) : S-003." in r.stdout
+    assert "1 source citée(s) nulle part (hypothèses, études, produit, livrables) : S-003." in r.stdout
 
 
 def test_un_champ_manquant_dans_projet_yaml_est_une_erreur(projet):

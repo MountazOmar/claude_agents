@@ -1,0 +1,8 @@
+{
+  "name": "produit",
+  "version": "0.1.0",
+  "description": "Vague produit et UX/UI de la base agent-team : première version d'un produit SaaS (parcours du client, fonctions reliées à leur preuve, ce qui attend ou se fait à la main, temps calculé, test qui décide).",
+  "author": {
+    "name": "agent-team"
+  }
+}

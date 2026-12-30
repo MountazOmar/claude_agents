@@ -8,11 +8,11 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.2 |
-| `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.7.0 |
+| `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.1 |
+| `produit` | Contenu de la première version, relié aux preuves et au temps disponible. À venir : maquettes, tests avec des utilisateurs, spécifications, feuille de route | v0.1.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
-| `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
 
 ## Trouver une opportunité, puis choisir une idée
 
@@ -42,6 +42,18 @@ Dans une session Claude Code ouverte dans ce dépôt, où les plugins sont charg
 
 Le projet est créé dans `~/dev/mon-saas`. Son `.claude/settings.json` déclare ce catalogue et active les plugins : à la première ouverture du projet, accepte l'installation des plugins `agent-team` si Claude Code la propose.
 
+## Choisir quoi construire d'abord
+
+Dans le projet, une fois quelques clients entendus, donne ta liste telle quelle :
+
+```
+/produit:premiere-version je veux un agenda, des rappels par SMS, une appli mobile et des statistiques
+```
+
+Tu obtiens le parcours de ton client du début à la fin, et pour chaque idée une réponse : on la construit, on la fait à la main au début, elle attend, ou on ne la fera pas. Un script calcule les semaines d'après le temps que tu as vraiment, et donne un verdict : prête à construire, trop grosse, ou à montrer d'abord si trop peu de clients l'attendent.
+
+Ensuite, demande « et si j'ajoutais un chat ? » : tu reçois les semaines en plus et ce qu'il faudrait sortir. L'idée est notée, et la première version ne change pas tant que tu n'as pas tranché. Quand une fonction est finie, dis combien d'heures elle t'a pris : le reste est recalculé avec le même écart.
+
 ## Contrôles automatiques
 
 Dans un projet, des scripts passent à la fin de chaque réponse de Claude, sans consommer de quota quand tout va bien :
@@ -66,6 +78,7 @@ Dans une session ouverte dans le dossier du projet :
 | `/business:business-plan` | Écrit le business plan et le pitch deck pour un lecteur précis (banque, investisseur, associé…), dans `livrables/`. Les chiffres viennent du modèle financier et se mettent à jour avec lui, et une revue critique précède la remise |
 | `/business:challenge` | Fait attaquer un document ou une décision par un contradicteur : chiffres faux, sources, contradictions, hypothèses fragiles, questions du lecteur, raisons d'échouer. Rapport dans `etudes/revues/` |
 | `/business:veille` | Revérifie sur le web les faits dont dépendent tes décisions (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et dit ce que chaque changement touche dans ton projet. Tu la lances toi-même, une fois par mois par exemple. Rapport dans `etudes/veille/` |
+| `/produit:premiere-version` | Décide ce que contient la première version : parcours du client, fonctions reliées à leur preuve, ce qui attend ou se fait à la main, semaines calculées, test qui décide. Dans `produit/` |
 | `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée, et chaque entretien cité à ses notes |
 
 Une demande en langage courant suffit aussi, par exemple « fais l'étude de marché de mon projet ».

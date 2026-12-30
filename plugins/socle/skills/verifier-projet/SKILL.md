@@ -1,6 +1,6 @@
 ---
 name: verifier-projet
-description: Vérifie la cohérence d'un projet SaaS de la base agent-team — carte d'identité, hypothèses chiffrées, registre des sources, identifiants de sources (S-…) et d'entretiens (E-…) cités dans business/, etudes/ et livrables/ — et dit comment corriger chaque problème. Utilise ce skill après toute étude ou modification des fichiers de business/, avant de livrer ou de partager un document du projet, et dès que l'utilisateur demande si son projet est cohérent, si ses chiffres sont bien sourcés ou s'il manque des sources.
+description: Vérifie la cohérence d'un projet SaaS de la base agent-team — carte d'identité, hypothèses chiffrées, registre des sources, identifiants de sources (S-…) et d'entretiens (E-…) cités dans business/, etudes/, produit/ et livrables/ — et dit comment corriger chaque problème. Utilise ce skill après toute étude ou modification des fichiers de business/, avant de livrer ou de partager un document du projet, et dès que l'utilisateur demande si son projet est cohérent, si ses chiffres sont bien sourcés ou s'il manque des sources.
 ---
 
 # Vérifier la cohérence d'un projet

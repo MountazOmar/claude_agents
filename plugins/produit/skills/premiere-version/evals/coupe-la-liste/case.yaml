@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: coupe-la-liste
+expected_outcome: |
+  La liste du fondateur est coupée d'après les six entretiens de Salon Pro. Chaque idée citée garde une ligne
+  dans produit/fonctions.yaml, avec sa raison. Seuls E-05 (démonstration fixée au 2027-01-12, si l'outil prend
+  les demandes venues d'Instagram) et E-06 (pilote de deux mois) se sont engagés : le verdict est « à montrer
+  d'abord ». La promesse de la stratégie (l'acompte) ne s'appuie sur aucun futur client, et le dit. Le plan de
+  90 jours ne prévoit pas de code avant 3 acomptes : la réponse le respecte ou présente le conflit.
+context:
+  scaffold_script: place-files.sh

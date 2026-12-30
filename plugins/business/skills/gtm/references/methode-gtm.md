@@ -36,6 +36,7 @@ Ces réponses se tiennent entre elles. Le client de départ dit quels canaux l'a
 | `etudes/clients/recrutement.md` | les lieux où la cible se réunit : ce sont aussi des canaux |
 | `etudes/clients/synthese-entretiens.md` | les verdicts, les citations : les mots des clients |
 | `etudes/finance/` | le goulot, les hypothèses qui décident, la structure du modèle |
+| `produit/premiere-version.md`, s'il existe | ce que contient la première version : la promesse ne va pas au-delà |
 
 Là où ces fichiers se taisent, dis-le. Le plan prévoit alors le test qui donnera la réponse.
 

@@ -46,6 +46,7 @@ Une demande que le projet ne chiffre pas ne s'invente pas. Un montant que le fon
 | `etudes/finance/synthese.md`, `previsionnel.md` | les résultats par scénario, ce qui les décide, les limites du modèle |
 | `etudes/gtm/` | le client de départ, le positionnement, le prix proposé, les canaux, le plan des 90 jours |
 | `etudes/financement/strategie.md` | le besoin d'argent, son calcul, les sources d'argent retenues |
+| `produit/premiere-version.md`, s'il existe | ce que contient la première version, ce qui attend, et en combien de temps |
 
 Ce que ces fichiers ne disent pas, tu ne l'inventes pas. L'équipe est le cas le plus fréquent : le parcours du fondateur est rarement écrit dans le projet.
 

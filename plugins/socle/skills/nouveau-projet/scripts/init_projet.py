@@ -48,7 +48,7 @@ def lire_arguments(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--stade", choices=STADES, default="idee")
     p.add_argument("--marche", default="à définir", help="pays ou zone visée")
     p.add_argument("--ambition", choices=AMBITIONS, default="a-definir")
-    p.add_argument("--vagues", default="socle,business",
+    p.add_argument("--vagues", default="socle,business,produit",
                    help="plugins à activer, séparés par des virgules ; socle est toujours inclus")
     source = p.add_mutually_exclusive_group()
     source.add_argument("--base", help="dossier local de la base agent-team (détecté sinon)")
