@@ -8,8 +8,8 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.0 |
-| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, recalcul automatique | v0.8.0 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.6.1 |
+| `business` | Choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.9.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 | `produit` | Roadmap, spécifications, recherche UX, interface | À venir |
@@ -57,6 +57,7 @@ Dans une session ouverte dans le dossier du projet :
 | `/business:financement` | Calcule ce qui te manque pour tenir, coussin de sécurité compris, cherche d'abord à le réduire, puis compare les sources d'argent (clients, apport, aides, prêts, investisseurs) avec leurs conditions datées, dans `etudes/financement/` |
 | `/business:business-plan` | Écrit le business plan et le pitch deck pour un lecteur précis (banque, investisseur, associé…), dans `livrables/`. Les chiffres viennent du modèle financier et se mettent à jour avec lui, et une revue critique précède la remise |
 | `/business:challenge` | Fait attaquer un document ou une décision par un contradicteur : chiffres faux, sources, contradictions, hypothèses fragiles, questions du lecteur, raisons d'échouer. Rapport dans `etudes/revues/` |
+| `/business:veille` | Revérifie sur le web les faits dont dépendent tes décisions (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et dit ce que chaque changement touche dans ton projet. Tu la lances toi-même, une fois par mois par exemple. Rapport dans `etudes/veille/` |
 | `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée, et chaque entretien cité à ses notes |
 
 Une demande en langage courant suffit aussi, par exemple « fais l'étude de marché de mon projet ».

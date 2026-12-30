@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.10 · 29/12/2026 · Socle v0.6.0 ; vague business v0.8.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.11 · 30/12/2026 · Socle v0.6.1 ; vague business v0.9.0 : choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille, testés sur un cas d'essai fictif étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,8 +22,8 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.0) |
-| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | En construction (v0.8.0 : il reste la veille, étape 6 de la feuille de route) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.6.1) |
+| 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.9.0) |
 | 2 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 3 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 | 4 | `produit` | Concevoir le produit et l'expérience : roadmap, spécifications, recherche UX, interface | À concevoir |
@@ -211,7 +211,7 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 
 | Agent | Mission | Livrables dans le projet | Skills utilisés |
 |---|---|---|---|
-| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle. Avant le projet, une fiche par idée à comparer | `etudes/marche/` ; `~/dev/idees/` avant le projet | `etude-marche`, `evaluer-idees` |
+| `analyste-marche` | Marché, concurrence, clients et environnement : un volet par instance, trois instances en parallèle. Avant le projet, une fiche par idée à comparer. Ensuite, un relevé par passe de veille | `etudes/marche/` et `etudes/veille/` ; `~/dev/idees/` avant le projet | `etude-marche`, `evaluer-idees`, `veille` |
 | `chercheur-client` | Découverte client : où recruter les personnes à interroger, analyse des entretiens | `etudes/clients/` | `decouverte-client` |
 | `modelisateur-financier` | Économie unitaire, prévisionnel, trésorerie, besoin en capital | `etudes/finance/` en Markdown et CSV ; Google Sheets sur demande | `modele-financier` |
 | `strategiste-gtm` | Client de départ, positionnement, pricing, canaux, plan sur 90 jours | `etudes/gtm/` ; dans le modèle financier, le plan chiffré (`gtm`) et sa version prudente (`gtm_bas`) | `gtm` |
@@ -219,7 +219,7 @@ Le dossier `business/` est celui du projet ouvert : chaque projet a sa propre so
 | `redacteur` | Business plan, pitch deck, résumé d'une page ; **n'invente aucun chiffre** | `livrables/`, à partir de `livrables/gabarits/` | `business-plan` |
 | `avocat-du-diable` | Critique, vérification des sources, cohérence, pré-mortem | `etudes/revues/`, un rapport daté par revue | `challenge`, et `business-plan` avant chaque remise |
 
-Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:evaluer-idees` et `/business:etude-marche`, `chercheur-client` avec `/business:decouverte-client`, `modelisateur-financier` avec `/business:modele-financier`, `strategiste-gtm` avec `/business:gtm`, `conseiller-financement` avec `/business:financement`, et `redacteur` et `avocat-du-diable` avec `/business:business-plan` et `/business:challenge`. Le modèle financier réunit l'économie unitaire, le prévisionnel et la trésorerie, prévus d'abord comme trois skills : ils partagent les mêmes hypothèses et le même calcul. Ce calcul est un script testé (`modele_financier.py`), et non du texte écrit par un modèle de langage. Le go-to-market réunit de même le positionnement, le pricing et le plan, prévus d'abord comme trois skills : le client de départ décide des canaux, et les canaux et le prix décident du modèle financier. Un seul stratège les traite donc ensemble, et chiffre leur effet dans un scénario `gtm` du modèle financier. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
+Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analyste-marche` avec `/business:evaluer-idees` et `/business:etude-marche`, `chercheur-client` avec `/business:decouverte-client`, `modelisateur-financier` avec `/business:modele-financier`, `strategiste-gtm` avec `/business:gtm`, `conseiller-financement` avec `/business:financement`, et `redacteur` et `avocat-du-diable` avec `/business:business-plan` et `/business:challenge`. La veille (`/business:veille`) réutilise `analyste-marche`. Le modèle financier réunit l'économie unitaire, le prévisionnel et la trésorerie, prévus d'abord comme trois skills : ils partagent les mêmes hypothèses et le même calcul. Ce calcul est un script testé (`modele_financier.py`), et non du texte écrit par un modèle de langage. Le go-to-market réunit de même le positionnement, le pricing et le plan, prévus d'abord comme trois skills : le client de départ décide des canaux, et les canaux et le prix décident du modèle financier. Un seul stratège les traite donc ensemble, et chiffre leur effet dans un scénario `gtm` du modèle financier. La découverte client porte sa propre méthode (The Mom Test) dans ses références, plutôt que de dépendre des skills du plugin `design`, qui n'est pas installé partout. Les méthodes prévues comme skills séparés (`tam-sam-som`, `analyse-concurrentielle`) vivent pour l'instant dans les références de `etude-marche`, une par volet ; elles deviendront des skills à part entière quand un autre agent en aura besoin. La vérification des sources, prévue comme skill `sourcing`, est devenue `/socle:verifier-projet`, car toutes les vagues en auront besoin.
 
 ### Les commandes
 
@@ -234,7 +234,7 @@ Construits à ce jour : `/business:demarrer`, qui n'a pas besoin d'agent, `analy
 | `/business:financement` | Ce qui manque, coussin de sécurité compris ; comment le réduire ; sources d'argent comparées, avec leurs conditions datées ; plan par étapes ; dilution pour une levée | Disponible |
 | `/business:business-plan` | Business plan et pitch deck pour un lecteur précis (banque, investisseur, organisme public, associé, toi), avec les chiffres du modèle, relus par un contradicteur avant d'être remis | Disponible |
 | `/business:challenge` | Revue critique de n'importe quel document business : chiffres, sources, contradictions, hypothèses décisives, questions du lecteur, pré-mortem | Disponible |
-| `/business:veille` | Veille concurrentielle planifiée | À construire |
+| `/business:veille` | Revérifie sur le web une courte liste de faits qui décident (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et relie chaque changement aux hypothèses et aux documents qu'il touche. Lancée à la main ; planifiable sur demande | Disponible |
 | `/socle:verifier-projet` | Contrôle de cohérence : hypothèses, registre des sources, sources (S-…) et entretiens (E-…) cités dans les études et livrables | Disponible |
 
 ### Une hypothèse tracée
@@ -269,7 +269,7 @@ churn_mensuel:
 | 3. Business : cadrage et finance | `/business:demarrer` (objectif et moyens du fondateur), puis `modelisateur-financier`, calcul du modèle en Python, trésorerie, besoin en capital ; Google Sheets sur demande | Un modèle financier sur 36 mois | Fait : cadrage et modèle financier, testés sur le cas d'essai. La feuille Google reste à faire, sur demande |
 | 4. Business : go-to-market | `strategiste-gtm`, pricing | Un plan de lancement sur 90 jours | Fait : go-to-market, testé sur le cas d'essai |
 | 5. Business : assemblage | `conseiller-financement`, `redacteur`, `avocat-du-diable`, assemblage des chiffres dans les livrables | Un business plan et un pitch deck relus | Fait : financement, business plan, pitch deck et revue critique, testés sur le cas d'essai |
-| 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille planifiée | La vague 1 complète | En cours : le choix d'une idée et les contrôles automatiques sont faits, il reste la veille |
+| 6. Business : choix d'une idée et automatisation | `/business:evaluer-idees`, puis contrôles automatiques (hooks) et veille | La vague 1 complète | Fait : choix d'une idée, contrôles automatiques et veille, testés sur le cas d'essai |
 | 7 à 9. Vagues 2, 3 et 4 | Chaque vague commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
 Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
@@ -314,6 +314,13 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Le recalcul ne touche qu'à des fichiers déjà produits par un script. Il n'en crée aucun et ne remplace jamais un livrable modifié à la main. Les synthèses écrites sont signalées comme périmées, pas réécrites.
 - Les chiffres sans origine sont cherchés dans `livrables/` et dans les hypothèses. Dans `etudes/`, seules les sources citées sont vérifiées : y contrôler chaque nombre donnerait trop de fausses alertes.
 - Chaque plugin s'installe seul : `lancer.sh` et la mémoire des problèmes sont donc copiés dans les deux, et un test vérifie que les copies restent identiques.
+
+### Prises le 30/12/2026
+
+- La veille se lance à la main. Une passe planifiée consommerait du quota même quand rien n'a bougé : elle ne se met en place que sur demande explicite.
+- Elle suit une liste courte de faits précis, et non « les concurrents » en général : c'est ce qui permet de comparer une passe à la suivante. Un point vu récemment n'est pas relu.
+- Un point est inchangé, changé, corrigé ou non vérifié. « Corrigé » veut dire que l'étude se trompait, ce qui n'est pas un mouvement du marché. « Non vérifié » n'est jamais présenté comme « inchangé ». Un script refuse un statut sans preuve.
+- Elle signale et chiffre, sans modifier ni hypothèse ni étude : adapter le plan est la décision du fondateur.
 
 ### Encore ouvertes
 

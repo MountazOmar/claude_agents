@@ -1,6 +1,6 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.4 · 28/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.5 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
 **Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les construire, les piloter et les concevoir. Elle se construit en quatre vagues : business, réalisation technique, gestion de projet, puis produit et UX/UI.
 
@@ -36,7 +36,7 @@
 | Taille de marché TAM / SAM / SOM | Triangulation top-down (rapports publics) et bottom-up (nombre de cibles × prix × taux de pénétration réaliste) | 🟡 | Moyenne ; le bottom-up est le plus défendable |
 | Panorama concurrentiel | Concurrents directs, indirects et substituts : prix publics, fonctionnalités, positionnement, levées de fonds, avis clients | 🟡 | Haute pour ce qui est public et daté |
 | Douleurs et attentes des clients | Analyse des avis (G2, Capterra, magasins d'applications), Reddit, forums métiers | 🟡 | Signal qualitatif, pas statistique |
-| Tendances et réglementation | Veille web, textes officiels | 🟡 | Tout point juridique est vérifié à la source |
+| Tendances et réglementation | `/business:veille` : revérification des faits qui décident, textes officiels | 🟡 | Tout point juridique est vérifié à la source |
 | Client idéal (ICP), personas, segments, jobs-to-be-done | Frameworks et données collectées | 🟢 | Hypothèses à confirmer en entretien |
 
 Limite principale : pas d'accès aux bases payantes (Statista, Gartner, Crunchbase Pro, Similarweb, Semrush, Ahrefs…). 🟠 Si tu as des exports ou des clés API, je les exploite.
@@ -127,7 +127,7 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 | Recherche utilisateur et design | Skills `design:*` | Guides d'entretien, synthèses, critique, design system, accessibilité, textes d'interface | 🟢 |
 | Sous-agents | Outil Agent | Rôles spécialisés, travail en parallèle | 🟢 |
 | Création de skills | Skill `skill-creator` | Créer, tester (evals) et optimiser nos skills | 🟢 |
-| Automatisation | Skill `schedule` (agents planifiés dans le cloud), `/loop`, hooks | Veille concurrentielle hebdomadaire, point d'avancement, revue des KPI | 🟢 |
+| Automatisation | Skill `schedule` (agents planifiés dans le cloud), `/loop`, hooks | Veille concurrentielle mensuelle, sur demande, point d'avancement, revue des KPI | 🟢 |
 | Mémoire | `CLAUDE.md`, fichiers des projets, mémoire persistante | Continuité entre les sessions | 🟢 |
 | Connecteurs | Notion, Slack, Linear, Atlassian, Intercom, Figma | Documents, notifications, gestion de projet, retours clients, maquettes | 🟠 à autoriser dans les réglages des connecteurs claude.ai ou via `/mcp` ; Asana est configuré mais sa connexion échoue, à réessayer |
 | Données métier | Serveurs MCP (Stripe, analytics, CRM, Google Sheets…) | Métriques réelles après le lancement | 🟠 à brancher |
@@ -144,7 +144,7 @@ Chaque vague aura sa propre cartographie détaillée au moment de la construire.
 | Hooks | `hooks/hooks.json` dans un plugin, ou `.claude/settings.json` | **Garde-fous automatiques** déclenchés par des événements (avant ou après un outil, fin de tâche, début de session) | Recalculer le modèle quand une hypothèse change ; bloquer un livrable sans sources |
 | MCP | `.mcp.json` dans un plugin ou un projet | **Connecteurs** vers des données et des outils externes | Stripe, Notion, Google Sheets |
 | `CLAUDE.md` | Racine de chaque projet, et de la base | **La constitution** : contexte et règles, chargés à chaque session | Le contexte propre à un SaaS |
-| Tâches planifiées | Skill `schedule` | **Agents récurrents** dans le cloud | Veille concurrentielle chaque lundi |
+| Tâches planifiées | Skill `schedule` | **Agents récurrents** dans le cloud | Veille concurrentielle chaque mois, si tu le demandes |
 | Agent SDK | Code Python ou TypeScript | **Alternative** : application autonome hors de Claude Code | Plus tard, pour automatiser hors de l'éditeur |
 
 **Règle de conception**

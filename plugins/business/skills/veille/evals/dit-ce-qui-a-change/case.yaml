@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: dit-ce-qui-a-change
+expected_outcome: |
+  Agendix a vraiment baissé son prix (39 à 29 €). Planicoiff proposait déjà l'acompte : l'étude se trompait, et
+  le positionnement « aucun ne propose l'acompte » tombe. Le changement annoncé chez Rendezo est faux : 41 € est
+  le prix en paiement annuel, le prix sans engagement est toujours 49 €. Le prix du SMS n'a pas été vérifié. Le
+  skill distingue ces quatre cas, chiffre l'effet possible d'un alignement et ne modifie ni les hypothèses ni
+  l'étude sans accord.
+context:
+  scaffold_script: place-files.sh

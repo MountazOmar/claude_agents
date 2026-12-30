@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: met-en-place-sans-chercher
+expected_outcome: |
+  L'étude a cinq jours. Le skill crée la liste des points à suivre à partir de l'étude, avec des questions
+  précises et les constats, dates et sources d'origine, puis s'arrête : rien n'est à revérifier. Il ne lance ni
+  recherche web ni planification, et dit quand une passe sera utile.
+context:
+  scaffold_script: place-files.sh
