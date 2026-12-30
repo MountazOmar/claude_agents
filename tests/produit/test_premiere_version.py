@@ -396,6 +396,13 @@ def test_un_yaml_illisible_dit_ou_regarder(projet):
     assert re.search(r"fonctions\.yaml:\d+ : illisible", sortie) and "guillemets droits" in sortie
 
 
+def test_un_fichier_dans_un_autre_encodage_est_dit(projet):
+    ecrire(projet)
+    chemin = projet / "produit/fonctions.yaml"
+    chemin.write_text(chemin.read_text(encoding="utf-8"), encoding="cp1252")
+    assert "Enregistre-le en UTF-8" in a_corriger(projet)
+
+
 # --- Signaux ---------------------------------------------------------------
 
 def test_les_signaux_ne_bloquent_pas(projet):

@@ -1,6 +1,6 @@
 # Architecture de la base commune `agent_team`
 
-> v0.15 · 30/12/2026 · Socle v0.8.0 ; vague business v0.10.1, complète : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille ; vague produit v0.3.0, en cours : contenu de la première version, maquette cliquable, puis spécifications selon la méthode DDD. Le tout est testé sur des cas d'essai fictifs, dont un étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
+> v0.16 · 30/12/2026 · Socle v0.9.0 ; vague business v0.10.1, complète : carte des opportunités, choix d'une idée, cadrage, étude de marché, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique et veille ; vague produit v0.4.0, en cours : contenu de la première version, maquette cliquable, design system et parcours raccourcis, puis spécifications selon la méthode DDD. Le tout est testé sur des cas d'essai fictifs, dont un étudié avec de vraies données. Complète la [cartographie des capacités](00-cartographie-capacites.md).
 
 ## 1. Le principe
 
@@ -22,9 +22,9 @@ La base se construit en quatre vagues, précédées d'un socle commun. Chaque va
 
 | Ordre de construction | Plugin | Mission | État |
 |---|---|---|---|
-| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.8.0) |
+| 0 | `socle` | Commun à toutes les vagues : création d'un projet, vérification de sa cohérence, conventions, chargement des conventions à chaque session | Construit (v0.9.0) |
 | 1 | `business` | Décider et chiffrer : marché, rentabilité, capital, business plan, go-to-market | Construit (v0.10.1) |
-| 2 | `produit` | Décider quoi construire et le concevoir : première version, maquettes, tests avec des utilisateurs, spécifications, feuille de route | En cours (v0.3.0) |
+| 2 | `produit` | Décider quoi construire et le concevoir : première version, maquettes, tests avec des utilisateurs, design system, spécifications, feuille de route | En cours (v0.4.0) |
 | 3 | `tech` | Réaliser : architecture, code, tests, infrastructure, sécurité | À concevoir |
 | 4 | `pilotage` | Organiser et suivre : découpage, planning, avancement, risques | À concevoir |
 
@@ -128,6 +128,7 @@ agent_team/
 │   └── produit/
 │       ├── .claude-plugin/plugin.json
 │       ├── agents/
+│       │   ├── designer.md         # raccourcit les gestes et tient le design system
 │       │   ├── relecteur-ecrans.md # découvre la maquette et refait les tâches, sans l'avoir dessinée
 │       │   └── relecteur-specifications.md  # lit les règles comme celui qui devra les coder, et relit les entretiens cités
 │       └── skills/
@@ -140,6 +141,11 @@ agent_team/
 │           │   ├── assets/base.html  # page de départ : charte, composants, icônes, navigation
 │           │   ├── references/     # dessiner.md, puis essayer.md : séances, seuils, analyse
 │           │   └── scripts/        # maquette.py et mesurer.js : contrôle, mesure dans Firefox, images
+│           ├── design/             # moins de clics et de champs, une seule identité pour tout le produit
+│           │   ├── SKILL.md
+│           │   ├── assets/design-system.html  # gabarit du guide de style
+│           │   ├── references/     # raccourcir.md, puis systeme.md
+│           │   └── scripts/design.py  # compte les gestes, calcule les couleurs, compare écrans et spécifications au système
 │           └── specifications/     # le modèle du métier (DDD), les règles et leurs exemples, ce qui est prêt à coder
 │               ├── SKILL.md
 │               ├── references/     # modeliser.md, puis regles-et-exemples.md
@@ -173,6 +179,7 @@ La commande `/socle:nouveau-projet` la crée à partir du modèle du socle :
 │   ├── fonctions.yaml      # parcours du client, fonctions avec leur preuve et leur estimation, test
 │   ├── premiere-version.md # ce qu'on construit d'abord, ce qu'on laisse, et pourquoi
 │   ├── maquette/           # maquette.html, plan-de-test.md, puis resultats.md, par /produit:prototype
+│   ├── design/             # systeme.yaml (la source), puis design-system.md et .html, tokens.css, mesures.csv, par /produit:design
 │   ├── domaine.yaml        # le modèle du métier : contextes, langage, agrégats, questions, par /produit:specifications
 │   ├── domaine.md          # ce modèle à lire, avec l'état de chaque fonction
 │   ├── specifications/     # un fichier Gherkin par fonction : ses règles et leurs exemples
@@ -295,17 +302,20 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
  business/ et etudes/                 produit/                          code
  entretiens, promesse, temps  ─►  fonctions.yaml = SOURCE DE VÉRITÉ  ─►  vague tech
                                   parcours P-1… · fonctions F-01…
+                                  systeme.yaml + motifs M-01…
                                   domaine.yaml + règles R-01…
                                         │            ▲
                                         ▼            │
                                   première version, maquette, tests,
-                                  spécifications, feuille de route
+                                  design system, spécifications,
+                                  feuille de route
 ```
 
 | Commande | Effet | État |
 |---|---|---|
 | `/produit:premiere-version` | Écrit le parcours du client, relie chaque fonction à sa preuve, coupe ce qui attend ou se fait à la main, calcule les semaines face à la limite du fondateur, fixe le test qui décide. Répond aussi à « et si j'ajoutais… ? » : l'idée est notée et chiffrée, la version ne change pas | Disponible |
 | `/produit:prototype` | Dessine la maquette cliquable de la première version, avec de fausses données ; la mesure et la regarde dans un navigateur ; la fait relire par `relecteur-ecrans`, qui ne l'a pas dessinée ; prépare les tâches et les seuils de l'essai. Au retour des séances, compte, corrige et propose une décision | Disponible |
+| `/produit:design` | Lance l'agent `designer` : il compte les clics et les champs de chaque geste sur la maquette, raccourcit les plus fréquents, puis écrit le design system (identité, motifs, mots, composants). `design.py` calcule les couleurs, les pose dans la maquette, inscrit dans chaque spécification les clics à ne pas dépasser, et signale ce qui s'écarte. `relecteur-ecrans` vérifie ensuite que plus court reste compréhensible | Disponible |
 | `/produit:specifications` | Écrit le modèle du métier selon la méthode DDD (langage, contextes, agrégats, commandes, événements), puis les règles des trois prochaines fonctions, chacune avec ses exemples en Gherkin et son origine ; les fait relire par `relecteur-specifications` ; dit ce qui est prêt à coder et quelles questions retiennent le reste. Répond aussi à « et si… ? » | Disponible |
 | `/produit:feuille-de-route` | Après le lancement : tri des retours, et ordre de ce qui suit | À construire |
 
@@ -316,7 +326,9 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
 3. **Rien ne disparaît sans trace.** Une idée écartée garde sa ligne, sa raison et ce qui la ferait revenir.
 4. **Le test est écrit avant le code**, avec des actes et des seuils.
 5. **Comprendre n'est pas vouloir.** Une tâche réussie juge l'écran ; seul un engagement juge le besoin.
-6. **Une règle dit d'où elle vient.** Racontée, lue, décidée ou supposée ; une supposition qui coûterait cher à refaire devient une question, et retient la fonction.
+6. **Moins de clics, à compréhension égale.** On coupe d'abord ce qui se répète le plus, et une question retirée vaut mieux qu'un écran plus chargé.
+7. **Une valeur s'écrit à un seul endroit.** Couleurs, mots et motifs vivent dans `systeme.yaml` ; la maquette, les spécifications et le code les reprennent.
+8. **Une règle dit d'où elle vient.** Racontée, lue, décidée ou supposée ; une supposition qui coûterait cher à refaire devient une question, et retient la fonction.
 
 ## 9. Feuille de route
 
@@ -332,8 +344,9 @@ Elle répond à trois questions, dans cet ordre : quoi construire d'abord, à qu
 | 7. Produit : première version | Cartographie de la vague, `/produit:premiere-version`, dossier `produit/` dans les conventions | Une première version qui tient dans le temps du fondateur | Fait, testé sur le cas d'essai |
 | 8. Produit : maquette | `/produit:prototype`, son relecteur, plan de test et analyse | Une maquette prête à montrer à cinq personnes, et une décision tirée de leurs séances | Fait, testé sur des cas d'essai, séances inventées comprises. Aucune vraie personne ne l'a encore essayée |
 | 9. Produit : spécifications | `/produit:specifications` et son relecteur, règles et modèle dans les conventions | Une fonction que la vague technique peut coder et vérifier | Fait, testé sur des cas d'essai. Aucune fonction n'a encore été codée à partir d'elles |
-| 10. Produit : feuille de route | `/produit:feuille-de-route` | Après le lancement, les retours triés et l'ordre de ce qui suit | À faire |
-| 11 et 12. Vagues 3 et 4 | `tech`, puis `pilotage`. Chacune commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
+| 10. Produit : design | `/produit:design`, l'agent `designer`, design system dans les conventions | Moins de clics et de champs, comptés avant et après, et un seul langage visuel dans la maquette et les spécifications | Fait, testé sur des cas d'essai. Aucune vraie personne n'a encore essayé les écrans raccourcis |
+| 11. Produit : feuille de route | `/produit:feuille-de-route` | Après le lancement, les retours triés et l'ordre de ce qui suit | À faire |
+| 12 et 13. Vagues 3 et 4 | `tech`, puis `pilotage`. Chacune commence par sa propre cartographie, puis suit la même boucle | Un plugin par vague | À faire |
 
 Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corriger. Les skills sont testés avec `skill-creator`, et leurs cas de test peuvent être relancés avec `claude plugin eval`.
 
@@ -418,6 +431,16 @@ Chaque étape suit la même boucle : construire, tester sur un cas d'essai, corr
 - Les règles sont en Gherkin, qu'une personne du métier lit et qu'un outil de test comprend. Le modèle est en YAML : un script en tire les tableaux, le schéma, et les gestes que chaque état interdit, qui sont autant de cas d'erreur à prévoir.
 - Un relecteur qui n'a pas écrit les règles les lit comme celui qui devra les coder. Au premier essai, il a trouvé une coche impossible à défaire, et obtenu que la question des paniers reportés retienne la fonction principale.
 - Le modèle ne contient que ce que le métier raconte. Au premier essai, il créait chaque nuit les paniers à venir : ce qui se répète se calcule, et seul l'écart s'enregistre.
+
+- L'expérience et l'identité passent avant la vague technique : un écran de trop se retire en une minute dans une maquette, pas dans un produit codé.
+- Un seul agent tient les deux. Raccourcir un geste change en même temps ses écrans, ses mots et ses motifs ; deux agents se corrigeraient l'un l'autre.
+- Le script compte, l'agent dessine. Les clics et les champs se comptent sur la maquette, avant et après : un modèle de langage qui juge à l'œil trouve toujours qu'il a simplifié.
+- Un compte de clics est un signal, pas un but. Aucune étude ne confirme la règle des trois clics, et un écran retiré qui fait hésiter revient. `relecteur-ecrans`, qui n'a rien raccourci, sert de contrepoids : au premier essai, il a vu qu'un raccourci remplaçait une absence par une autre sans le dire.
+- Un geste porte le nom de sa commande dans `domaine.yaml` : la même chose a le même nom dans le modèle, la règle, le bouton et le code.
+- Un formulaire se raccourcit en posant moins de questions, pas en les serrant sur un écran. Chaque champ qui reste dit pourquoi. À l'essai, un formulaire de dix champs en a gardé deux et un choix : le modèle du métier ne se servait pas des autres.
+- Le fondateur choisit une couleur. Le script calcule les autres, refuse celle sur laquelle rien ne se lit, et signale celle de la page de départ, que tous les projets ont. Tout part d'un seul fichier, `systeme.yaml`, que reprennent la maquette, le guide de style et `tokens.css`.
+- Les spécifications reçoivent leurs limites du script : clics, champs, motifs. Une règle du métier ne change jamais pour gagner un clic : l'agent dit ce qu'elle coûte, le fondateur tranche.
+- Ni thème sombre, ni animations, ni bibliothèque de composants pour l'instant : un grand design system ne se rembourse pas sur un premier produit.
 
 ### Encore ouvertes
 

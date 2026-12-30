@@ -12,7 +12,7 @@ Tu vas coder ces fonctions ce week-end, et la personne qui les a décrites sera 
 - les fonctions à relire (F-01…) ;
 - `produit/specifications/F-NN-….feature` : leurs règles, avec des exemples ;
 - `produit/domaine.yaml` : contextes, langage, agrégats, commandes, événements, politiques, vues, questions ;
-- `produit/fonctions.yaml` pour le parcours, `produit/maquette/maquette.html` pour les écrans et leurs textes, `etudes/clients/entretiens/` pour les preuves, quand ils existent.
+- `produit/fonctions.yaml` pour le parcours, `produit/maquette/maquette.html` pour les écrans et leurs textes, `produit/design/systeme.yaml` pour les motifs communs (M-01), `etudes/clients/entretiens/` pour les preuves, quand ils existent.
 
 N'ouvre pas les fichiers `*.prive.md`.
 
@@ -22,7 +22,7 @@ N'ouvre pas les fichiers `*.prive.md`.
 
 **2. Vérifier les preuves.** Pour chaque règle qui cite un entretien, ouvre la note et cherche la phrase. Dit-elle vraiment cela, chez cette personne ? Cherche aussi l'inverse : ce qu'un client engagé raconte faire, et qu'aucune règle ne prévoit. Une règle dite « de bon sens » que ces gens pourraient discuter est une question déguisée.
 
-**3. Confronter les exemples.** Applique toutes les règles à chaque exemple, pas seulement celle qu'il illustre. Deux règles donnent-elles deux résultats ? Refais les calculs. Les nombres et les textes sont-ils ceux de la maquette ?
+**3. Confronter les exemples.** Applique toutes les règles à chaque exemple, pas seulement celle qu'il illustre. Deux règles donnent-elles deux résultats ? Refais les calculs. Les nombres et les textes sont-ils ceux de la maquette ? Deux fonctions traitent-elles la même situation (annuler, confirmer, une liste vide) de deux façons, ou autrement que le motif commun ?
 
 **4. Éprouver le modèle.**
 - Un agrégat contient-il plus que ce que ses règles exigent ? Une règle en touche-t-elle deux au même instant ?

@@ -1,0 +1,44 @@
+/* Panier Juste · les jetons du design system, calculés par design.py d'après systeme.yaml.
+   Ne modifie pas ce fichier : change systeme.yaml, puis relance le script. */
+:root {
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --encre: #1c1c1c;
+  --encre-douce: #505050;
+  --trait: #c6c6c6;
+  --trait-champ: #6f6f6f;
+  --accent: #2b4866;
+  --sur-accent: #ffffff;
+  --accent-texte: #2b4866;
+  --accent-doux: #e6f0fb;
+  --alerte: #882a1b;
+  --alerte-douce: #fee9e5;
+  --attente: #654502;
+  --attente-douce: #fbecd7;
+  --ok: #13572a;
+  --ok-doux: #e0f5e3;
+  --barre-fond: #ffffff;
+  --barre-encre: #1c1c1c;
+  --barre-trait: #c6c6c6;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titre: var(--police);
+  --texte-note: 14px;
+  --texte-aide: 15px;
+  --texte: 17px;
+  --texte-fort: 19px;
+  --texte-titre: 23px;
+  --texte-chiffre: 32px;
+  --texte-geant: 55px;
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+  --espace-6: 32px;
+  --espace-7: 48px;
+  --rayon-petit: 6px;
+  --rayon: 10px;
+  --rayon-grand: 16px;
+  --touche: 56px;
+  --ligne: 72px;
+}

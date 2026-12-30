@@ -20,7 +20,7 @@ Trois situations :
 
 ## 1. Lire le projet
 
-Lis `projet.yaml`, `produit/fonctions.yaml` et `produit/premiere-version.md`. Puis, s'ils existent : la synthèse des entretiens et les notes qu'elle cite (les mots des gens, leur langue, leurs outils), `etudes/gtm/strategie.md` et `plan-90-jours.md` (la promesse, l'offre, les rendez-vous déjà fixés, les seuils), et `etudes/clients/recrutement.md`.
+Lis `projet.yaml`, `produit/fonctions.yaml` et `produit/premiere-version.md`. Puis, s'ils existent : la synthèse des entretiens et les notes qu'elle cite (les mots des gens, leur langue, leurs outils), `etudes/gtm/strategie.md` et `plan-90-jours.md` (la promesse, l'offre, les rendez-vous déjà fixés, les seuils), `etudes/clients/recrutement.md`, et `produit/design/systeme.yaml`, dont chaque écran reprend les mots, les motifs et les composants.
 
 - **Sans `produit/fonctions.yaml`**, utilise d'abord le skill `produit:premiere-version`, puis reviens ici sans attendre de réponse : la maquette sert justement à trancher. S'il s'arrête faute de client ou de problème décrit, arrête-toi aussi.
 - **N'ouvre pas les fichiers `*.prive.md`.** Aucun vrai nom n'a sa place dans une maquette qu'on montre à d'autres.
@@ -40,7 +40,7 @@ Ne montre que ce qui est `v1` ou fait à la main. Le reste attend, dans la maque
 uv run <dossier de ce skill>/scripts/maquette.py --nouvelle
 ```
 
-Le fichier est créé avec ses styles et ses icônes. Écris les écrans dans `<main>`, règle la charte, et n'ajoute de style que pour ce que les composants ne savent pas faire.
+Le fichier est créé avec ses styles et ses icônes. Écris les écrans dans `<main>`, règle la charte, et n'ajoute de style que pour ce que les composants ne savent pas faire. Si `produit/design/systeme.yaml` existe, `uv run <dossier de ce skill>/../design/scripts/design.py` pose la charte à ta place et compare les écrans au système.
 
 ## 4. Vérifier et regarder
 
@@ -73,7 +73,8 @@ En 200 mots environ. Commence par ce qu'il doit faire : ouvrir la maquette et d�
 - ce qu'elle montre et ce qu'elle laisse, en une phrase chacun ;
 - à qui la montrer d'abord, et ce qu'on leur demandera à la fin ;
 - ce que la relecture a trouvé et que tu n'as pas corrigé, ou ce que tu n'as pas pu vérifier ;
-- une ou deux questions au plus, sur ce que toi seul as supposé.
+- une ou deux questions au plus, sur ce que toi seul as supposé ;
+- la suite avant de la montrer, si le projet n'a pas encore de design system : `/produit:design`, qui compte et retire les clics et les champs de trop, puis fixe l'identité du produit.
 
 Pour un téléphone, donne la commande `--servir` sans la lancer : elle ouvre la maquette à tout le réseau tant qu'elle tourne. **La mettre en ligne ou l'envoyer attend son accord**, même avec de fausses données.
 
@@ -81,6 +82,8 @@ Pour un téléphone, donne la commande `--servir` sans la lancer : elle ouvre la
 
 Change ce qui est demandé, garde les `id`, puis reprends les étapes 4 et 7. Relance le relecteur seulement si le chemin d'une tâche a changé.
 
+- **Un parcours à raccourcir, une couleur, des écrans à rendre cohérents** : c'est le travail de `/produit:design`, qui mesure et reporte le changement partout.
+- **Un design system existe** : le nouvel écran en suit les mots et les motifs. Relance `design.py`, qui dit ce qui s'en écarte.
 - **Un écran pour une fonction qui attend** (« ajoute l'acompte, pour voir si ça leur plaît ») : plaire ne prouve rien, et cet écran prendra la place des autres dans la conversation. Dis-le en une phrase et propose mieux : la question à poser sur la dernière fois. S'il y tient, place l'écran à part, après les tâches.
 - **Un changement après le début des essais** : note dans le plan la date et ce qui change. Les séances d'avant et d'après ne se comptent pas ensemble pour les tâches touchées.
 

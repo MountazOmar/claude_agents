@@ -89,7 +89,7 @@ En 250 mots environ, sans recopier les tableaux. Commence par ce qu'il doit fair
 
 La suite dépend du verdict :
 - **à montrer d'abord** : `/produit:prototype`, qui dessine la maquette du parcours et prépare de quoi la faire essayer. S'il n'y a pas encore d'entretien et que la vague business est active, propose aussi `/business:decouverte-client`, qui prépare les questions et dit où trouver ces gens ;
-- **prête à construire** : `/produit:specifications`, qui décrit les premières fonctions avec leurs règles et leurs cas d'erreur, puis coder la première.
+- **prête à construire** : `/produit:design` si la maquette existe et que `produit/design/` est vide, pour des gestes plus courts et une seule identité ; puis `/produit:specifications`, qui décrit les premières fonctions avec leurs règles et leurs cas d'erreur ; puis coder la première.
 
 Quand il a tranché :
 - consigne sa décision dans `produit/decisions.md`, au format des conventions, la plus récente en haut ;

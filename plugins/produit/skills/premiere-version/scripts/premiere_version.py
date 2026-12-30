@@ -182,6 +182,9 @@ def sans_accents(texte: object) -> str:
 def lire_yaml(chemin: Path, problemes: list[str]) -> dict:
     try:
         donnees = yaml.load(chemin.read_text(encoding="utf-8"), Loader=ChargeurStrict) or {}
+    except UnicodeDecodeError:
+        problemes.append(f"{chemin.name} : enregistré dans un autre encodage. Enregistre-le en UTF-8.")
+        return {}
     except yaml.YAMLError as erreur:
         marque = getattr(erreur, "problem_mark", None)
         lieu = f"{chemin.name}{f':{marque.line + 1}' if marque else ''}"

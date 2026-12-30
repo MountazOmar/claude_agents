@@ -1,0 +1,87 @@
+identite:
+  caractere: "L'ardoise du hangar : le compte écrit en grand, lisible bras tendu et en plein soleil"
+  signe: "le nombre de paniers, en très grand, en haut de l'écran"
+  adresse: vous
+  accent: "#2b4866"
+  raison: "ma proposition : le bleu sombre de l'ardoise que l'outil remplace (E-01), qui ne se confond avec aucun état vert, orange ou rouge"
+  gris: neutre
+  contraste: fort
+  texte: 17
+  densite: aeree
+
+composants:
+  grand: "le signe : une ligne avant, le nombre très grand, une ligne après"
+
+gestes:
+  APreparer:
+    mot: "préparez"
+    fonction: [F-01, F-03]
+    chemin: [semaine]
+    souvent: "2 par semaine, supposé d'après E-02"
+    clics: 0
+    motifs: [M-04]
+  SauterPanier:
+    mot: "Noter une absence"
+    fonction: [F-02, F-03]
+    chemin: [semaine, noter, semaine-notee]
+    exception: [semaine, noter, semaine-notee, absence, semaine-notee-14]
+    souvent: "3 par semaine, supposé"
+    clics: 2
+    champs:
+      q: "c'est par son nom qu'on retrouve un abonné parmi 85"
+    motifs: [M-01, M-02, M-03]
+  RetablirPanier:
+    mot: "Annuler"
+    fonction: [F-02, F-03]
+    chemin: [semaine-notee, semaine]
+    souvent: "1 par mois, supposé"
+    clics: 1
+    motifs: [M-01]
+  PageAbonne:
+    mot: "Pas de panier cette semaine"
+    fonction: F-02
+    chemin: [sms-abonne, ma-semaine, cest-note]
+    souvent: "5 par semaine, supposé"
+    clics: 2
+    motifs: [M-01, M-04]
+  Retraits:
+    mot: "retirés"
+    fonction: F-04
+    chemin: [retrait]
+    souvent: "2 par semaine, supposé d'après E-02"
+    clics: 0
+    motifs: [M-04]
+  CocherRetrait:
+    mot: "Toucher quand le panier part"
+    fonction: F-04
+    chemin: [retrait, retrait-coche]
+    souvent: "85 par semaine, d'après E-02"
+    clics: 1
+    motifs: [M-01, M-03]
+  DecocherRetrait:
+    mot: "Annuler"
+    fonction: F-04
+    chemin: [retrait-coche, retrait]
+    souvent: "2 par semaine, supposé"
+    clics: 1
+    motifs: [M-01]
+  SmsDOubli:
+    mot: "Prévenir"
+    fonction: F-05
+    chemin: [retrait-coche, sms-ouvert, retrait-ecrit]
+    souvent: "2 par semaine, d'après E-03"
+    clics: 2
+    motifs: [M-05]
+
+motifs:
+  M-01: {nom: "Défaire plutôt que confirmer", quand: "un geste qui peut se défaire", fait: "il se fait au toucher ; un message en haut dit ce qui s'est passé, avec le nom ou la date, et propose « Annuler »", ecrans: [semaine-notee, semaine-notee-14, retrait-coche, cest-note]}
+  M-02: {nom: "La date déjà choisie", quand: "une absence se note pour le prochain panier", fait: "le panier visé est écrit sur la ligne avant qu'on la touche ; « Changer la date » le change ensuite", ecrans: [noter, semaine-notee, absence]}
+  M-03: {nom: "Agir depuis la ligne", quand: "un geste sur un abonné ou une date d'une liste", fait: "toute la ligne se touche, et montre ce qu'elle fait : une case ou un bouton, pas un chevron", ecrans: [noter, absence, retrait]}
+  M-04: {nom: "Le signe d'abord, l'action dessous", quand: "un écran qu'on ouvre pour savoir", fait: "une ligne dit de quoi il s'agit, puis le nombre (ou la date) très grand, une ligne de détail, et le bouton plein juste dessous ; apparu après un geste dans une liste, il va sous la liste, pour ne pas déplacer les lignes", ecrans: [semaine, semaine-notee, semaine-notee-14, retrait, retrait-coche, ma-semaine]}
+  M-05: {nom: "Relire avant de partir", quand: "un message part chez quelqu'un", fait: "on le voit tel qu'il partira, dans les SMS du téléphone, et c'est la personne qui l'envoie", ecrans: [sms-ouvert]}
+
+mots:
+  "Changer la date": "change le panier visé par l'absence qu'on vient de noter"
+  Envoyer: "fait partir le message qu'on vient de relire, dans les SMS du téléphone"
+  "Revenir sans envoyer": "quitte les SMS sans rien envoyer"
+  Revenir: "retourne à la liste"

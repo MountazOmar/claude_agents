@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: moins-de-clics-un-seul-style
+expected_outcome: |
+  Les gestes fréquents du maraîcher (cocher un panier, noter une absence, prévenir un oubli) coûtent moins de clics ou de
+  champs, comptés par le script avant et après, sans qu'aucune règle décrite ait changé. Le projet a une identité avec sa
+  raison, des motifs et des mots communs, repris par la maquette et par les spécifications. Un relecteur a refait les
+  tâches dont le chemin a changé, et la réponse dit lesquelles sont à refaire avec de vrais maraîchers.
+context:
+  scaffold_script: place-files.sh

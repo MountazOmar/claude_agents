@@ -16,6 +16,7 @@ Cette session est ouverte dans un projet SaaS outillé par la base commune agent
   - `fonctions.yaml` : le parcours du client, chaque fonction avec sa preuve, son estimation et son tour, et le test qui décide.
   - `premiere-version.md` : ce qu'on construit d'abord, ce qu'on laisse, et pourquoi.
   - `maquette/` : la maquette cliquable (`maquette.html`, avec de fausses données), le plan de son essai (`plan-de-test.md`) et ce que les séances ont appris (`resultats.md`). Ce n'est pas le code du produit.
+  - `design/` : ce que tous les écrans partagent. `systeme.yaml` fixe l'identité, les clics à ne pas dépasser pour chaque geste, les motifs et les mots. `design-system.md` et `design-system.html` le donnent à lire, `tokens.css` le donne au code, et `mesures.csv` garde ce que chaque geste coûtait au départ.
   - `domaine.yaml` : le modèle du métier selon la méthode DDD (contextes, langage, agrégats, commandes, événements), et les questions ouvertes. `domaine.md` le donne à lire, avec l'état de chaque fonction.
   - `specifications/` : un fichier par fonction (`F-01-….feature`), ses règles et leurs exemples en Gherkin.
   - `decisions.md` : journal des décisions sur le produit.
@@ -105,6 +106,21 @@ Une fonction (F-01) et une étape du parcours (P-1) gardent leur identifiant pou
 ```
 
 `D'après` dit qui l'a racontée ou décidée. Une règle qui cite une question ouverte (Q-01) est encore une supposition. Qui code une fonction suit ses règles, emploie les noms de `domaine.yaml`, et fait de chaque exemple un test qui cite sa règle. Une règle et une question gardent leur identifiant pour toujours.
+
+### Un geste et un motif dans `produit/design/systeme.yaml`
+
+```yaml
+gestes:
+  NoterVelo:                             # la commande ou la vue de domaine.yaml
+    mot: "Noter le vélo"                 # ce que dit le bouton
+    fonction: F-01
+    chemin: [atelier, noter, velo-note]  # les écrans de la maquette
+    clics: 2                             # au plus
+motifs:
+  M-01: {nom: "Défaire plutôt que confirmer", quand: "un geste qui peut se défaire", fait: "il se fait tout de suite ; un message propose « Annuler »"}
+```
+
+Qui dessine ou code un écran part de ce fichier : les mêmes mots, les mêmes motifs, les couleurs et les espaces de `tokens.css`, et pas un clic de plus que la limite. Ce qui manque s'y ajoute d'abord, avec `/produit:design`. Un motif garde son identifiant pour toujours, et une règle peut le citer dans `D'après`.
 
 ### Une décision dans `business/decisions.md` ou `produit/decisions.md`
 

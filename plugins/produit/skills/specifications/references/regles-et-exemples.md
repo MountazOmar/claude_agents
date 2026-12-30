@@ -14,11 +14,13 @@ Il est facile d'écrire des règles plausibles que personne n'a dites. C'est le 
 | `S-014` | une loi, une documentation, un tarif | lue |
 | `fondateur, 2026-11-29` | il l'a tranchée, et la date figure dans un journal du projet | décidée |
 | `Q-03` | personne ne l'a dite : tu la supposes, et la question est posée | supposée, puis décidée quand la question a sa réponse |
+| `M-02` | un motif de `produit/design/systeme.yaml` : tout le produit fait ainsi (défaire, relire avant d'envoyer, liste vide) | commune |
 | `bon sens` | personne ne la discuterait : un montant est plus grand que zéro | de bon sens |
 
 - **Relis la note avant de citer un entretien.** E-02 doit avoir dit cela, pas quelque chose d'approchant.
 - **La maquette n'est pas une preuve.** Le « avant 18 h » d'un écran est une supposition de la personne qui l'a dessiné.
 - **« Bon sens » se mérite.** Si un seul atelier pouvait faire autrement, c'est une question. « On ne promet pas un vélo pour hier » passe. « On ne rend pas un vélo impayé », non.
+- **Un motif ne remplace pas une question.** Il dit comment on annule, pas jusqu'à quand ni qui en a le droit.
 - **Les origines se cumulent.** `E-02, Q-03` : quelqu'un l'a racontée, et un point reste ouvert. Elle compte alors comme supposée. N'y cite donc que la question dont la réponse changerait cette règle-ci.
 
 ## 2. Trouver les règles

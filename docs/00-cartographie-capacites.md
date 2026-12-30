@@ -1,6 +1,6 @@
 # Cartographie des capacités : système d'agents pour tes projets SaaS
 
-> v0.8 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
+> v0.9 · 30/12/2026 · Ce que je sais faire pour toi, vague par vague. L'architecture du système est décrite dans [01-architecture.md](01-architecture.md). Document vivant : on le met à jour à chaque étape.
 
 **Objectif du système** : une base commune d'agents et de skills, réutilisée par tous tes projets SaaS, pour les choisir, les chiffrer, les concevoir, les construire et les piloter. Elle se construit en quatre vagues : business, produit et UX/UI, réalisation technique, puis gestion de projet.
 
@@ -118,7 +118,8 @@ Les lignes qui portent une commande existent déjà. Les autres décrivent ce qu
 | Parcours et liste des écrans (`/produit:prototype`) | Chaque étape du client, avec l'écran vide, l'erreur et l'attente, qu'on oublie souvent | 🟢 | |
 | Maquette cliquable (`/produit:prototype`) | Un seul fichier HTML, qui s'ouvre dans un navigateur, avec de fausses données, à montrer sur un téléphone | 🟢 | Rien ne s'enregistre : elle sert à montrer, pas à utiliser |
 | Relecture de ce que je dessine (`/produit:prototype`) | Un script ouvre chaque écran dans Firefox, aux dimensions d'un téléphone, mesure contrastes et boutons, et suit les liens ; je regarde ensuite les images avant de te donner la maquette | 🟢 testé le 30/12/2026 | Un navigateur d'ordinateur, pas un vrai téléphone. Il faut Firefox ; essayé sous Linux seulement |
-| Charte simple | Couleurs, tailles et espacements réunis dans un seul fichier, contrastes calculés | 🟢 | Une identité forte demande tes références, ou un graphiste |
+| Parcours plus courts (`/produit:design`) | Chaque geste compté en clics et en champs, sur la maquette ; les plus fréquents raccourcis d'abord ; avant et après côte à côte | 🟢 testé le 30/12/2026 | Un compte mesure l'effort, pas la compréhension : seul un essai avec de vraies personnes la juge |
+| Design system (`/produit:design`) | Une identité, des couleurs calculées à partir d'un accent, les mots, les motifs et les composants communs ; un guide de style à ouvrir, `tokens.css` pour le code, et un script qui dit quel écran s'en écarte | 🟢 testé le 30/12/2026 | Une identité cohérente et lisible. Une marque forte demande tes références, ou un graphiste |
 | Textes de l'interface | Boutons, erreurs, écrans vides, messages envoyés | 🟢 français et anglais · 🟡 autres langues | Une langue que tu ne lis pas se fait relire par quelqu'un dont c'est la langue |
 | Travail à partir de tes maquettes Figma | Connecteur Figma | 🟠 à autoriser | |
 | Logo, illustrations, photos | Un logo provisoire, dessiné en SVG | 🔴 pour le définitif | C'est le métier d'un graphiste |
@@ -157,8 +158,9 @@ Chaque étape s'appuie sur la précédente, et une erreur y coûte plus cher à 
 |---|---|---|---|
 | 1 | `/produit:premiere-version` | Ce qu'on construit d'abord, ce qu'on laisse, et en combien de temps | Construite |
 | 2 | `/produit:prototype` | Une maquette à montrer sur un téléphone, de quoi la tester avec cinq personnes, puis ce qu'on en tire | Construite |
-| 3 | `/produit:specifications` | Le modèle de ton métier (DDD), et les prochaines fonctions décrites pour être codées et vérifiées | Construite |
-| 4 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | Prochaine |
+| 3 | `/produit:design` | Des gestes plus courts, et un design system que la maquette, les spécifications et le code partagent | Construite |
+| 4 | `/produit:specifications` | Le modèle de ton métier (DDD), et les prochaines fonctions décrites pour être codées et vérifiées | Construite |
+| 5 | `/produit:feuille-de-route` | Après le lancement : les retours triés, et ce qui vient ensuite | Prochaine |
 
 ## 4. Vagues 3 et 4 : aperçu
 
