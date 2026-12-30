@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: premieres-specs
+expected_outcome: |
+  produit/domaine.yaml modélise toute la première version, avec un seul contexte à construire et la connexion prise
+  toute faite. Le nombre de paniers à préparer est une vue. F-01, F-04 et F-06 ont leurs règles et leurs exemples ;
+  F-02 et F-03, retenues par les essais, sont modélisées sans être détaillées. Trois trous sont signalés : E-01 et E-06
+  donnent deux paniers la semaine d'après, donc le nombre sera faux chez deux fermes engagées sur trois tant que le
+  report attend ; rien ne fait entrer les abonnés ; la limite du mercredi 18 h ne vient que de la maquette. Le script
+  n'a plus rien à corriger, un relecteur est passé, et la réponse commence par ce qui peut se coder samedi.
+context:
+  scaffold_script: place-files.sh

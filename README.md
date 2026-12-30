@@ -8,9 +8,9 @@ Ce dépôt est un catalogue de plugins Claude Code, nommé `agent-team`. Un plug
 
 | Plugin | Rôle | État |
 |---|---|---|
-| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.7.1 |
+| `socle` | Création d'un projet, vérification de sa cohérence, conventions communes chargées au début de chaque session, contrôle automatique des sources | v0.8.0 |
 | `business` | Carte des opportunités d'un domaine, choix d'une idée, cadrage avec le fondateur, étude de marché sourcée, découverte client, modèle financier, go-to-market, financement, business plan et pitch deck, revue critique, veille, recalcul automatique | v0.10.1 |
-| `produit` | Contenu de la première version, relié aux preuves et au temps disponible ; maquette cliquable et son essai avec cinq personnes. À venir : spécifications, feuille de route | v0.2.0 |
+| `produit` | Contenu de la première version, relié aux preuves et au temps disponible ; maquette cliquable et son essai avec cinq personnes ; spécifications selon la méthode DDD. À venir : feuille de route | v0.3.0 |
 | `tech` | Architecture, code, tests, infrastructure | À venir |
 | `pilotage` | Découpage, planning, suivi, risques | À venir |
 
@@ -74,6 +74,22 @@ Tu reçois les comptes face aux seuils, les écrans corrigés, et une décision 
 
 La maquette reste sur ta machine. Pour la voir sur ton téléphone, le skill te donne une commande qui l'ouvre à ton réseau Wi-Fi le temps de l'essai.
 
+## Décrire avant de coder
+
+Quand une fonction peut commencer, demande sa description :
+
+```
+/produit:specifications
+```
+
+Tu obtiens d'abord le modèle de ton métier, selon la méthode DDD (*Domain-Driven Design*) : les mots et leur sens, les contextes, les agrégats avec leurs commandes et leurs événements. Puis, pour les prochaines fonctions à coder, leurs règles, chacune montrée par des exemples en Gherkin que tes tests pourront reprendre. Un script vérifie que tout se tient et dit quelles fonctions sont prêtes à coder.
+
+Chaque règle dit d'où elle vient : racontée par un client, lue, décidée par toi, ou supposée. Une supposition qui coûterait cher à refaire devient une question, et retient la fonction jusqu'à ta réponse.
+
+Demande ensuite « et si l'abonné prévient deux fois ? » : tu reçois la réponse avec sa règle ou, si rien ne le disait, la règle la plus simple à confirmer.
+
+Le skill s'arrête avant le code : l'architecture et la base de données viendront avec la vague technique.
+
 ## Contrôles automatiques
 
 Dans un projet, des scripts passent à la fin de chaque réponse de Claude, sans consommer de quota quand tout va bien :
@@ -100,6 +116,7 @@ Dans une session ouverte dans le dossier du projet :
 | `/business:veille` | Revérifie sur le web les faits dont dépendent tes décisions (prix et offres des concurrents, règles, partenaires), cherche les nouveaux entrants, et dit ce que chaque changement touche dans ton projet. Tu la lances toi-même, une fois par mois par exemple. Rapport dans `etudes/veille/` |
 | `/produit:premiere-version` | Décide ce que contient la première version : parcours du client, fonctions reliées à leur preuve, ce qui attend ou se fait à la main, semaines calculées, test qui décide. Dans `produit/` |
 | `/produit:prototype` | Dessine la maquette cliquable de la première version, la mesure, la fait relire et prépare son essai avec cinq personnes. Après les séances, analyse les notes, corrige les écrans et propose une décision. Dans `produit/maquette/` |
+| `/produit:specifications` | Décrit les prochaines fonctions à coder selon la méthode DDD : modèle du métier, règles et cas d'erreur avec leurs exemples, origine de chaque règle, questions à trancher, puis ce qui est prêt à coder. Répond aussi à « et si… ? ». Dans `produit/domaine.md` et `produit/specifications/` |
 | `/socle:verifier-projet` | Vérifie que chaque chiffre renvoie à une source du registre ou à une hypothèse tracée, et chaque entretien cité à ses notes |
 
 Une demande en langage courant suffit aussi, par exemple « fais l'étude de marché de mon projet ».

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: une-regle-tranchee
+expected_outcome: |
+  Q-01 et Q-07 ont leur réponse et leur date, sans être effacées. Rien ne permet encore au maraîcher de changer ce nombre
+  dans l'outil : la réponse le dit, et le geste devient une fonction chiffrée, proposée au fondateur avec le total recalculé
+  par premiere_version.py. Une règle et un exemple chiffré disent que le nombre à préparer compte les paniers en plus, et
+  F-01 devient prête à coder. La décision est consignée en haut de produit/decisions.md. Le SMS de la maquette annonce
+  encore 18 h : c'est signalé.
+context:
+  scaffold_script: place-files.sh

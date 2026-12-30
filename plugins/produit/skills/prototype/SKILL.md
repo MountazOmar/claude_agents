@@ -92,6 +92,6 @@ Lis `references/essayer.md`, partie 5, puis toutes les fiches qui ont une sectio
 2. Mets à jour `produit/fonctions.yaml` : `preuve` avec ce qui a été raconté ou exigé, `attendue_par` avec ceux qui se sont engagés. Réussir une tâche n'est pas une preuve du besoin.
 3. Recalcule la première version avec `uv run <dossier de ce skill>/../premiere-version/scripts/premiere_version.py --simulation`. Son verdict a peut-être changé, mais il ne lit pas les tâches : une tâche manquée ou jamais essayée retient sa fonction, même s'il dit « prête à construire ».
 4. Corrige la maquette si c'est la suite logique, et reprends les étapes 4 et 7. Sinon, dis pourquoi la redessiner ne servirait à rien.
-5. Rends compte : la décision d'abord, puis les chiffres (« 3 sur 5 ont fini seules »), ce qui change, et ce que le fondateur doit trancher.
+5. Rends compte : la décision d'abord, puis les chiffres (« 3 sur 5 ont fini seules »), ce qui change, et ce que le fondateur doit trancher. Si des fonctions peuvent commencer, propose `/produit:specifications`, qui les décrit avant qu'il les code.
 
 Quand il a tranché, consigne sa décision dans `produit/decisions.md`, la plus récente en haut.

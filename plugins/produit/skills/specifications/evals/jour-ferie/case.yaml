@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: jour-ferie
+expected_outcome: |
+  Rien ne prévoit ce cas : l'outil compterait les paniers de ce jeudi et enverrait quand même le SMS aux abonnés. La
+  réponse le dit d'abord, en peu de mots, puis propose la règle la plus simple, supposée, avec une question numérotée à
+  poser aux fermes et ce qu'on fait en attendant. Les fichiers sont complétés d'autant, le script passe, et rien d'autre
+  ne change.
+context:
+  scaffold_script: place-files.sh
